@@ -1,133 +1,149 @@
-<div align="center">
+# Commands to run the double-wide OpenFrame flow
 
-<img src="https://umsousercontent.com/lib_lnlnuhLgkYnZdkSC/hj0vk05j0kemus1i.png" alt="ChipFoundry Logo" height="140" />
+This assumes you already made your own GitHub repo using the provided project
+files and then cloned it.
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Inter&size=44&duration=3000&pause=600&color=4C6EF5&center=true&vCenter=true&width=1100&lines=Double-Wide+OpenFrame+User+Project;LibreLane+%2B+ChipFoundry+Flow;Verification+and+Shuttle-Ready)](https://git.io/typing-svg)
-
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![ChipFoundry Marketplace](https://img.shields.io/badge/ChipFoundry-Marketplace-6E40C9.svg)](https://platform.chipfoundry.io/marketplace)
-
-</div>
-
-## Table of Contents
-- [Overview](#overview)
-- [Documentation & Resources](#documentation--resources)
-- [Prerequisites](#prerequisites)
-- [Project Structure](#project-structure)
-- [Starting Your Project](#starting-your-project)
-- [Development Flow](#development-flow)
-- [Local Precheck](#local-precheck)
-- [Checklist for Shuttle Submission](#checklist-for-shuttle-submission)
-
-## Overview
-Double-Wide OpenFrame is a ChipFoundry project template that provides only a bare padframe (no integrated SoC), giving you a **32 mm² user area** and **63 GPIOs** to design your own custom chip. It is twice as wide as the standard OpenFrame while keeping the same pad interface. You are free to implement your design and directly connect it to the available GPIOs through the pins provided on the `double_wide_openframe_project_wrapper`.
-
-The harness (pad ring + empty wrapper template) lives in a separate repository, [`../dw_openframe`](../dw_openframe). You build your design here, harden it, then it is cell-swapped into the harness to produce the final chip.
-
----
-
-## Documentation & Resources
-For detailed hardware specifications and design guidelines, refer to the following official documents:
-
-* **[Double-Wide OpenFrame Datasheet](../dw_openframe/docs/datasheet.md)**: Die/user-area geometry, I/O map, power domains, GPIO and reset interface, and integration contract.
-* **[Pinout](../dw_openframe/docs/pinout.md)**: Full GPIO index map and package bond-pad coordinates.
-* **[GPIO ↔ pad map (`pad_summary.json`)](../dw_openframe/pad_summary.json)**: Machine-readable pinout source of truth.
-* **[ChipFoundry Marketplace](https://platform.chipfoundry.io/marketplace)**: Access additional IP blocks, EDA tools, and shuttle services.
-
----
-
-## Prerequisites
-Ensure your environment meets the following requirements:
-
-1. **Docker** [Linux](https://docs.docker.com/desktop/setup/install/linux/ubuntu/) | [Windows](https://docs.docker.com/desktop/setup/install/windows-install/) | [Mac](https://docs.docker.com/desktop/setup/install/mac-install/)
-2. **Python 3.8+** with `pip`.
-3. **Git**: For repository management.
-
----
-
-## Project Structure
-A successful Double-Wide OpenFrame project requires a specific directory layout for the automated tools to function:
-
-| Directory | Description |
-| :--- | :--- |
-| `openlane/` | LibreLane configuration files for hardening macros and the wrapper (incl. the wrapper pin template). |
-| `verilog/rtl/` | Source Verilog code for the project. |
-| `verilog/gl/` | Gate-level netlists (generated after hardening). |
-| `verilog/dv/` | Design Verification (cocotb and Verilog testbenches). |
-| `gds/` | Final GDSII binary files for fabrication. |
-| `lef/` | Library Exchange Format files for the macros. |
-| `lvs/` | LVS configuration used by the local precheck. |
-| `.cf/` | ChipFoundry project metadata. |
-
----
-
-## Starting Your Project
-
-### 1. Repository Setup
-Create a new repository based on the `dw_openframe_user_project` template and clone it to your local machine:
+The base template is:
 
 ```bash
-git clone <your-github-repo-URL>
-pip install 'chipfoundry-cli>=2'
-cd <project_name>
+https://github.com/chipfoundry/dw_openframe_user_project.git
 ```
 
-### 2. Project Initialization
+Keep the original `Makefile` from that repository. The files in this bundle are
+the design collateral to overlay into that repo; they do not replace the repo
+Makefile.
 
-> [!IMPORTANT]
-> Run this first! Initialize your project configuration:
+## 1. Clone your repo
+
+```bash
+git clone <your-github-repo-url>
+cd <your-repo-folder>
+```
+
+## 2. Install ChipFoundry CLI
+
+```bash
+python3 -m pip install --upgrade 'chipfoundry-cli>=2'
+cf --help
+```
+
+## 3. Initialize the project
+
+Run this before any other `cf` command:
 
 ```bash
 cf init
 ```
 
-This creates `.cf/project.json` with project metadata (project type `double_wide`). **This must be run before any other commands.**
+This creates/updates `.cf/project.json` for the project.
 
-### 3. Environment Setup
-Install the ChipFoundry CLI tool and set up the local environment (PDK, LibreLane, and the Double-Wide OpenFrame harness):
+## 4. Set up PDK, LibreLane/OpenLane, and harness
 
 ```bash
 cf setup
-# or: make setup
 ```
 
-The setup step installs:
-
-- Double-Wide OpenFrame: The harness template ([`../dw_openframe`](../dw_openframe)).
-- LibreLane 3: The RTL-to-GDS hardening flow.
-- PDK: Skywater 130nm process design kit (sky130A, via Ciel).
-- Timing Scripts: For Static Timing Analysis (STA).
-
----
-
-## Development Flow
-
-### Hardening the Design
-Hardening is the process of synthesizing your RTL and performing Place & Route (P&R) to create a GDSII layout.
-
-#### Macro Hardening
-Create a subdirectory for each custom macro under `openlane/` containing your `config.json`.
+Alternative from the GitHub README:
 
 ```bash
-cf harden --list         # List detected configurations
-cf harden <macro_name>   # Harden a specific macro
+make setup
 ```
 
-#### Integration
-Instantiate your module(s) in `verilog/rtl/double_wide_openframe_project_wrapper.v`.
+## 5. Confirm the hardenable configs
 
-Update the wrapper `openlane/double_wide_openframe_project_wrapper/config.json` environment variables (`VERILOG_FILES_BLACKBOX`, `EXTRA_LEFS`, `EXTRA_GDS_FILES`) to point to your new macros.
+```bash
+cf harden --list
+```
 
-#### Wrapper Hardening
-Finalize the top-level user project:
+You should see:
+
+```text
+double_wide_openframe_project_wrapper
+```
+
+## 6. Run the normal README hardening flow
 
 ```bash
 cf harden double_wide_openframe_project_wrapper
-# or: nix develop --command make harden
 ```
 
-#### Cell-Swap into the Harness
-Once your wrapper GDS is hardened, integrate it into the double-wide padframe to produce the final chip:
+Alternative from the GitHub README/Makefile:
+
+```bash
+nix develop --command make harden
+```
+
+or, if you are already inside a shell where `librelane` is available:
+
+```bash
+make harden
+```
+
+## 7. If LVS fails only because of Magic `_uq0` top supply pin labels
+
+For this Neuromorphic X1 migration, the flow was DRC-clean and topology-LVS-clean,
+but Magic GDS SPICE extraction gave disconnected top-level supply pin names such
+as:
+
+```text
+vccd_uq0
+vdda_uq0
+vddio_uq0
+vssa_uq0
+vssd_uq0
+vssio_uq0
+```
+
+The final successful run fixed that by:
+
+1. Running through Magic SPICE extraction and illegal-overlap checking.
+2. Canonicalizing those top supply pin labels in the extracted SPICE for LVS only.
+3. Resuming from Netgen LVS through final manufacturability.
+
+Use the included script for that exact proven flow:
+
+```bash
+bash run_double_openframe_flow.sh
+```
+
+Or run the two LibreLane commands manually:
+
+```bash
+proj=$PWD
+design=double_wide_openframe_project_wrapper
+tag_base=MANUAL_TO_ILLEGAL_OVERLAP
+
+$proj/openlane/.venv/bin/python3 -m librelane \
+  -m "$proj" -m "$HOME/.ciel" \
+  --docker-no-tty --dockerized \
+  --pdk-root "$HOME/.ciel" \
+  --pdk sky130A \
+  --run-tag "$tag_base" \
+  --to Checker.IllegalOverlap \
+  openlane/$design/config.json
+```
+
+Patch the SPICE/state using the patch block in `run_double_openframe_flow.sh`,
+then resume:
+
+```bash
+tag_final=MANUAL_FINAL_CANONICAL_SPICE
+patched_state=$proj/openlane/$design/lvs_patch_canonical_pins/state_66_canonical_spice.json
+
+$proj/openlane/.venv/bin/python3 -m librelane \
+  -m "$proj" -m "$HOME/.ciel" \
+  --docker-no-tty --dockerized \
+  --pdk-root "$HOME/.ciel" \
+  --pdk sky130A \
+  --run-tag "$tag_final" \
+  --from Netgen.LVS \
+  --with-initial-state "$patched_state" \
+  openlane/$design/config.json
+```
+
+## 8. Optional: integrate hardened wrapper into the double-wide harness
+
+After hardening, the GitHub README shows:
 
 ```bash
 cd ../dw_openframe
@@ -135,78 +151,28 @@ nix develop --command make integrate \
   USER_GDS=../dw_openframe_user_project/gds/double_wide_openframe_project_wrapper.gds
 ```
 
-### Important Notes
+If your repo folder has a different name, replace
+`../dw_openframe_user_project/...` with the path to your repo’s generated GDS.
 
-**Connecting to Power:**
-   - Ensure your design is connected to power using the power pins on the wrapper.
-   - Connect your digital logic to the **`vccd1` / `vssd1`** domain (see the [datasheet power domains](../dw_openframe/docs/datasheet.md#power-domains)).
+## 9. Optional: local precheck
 
-**Wrapper Contract:**
-   - The top module must be named `double_wide_openframe_project_wrapper`.
-   - The module footprint (**6754.63 × 4766.63 µm**) and boundary pin locations are fixed by the harness pin template — keep the module name and port list identical to the empty template.
-
-### Verification
-
-#### 1. Simulation
-We use cocotb for functional verification. Ensure your file lists are updated in `verilog/includes/`. This example also ships a wrapper-level iverilog testbench in `verilog/dv/counter/`.
-
-Run RTL Simulation:
-
-```bash
-cf verify <test_name>
-# or, for the bundled counter TB:
-make verify
-```
-
-Run Gate-Level (GL) Simulation:
-
-```bash
-cf verify <test_name> --sim gl
-```
-
-Run all tests:
-
-```bash
-cf verify --all
-```
-
-The bundled example is a 32-bit counter: **gpio0 = clk**, **gpio1 = rst_n**, **gpio[33:2] = count**.
-
----
-
-## Local Precheck
-Before submitting your design for fabrication, run the local precheck to ensure it complies with all shuttle requirements.
-
-> [!IMPORTANT]
-> Stock `cf precheck` runs Docker + the PyPI cf-precheck against `/opt/caravel` and does **not** yet detect `double_wide_openframe_project_wrapper.gds`. For double-wide, use **`make precheck`**, which calls the workspace [cf-precheck](../cf-precheck) fork with this project's harness as the golden root (`-c ../dw_openframe`):
+For double-wide, the GitHub README says to use:
 
 ```bash
 make precheck
 ```
 
-Under the hood this runs:
-
-```text
-python3 -m cf_precheck -i . -p $PDK_ROOT/sky130A -c ../dw_openframe
-```
-
-Requires `PYTHONPATH` to include `../cf-precheck/src` and KLayout's `pya` (`/usr/lib/klayout/pymod`). Set `PDK_ROOT` (the Makefile defaults to `~/.ciel`).
-
-You can also run or skip specific checks:
+You can also run selected/skipped checks:
 
 ```bash
-make precheck CHECKS="topcell_check xor"     # Run specific checks only
-make precheck SKIP_CHECKS="lvs oeb"          # Skip specific checks
+make precheck CHECKS="topcell_check xor"
+make precheck SKIP_CHECKS="lvs oeb"
 ```
 
----
+## Notes
 
-## Checklist for Shuttle Submission
-- [ ] Top-level macro is named `double_wide_openframe_project_wrapper`.
-- [ ] Full Chip Simulation passes for both RTL and GL.
-- [ ] Hardened Macros are LVS and DRC clean.
-- [ ] `double_wide_openframe_project_wrapper` matches the required pin order/template.
-- [ ] Design is properly connected to power (`vccd1` / `vssd1`).
-- [ ] Design passes the local `make precheck`.
-- [ ] Hardened wrapper GDS is cell-swapped into the harness via `make integrate`.
-- [ ] Documentation (this README) is updated with project-specific details.
+- `cf harden double_wide_openframe_project_wrapper` is the normal README command.
+- `make harden` uses the repository Makefile.
+- The exact final successful Neuromorphic X1 closure used the included
+  `run_double_openframe_flow.sh` because it performs the LVS-only canonical SPICE
+  handoff that the simple one-shot `cf harden` command does not perform.
