@@ -7,11 +7,6 @@ current_design double_wide_openframe_project_wrapper
 ###############################################################################
 create_clock -name wb_clk -period 100.0000 [get_ports {gpio_in[55]}]
 set_propagated_clock [get_clocks {wb_clk}]
-create_clock -name spi_clk -period 1000.0000 [get_ports {gpio_in[56]}]
-set_propagated_clock [get_clocks {spi_clk}]
-set_clock_groups -name group1 -asynchronous \
- -group [get_clocks {spi_clk}]\
- -group [get_clocks {wb_clk}]
 set_false_path\
     -from [list [get_ports {analog_io[18]}]\
            [get_ports {analog_io[19]}]\

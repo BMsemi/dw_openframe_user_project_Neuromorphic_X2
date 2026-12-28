@@ -1,0 +1,66 @@
+OpenROAD edf00dff99f6c40d67a30c0e22a8191c5d2ed9d6 
+Features included (+) or not (-): +Charts +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING ORD-0039] .openroad ignored with -python
+GEN1 placement (1350000, 600000)
+Inward access 1234
+Moved 67 peripheral endcap/tap cells 10 sites west
+X2 pad pair Vcc_read analog_io[19] + analog_io[28] on analog_io[19]
+X2 pad pair Vcc_set analog_io[30] + analog_io[34] on analog_io[30]
+X2 pad pair VCC_SNEAK analog_io[18] + analog_io[29] on analog_io[18]
+X2 pad pair Vcc_wl_read analog_io[20] + analog_io[27] on analog_io[20]
+X2 pad pair Vcc_wl_set analog_io[24] + analog_io[26] on analog_io[24]
+X2 pad pair Vcc_wl_reset analog_io[31] + analog_io[33] on analog_io[31]
+X2 pad pair Vbias analog_io[37] + analog_io[39] on analog_io[37]
+X2 pad pair Iref analog_io[40] + analog_io[41] on analog_io[40]
+X2 pad pair Vcomp analog_io[42] + analog_io[43] on analog_io[42]
+X2 pad pair Bias_comp2 analog_io[44] + analog_io[45] on analog_io[44]
+X2 pad pair dc_bias analog_io[46] + analog_io[47] on analog_io[46]
+East supply VDDC1 vccd1 5 ports to 5253200
+East supply VDDC2 vccd2 40 ports to 5257200
+East supply VDDA1 vdda 18 ports to 5261200
+East supply VSS vssd1 98 ports to 5269200
+Obstacle counts {'met4': 41346, 'met3': 106062, 'met5': 3418, 'met2': 66232}
+Added Vcc_read [19, 28] {'met2': 2, 'met3': 2, 'met4': 40, 'via2': 6, 'via3': 24, 'via4': 204, 'met5': 7}
+Added Vcc_set [30, 34] {'met2': 2, 'met3': 2, 'met4': 40, 'via2': 6, 'via3': 24, 'via4': 204, 'met5': 7}
+Added VCC_SNEAK [18, 29] {'met2': 2, 'met3': 2, 'met4': 40, 'via2': 14, 'via3': 98, 'via4': 208, 'met5': 7}
+Added Vcc_wl_read [20, 27] {'met2': 2, 'met3': 2, 'met4': 16, 'via2': 6, 'via3': 24, 'via4': 108, 'met5': 7}
+Added Vcc_wl_set [24, 26] {'met2': 2, 'met3': 2, 'met4': 16, 'via2': 6, 'via3': 24, 'via4': 108, 'met5': 7}
+Added Vcc_wl_reset [31, 33] {'met2': 2, 'met3': 2, 'met4': 16, 'via2': 6, 'via3': 24, 'via4': 108, 'met5': 7}
+Added Vbias [37, 39] {'met3': 18, 'via3': 408, 'met4': 5, 'met5': 4, 'via4': 30}
+Added Iref [40, 41] {'met3': 18, 'via3': 408, 'met4': 5, 'met5': 4, 'via4': 30}
+Added Vcomp [42, 43] {'met3': 18, 'via3': 408, 'met4': 5, 'met5': 4, 'via4': 30}
+Added Bias_comp2 [44, 45] {'met3': 10, 'via3': 216, 'met4': 5, 'met5': 4, 'via4': 30}
+Added dc_bias [46, 47] {'met3': 10, 'via3': 216, 'met4': 5, 'met5': 4, 'via4': 30}
+PSM only: included fixed GDS dw_vccd1_connection 5900 via3 cuts
+PSM only: included fixed GDS dw_vssd1_connection 5900 via3 cuts
+[INFO PSM-0040] All shapes on net vccd1 are connected.
+Power grid vccd1 errors 0
+[INFO PSM-0040] All shapes on net vssd1 are connected.
+Power grid vssd1 errors 0
+[INFO PSM-0040] All shapes on net vdda are connected.
+Power grid vdda errors 0
+[INFO PSM-0040] All shapes on net vdda1 are connected.
+Power grid vdda1 errors 0
+[INFO PSM-0040] All shapes on net vccd2 are connected.
+Power grid vccd2 errors 0
+[INFO PSM-0040] All shapes on net vssd2 are connected.
+Power grid vssd2 errors 0
+[INFO PSM-0040] All shapes on net vddio are connected.
+Power grid vddio errors 0
+[INFO PSM-0040] All shapes on net vssio are connected.
+Power grid vssio errors 0
+[INFO PSM-0040] All shapes on net vssa1 are connected.
+Power grid vssa1 errors 0
+[INFO PSM-0040] All shapes on net vccd are connected.
+Power grid vccd errors 0
+[INFO PSM-0040] All shapes on net vssd are connected.
+Power grid vssd errors 0
+[INFO PSM-0040] All shapes on net vssa are connected.
+Power grid vssa errors 0
+[INFO PSM-0040] All shapes on net vdda2 are connected.
+Power grid vdda2 errors 0
+[INFO PSM-0040] All shapes on net vssa2 are connected.
+Power grid vssa2 errors 0
+X2_ROUTE_COMPLETE

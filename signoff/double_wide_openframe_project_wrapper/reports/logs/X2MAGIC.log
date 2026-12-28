@@ -1,5 +1,0 @@
-Checker.MagicDRC True
-────────────────────────── Magic Design Rule Checker ───────────────────────────
-[10:43:20] VERBOSE  Running 'Checker.MagicDRC' at                   step.py:1146
-                    'runs/X2MAGIC/01-checker-magicdrc'…                         
-[10:43:20] INFO     Check for Magic DRC errors clear.             checker.py:131

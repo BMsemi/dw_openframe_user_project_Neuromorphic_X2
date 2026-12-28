@@ -1,0 +1,27 @@
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.083s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.338s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module CF_gpio_config declared here: /design/verilog/rtl/CF_gpio_config.v:10
+       :   -- module double_wide_openframe_project_wrapper declared here: /design/verilog/rtl/double_wide_openframe_project_wrapper.v:31
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module CF_gpio_config declared here: /design/verilog/rtl/CF_gpio_config.v:10
+       :   -- module double_wide_openframe_project_wrapper declared here: /design/verilog/rtl/double_wide_openframe_project_wrapper.v:31
+PASS 11 pairs, 22 bidirectional alias checks, spare inputs, 10 MHz clocks, reset, scan wiring, idle Wishbone
+/design/verification/x2_dual_pad_tb.sv:143: $finish called at 2007000 (1ps)

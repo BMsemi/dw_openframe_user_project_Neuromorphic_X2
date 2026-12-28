@@ -25,7 +25,7 @@
           2884500
         ]
       ],
-      "protected_terminal_cluster": 2823,
+      "protected_terminal_cluster": 1958,
       "connected": 8,
       "expected": 8
     },
@@ -44,7 +44,7 @@
           2030500
         ]
       ],
-      "protected_terminal_cluster": 2826,
+      "protected_terminal_cluster": 1961,
       "connected": 8,
       "expected": 8
     },
@@ -63,7 +63,7 @@
           3316500
         ]
       ],
-      "protected_terminal_cluster": 2818,
+      "protected_terminal_cluster": 1953,
       "connected": 8,
       "expected": 8
     },
@@ -82,7 +82,7 @@
           1598500
         ]
       ],
-      "protected_terminal_cluster": 2646,
+      "protected_terminal_cluster": 1781,
       "connected": 4,
       "expected": 4
     },
@@ -101,7 +101,7 @@
           1166500
         ]
       ],
-      "protected_terminal_cluster": 2415,
+      "protected_terminal_cluster": 1550,
       "connected": 4,
       "expected": 4
     },
@@ -120,7 +120,7 @@
           5123785
         ]
       ],
-      "protected_terminal_cluster": 2854,
+      "protected_terminal_cluster": 1989,
       "connected": 6,
       "expected": 6
     },
@@ -139,7 +139,7 @@
           5123785
         ]
       ],
-      "protected_terminal_cluster": 2858,
+      "protected_terminal_cluster": 1993,
       "connected": 6,
       "expected": 6
     },
@@ -158,7 +158,7 @@
           5123785
         ]
       ],
-      "protected_terminal_cluster": 2861,
+      "protected_terminal_cluster": 1996,
       "connected": 2,
       "expected": 2
     },
@@ -177,7 +177,7 @@
           5123785
         ]
       ],
-      "protected_terminal_cluster": 2868,
+      "protected_terminal_cluster": 2003,
       "connected": 2,
       "expected": 2
     },
@@ -196,7 +196,7 @@
           5123785
         ]
       ],
-      "protected_terminal_cluster": 2864,
+      "protected_terminal_cluster": 1999,
       "connected": 2,
       "expected": 2
     },
@@ -215,7 +215,7 @@
           5123785
         ]
       ],
-      "protected_terminal_cluster": 2853,
+      "protected_terminal_cluster": 1988,
       "connected": 6,
       "expected": 6
     }
@@ -225,10 +225,10 @@
     "rails": {
       "vddio": {
         "clusters": [
-          1011,
-          1011,
-          1011,
-          1011
+          1012,
+          1012,
+          1012,
+          1012
         ],
         "shorted_rails": []
       },
@@ -247,21 +247,12 @@
       },
       "vccd": {
         "clusters": [
-          1021,
-          1021
+          1022,
+          1022
         ],
         "shorted_rails": []
       },
       "vssd": {
-        "clusters": [
-          52,
-          52,
-          52,
-          52
-        ],
-        "shorted_rails": []
-      },
-      "vdda": {
         "clusters": [
           50,
           50,
@@ -270,7 +261,7 @@
         ],
         "shorted_rails": []
       },
-      "vssa": {
+      "vdda": {
         "clusters": [
           51,
           51,
@@ -279,35 +270,36 @@
         ],
         "shorted_rails": []
       },
+      "vssa": {
+        "clusters": [
+          52,
+          52,
+          52,
+          52
+        ],
+        "shorted_rails": []
+      },
       "vdda1": {
         "clusters": [
-          2830,
-          2830,
-          2830,
-          2830
+          1965,
+          1965,
+          1965,
+          1965
         ],
         "shorted_rails": []
       },
       "vssa1": {
         "clusters": [
-          2834,
-          2834,
-          2834,
-          2834,
-          2834,
-          2834
+          1969,
+          1969,
+          1969,
+          1969,
+          1969,
+          1969
         ],
         "shorted_rails": []
       },
       "vccd1": {
-        "clusters": [
-          1127,
-          1127,
-          1127
-        ],
-        "shorted_rails": []
-      },
-      "vssd1": {
         "clusters": [
           1122,
           1122,
@@ -315,33 +307,41 @@
         ],
         "shorted_rails": []
       },
+      "vssd1": {
+        "clusters": [
+          1117,
+          1117,
+          1117
+        ],
+        "shorted_rails": []
+      },
       "vdda2": {
         "clusters": [
-          2887,
-          2887
+          2022,
+          2022
         ],
         "shorted_rails": []
       },
       "vssa2": {
         "clusters": [
-          3627,
-          3627
+          2762,
+          2762
         ],
         "shorted_rails": []
       },
       "vccd2": {
         "clusters": [
-          2899,
-          2899,
-          2899
+          2034,
+          2034,
+          2034
         ],
         "shorted_rails": []
       },
       "vssd2": {
         "clusters": [
-          2898,
-          2898,
-          2898
+          2033,
+          2033,
+          2033
         ],
         "shorted_rails": []
       }
@@ -383,26 +383,26 @@
     "errors": []
   },
   "supply_bonds": {
-    "vccd1_pad": 1127,
-    "vccd2_pad": 2899,
-    "vccd_pad": 1021,
-    "vdda1_pad[0]": 2830,
-    "vdda1_pad[1]": 2830,
-    "vdda2_pad": 2887,
-    "vdda_pad[0]": 50,
-    "vdda_pad[1]": 50,
-    "vddio_pad[0]": 1011,
-    "vddio_pad[1]": 1011,
-    "vssa1_pad[0]": 2834,
-    "vssa1_pad[1]": 2834,
-    "vssa1_pad[2]": 2834,
-    "vssa2_pad": 3627,
-    "vssa_pad[0]": 51,
-    "vssa_pad[1]": 51,
-    "vssd1_pad": 1122,
-    "vssd2_pad": 2898,
-    "vssd_pad[0]": 52,
-    "vssd_pad[1]": 52,
+    "vccd1_pad": 1122,
+    "vccd2_pad": 2034,
+    "vccd_pad": 1022,
+    "vdda1_pad[0]": 1965,
+    "vdda1_pad[1]": 1965,
+    "vdda2_pad": 2022,
+    "vdda_pad[0]": 51,
+    "vdda_pad[1]": 51,
+    "vddio_pad[0]": 1012,
+    "vddio_pad[1]": 1012,
+    "vssa1_pad[0]": 1969,
+    "vssa1_pad[1]": 1969,
+    "vssa1_pad[2]": 1969,
+    "vssa2_pad": 2762,
+    "vssa_pad[0]": 52,
+    "vssa_pad[1]": 52,
+    "vssd1_pad": 1117,
+    "vssd2_pad": 2033,
+    "vssd_pad[0]": 50,
+    "vssd_pad[1]": 50,
     "vssio_pad[0]": 13,
     "vssio_pad[1]": 13,
     "vssio_pad[2]": 13,
@@ -421,7 +421,7 @@
   },
   "sha256": {
     "harness": "ada03899570ac71cd27669ff168f19fc99f65c21e71e2fc55ebd1e5c6d450a37",
-    "wrapper": "040669bb8cdb41d652d17ccbce1e84ec856d8bd7c654edb140c27e408c20ad92",
-    "assembly": "21292bcc68d6f7047f7952cfc965a79851fe8b27f2898ecdd7ef6f14bd49eea7"
+    "wrapper": "b8e34948dcf97ea73a42aa24606af38971451b2647e5f5eb7fc3eeaec5525823",
+    "assembly": "31f311362fb2e58627d06266c31fd2aeca9e64351cf1f966f0dee5abda978ff5"
   }
 }

@@ -5,33 +5,6 @@ UNITS
     DATABASE MICRONS 1000 ;
 END UNITS
 
-VIA double_wide_openframe_project_wrapper_via2_3_20000_480_1_62_320_320
-  VIARULE M1M2_PR ;
-  CUTSIZE 0.15 0.15 ;
-  LAYERS met1 via met2 ;
-  CUTSPACING 0.17 0.17 ;
-  ENCLOSURE 0.085 0.165 0.055 0.085 ;
-  ROWCOL 1 62 ;
-END double_wide_openframe_project_wrapper_via2_3_20000_480_1_62_320_320
-
-VIA double_wide_openframe_project_wrapper_via3_4_20000_480_1_50_400_400
-  VIARULE M2M3_PR ;
-  CUTSIZE 0.2 0.2 ;
-  LAYERS met2 via2 met3 ;
-  CUTSPACING 0.2 0.2 ;
-  ENCLOSURE 0.04 0.085 0.065 0.065 ;
-  ROWCOL 1 50 ;
-END double_wide_openframe_project_wrapper_via3_4_20000_480_1_50_400_400
-
-VIA double_wide_openframe_project_wrapper_via4_5_20000_480_1_50_400_400
-  VIARULE M3M4_PR ;
-  CUTSIZE 0.2 0.2 ;
-  LAYERS met3 via3 met4 ;
-  CUTSPACING 0.2 0.2 ;
-  ENCLOSURE 0.09 0.06 0.1 0.065 ;
-  ROWCOL 1 50 ;
-END double_wide_openframe_project_wrapper_via4_5_20000_480_1_50_400_400
-
 VIA double_wide_openframe_project_wrapper_via2_3_4000_480_1_12_320_320
   VIARULE M1M2_PR ;
   CUTSIZE 0.15 0.15 ;
@@ -85,6 +58,33 @@ VIA double_wide_openframe_project_wrapper_via4_5_3200_480_1_8_400_400
   ENCLOSURE 0.09 0.06 0.1 0.065 ;
   ROWCOL 1 8 ;
 END double_wide_openframe_project_wrapper_via4_5_3200_480_1_8_400_400
+
+VIA double_wide_openframe_project_wrapper_via2_3_20000_480_1_62_320_320
+  VIARULE M1M2_PR ;
+  CUTSIZE 0.15 0.15 ;
+  LAYERS met1 via met2 ;
+  CUTSPACING 0.17 0.17 ;
+  ENCLOSURE 0.085 0.165 0.055 0.085 ;
+  ROWCOL 1 62 ;
+END double_wide_openframe_project_wrapper_via2_3_20000_480_1_62_320_320
+
+VIA double_wide_openframe_project_wrapper_via3_4_20000_480_1_50_400_400
+  VIARULE M2M3_PR ;
+  CUTSIZE 0.2 0.2 ;
+  LAYERS met2 via2 met3 ;
+  CUTSPACING 0.2 0.2 ;
+  ENCLOSURE 0.04 0.085 0.065 0.065 ;
+  ROWCOL 1 50 ;
+END double_wide_openframe_project_wrapper_via3_4_20000_480_1_50_400_400
+
+VIA double_wide_openframe_project_wrapper_via4_5_20000_480_1_50_400_400
+  VIARULE M3M4_PR ;
+  CUTSIZE 0.2 0.2 ;
+  LAYERS met3 via3 met4 ;
+  CUTSPACING 0.2 0.2 ;
+  ENCLOSURE 0.09 0.06 0.1 0.065 ;
+  ROWCOL 1 50 ;
+END double_wide_openframe_project_wrapper_via4_5_20000_480_1_50_400_400
 
 VIA double_wide_openframe_project_wrapper_via5_6_20000_20000_12_12_1600_1600
   VIARULE M4M5_PR ;

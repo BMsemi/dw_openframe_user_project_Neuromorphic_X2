@@ -1,0 +1,4 @@
+Unpowered netlist SHA256 2f8f7c7c3372aae8415392e1e9da8d7e298375dae79abd0b66531029703d50a5
+Kept standard cells 907 omitted empty physical instances {'sky130_ef_sc_hd__decap_12': 938748, 'sky130_fd_sc_hd__decap_3': 8656, 'sky130_fd_sc_hd__decap_4': 1722, 'sky130_fd_sc_hd__decap_6': 229884, 'sky130_fd_sc_hd__decap_8': 1513, 'sky130_fd_sc_hd__fill_1': 232893, 'sky130_fd_sc_hd__fill_2': 2924, 'sky130_fd_sc_hd__tapvpwrvgnd_1': 234823}
+PASS GL 11 directed aliases, 22 analog pad controls, spare inputs, 10 MHz clocks, reset, scan wiring, idle Wishbone
+/design/verification/x2_dual_pad_tb.sv:143: $finish called at 2007000 (1ps)

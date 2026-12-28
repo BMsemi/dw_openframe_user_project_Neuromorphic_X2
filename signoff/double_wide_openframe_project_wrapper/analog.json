@@ -1,7 +1,7 @@
 {
   "scope": "wrapper GDS",
   "extraction": "All OBS geometry, all met2+ copper and via1. Filler, decap and tap LI through met1 omitted only for net extraction.",
-  "gds": "..\\results\\double_wide_openframe_project_wrapper.gds",
+  "gds": "runs/X2D/14-klayout-streamout/double_wide_openframe_project_wrapper.klayout.gds",
   "placement": "r0 1350000,600000",
   "connected_analog_shapes": 56,
   "required_analog_shapes": 56,
@@ -12,18 +12,18 @@
         "analog_io[41]"
       ],
       "pad_clusters": [
-        4658,
-        4658
+        1070,
+        1070
       ],
       "macro_clusters": [
-        4658,
-        4658,
-        4658,
-        4658,
-        4658,
-        4658,
-        4658,
-        4658
+        1070,
+        1070,
+        1070,
+        1070,
+        1070,
+        1070,
+        1070,
+        1070
       ],
       "shapes_connected": 8,
       "required_shapes": 8,
@@ -89,18 +89,18 @@
         "analog_io[43]"
       ],
       "pad_clusters": [
-        4663,
-        4663
+        1075,
+        1075
       ],
       "macro_clusters": [
-        4663,
-        4663,
-        4663,
-        4663,
-        4663,
-        4663,
-        4663,
-        4663
+        1075,
+        1075,
+        1075,
+        1075,
+        1075,
+        1075,
+        1075,
+        1075
       ],
       "shapes_connected": 8,
       "required_shapes": 8,
@@ -167,18 +167,18 @@
         "analog_io[39]"
       ],
       "pad_clusters": [
-        4651,
-        4651
+        1065,
+        1065
       ],
       "macro_clusters": [
-        4651,
-        4651,
-        4651,
-        4651,
-        4651,
-        4651,
-        4651,
-        4651
+        1065,
+        1065,
+        1065,
+        1065,
+        1065,
+        1065,
+        1065,
+        1065
       ],
       "shapes_connected": 8,
       "required_shapes": 8,
@@ -245,14 +245,14 @@
         "analog_io[45]"
       ],
       "pad_clusters": [
-        4567,
-        4567
+        979,
+        979
       ],
       "macro_clusters": [
-        4567,
-        4567,
-        4567,
-        4567
+        979,
+        979,
+        979,
+        979
       ],
       "shapes_connected": 4,
       "required_shapes": 4,
@@ -319,14 +319,14 @@
         "analog_io[47]"
       ],
       "pad_clusters": [
-        4441,
-        4441
+        853,
+        853
       ],
       "macro_clusters": [
-        4441,
-        4441,
-        4441,
-        4441
+        853,
+        853,
+        853,
+        853
       ],
       "shapes_connected": 4,
       "required_shapes": 4,
@@ -394,16 +394,16 @@
         "analog_io[28]"
       ],
       "pad_clusters": [
-        4679,
-        4679
+        1092,
+        1092
       ],
       "macro_clusters": [
-        4679,
-        4679,
-        4679,
-        4679,
-        4679,
-        4679
+        1092,
+        1092,
+        1092,
+        1092,
+        1092,
+        1092
       ],
       "shapes_connected": 6,
       "required_shapes": 6,
@@ -476,16 +476,16 @@
         "analog_io[34]"
       ],
       "pad_clusters": [
-        4683,
-        4683
+        1095,
+        1095
       ],
       "macro_clusters": [
-        4683,
-        4683,
-        4683,
-        4683,
-        4683,
-        4683
+        1095,
+        1095,
+        1095,
+        1095,
+        1095,
+        1095
       ],
       "shapes_connected": 6,
       "required_shapes": 6,
@@ -558,12 +558,12 @@
         "analog_io[27]"
       ],
       "pad_clusters": [
-        4688,
-        4688
+        1100,
+        1100
       ],
       "macro_clusters": [
-        4688,
-        4688
+        1100,
+        1100
       ],
       "shapes_connected": 2,
       "required_shapes": 2,
@@ -636,12 +636,12 @@
         "analog_io[33]"
       ],
       "pad_clusters": [
-        4692,
-        4692
+        1104,
+        1104
       ],
       "macro_clusters": [
-        4692,
-        4692
+        1104,
+        1104
       ],
       "shapes_connected": 2,
       "required_shapes": 2,
@@ -714,12 +714,12 @@
         "analog_io[26]"
       ],
       "pad_clusters": [
-        4691,
-        4691
+        1103,
+        1103
       ],
       "macro_clusters": [
-        4691,
-        4691
+        1103,
+        1103
       ],
       "shapes_connected": 2,
       "required_shapes": 2,
@@ -792,16 +792,16 @@
         "analog_io[29]"
       ],
       "pad_clusters": [
-        4675,
-        4675
+        1087,
+        1087
       ],
       "macro_clusters": [
-        4675,
-        4675,
-        4675,
-        4675,
-        4675,
-        4675
+        1087,
+        1087,
+        1087,
+        1087,
+        1087,
+        1087
       ],
       "shapes_connected": 6,
       "required_shapes": 6,
@@ -935,48 +935,48 @@
     "rails": {
       "vddio": {
         "clusters": [
-          657,
-          657,
-          657,
-          657
+          514,
+          514,
+          514,
+          514
         ],
         "shorted_rails": []
       },
       "vssio": {
         "clusters": [
-          14,
-          14,
-          14,
-          14,
-          14,
-          14,
-          14,
-          14
+          33,
+          33,
+          33,
+          33,
+          33,
+          33,
+          33,
+          33
         ],
         "shorted_rails": []
       },
       "vccd": {
         "clusters": [
-          491,
-          491
+          486,
+          486
         ],
         "shorted_rails": []
       },
       "vssd": {
         "clusters": [
-          3,
-          3,
-          3,
-          3
+          6,
+          6,
+          6,
+          6
         ],
         "shorted_rails": []
       },
       "vdda": {
         "clusters": [
-          15,
-          15,
-          15,
-          15
+          34,
+          34,
+          34,
+          34
         ],
         "shorted_rails": []
       },
@@ -991,67 +991,67 @@
       },
       "vdda1": {
         "clusters": [
-          262,
-          262,
-          262,
-          262
+          485,
+          485,
+          485,
+          485
         ],
         "shorted_rails": []
       },
       "vssa1": {
         "clusters": [
-          4705,
-          4705,
-          4705,
-          4705,
-          4705,
-          4705
+          1117,
+          1117,
+          1117,
+          1117,
+          1117,
+          1117
         ],
         "shorted_rails": []
       },
       "vccd1": {
         "clusters": [
-          167,
-          167,
-          167
+          197,
+          197,
+          197
         ],
         "shorted_rails": []
       },
       "vssd1": {
         "clusters": [
-          34,
-          34,
-          34
+          72,
+          72,
+          72
         ],
         "shorted_rails": []
       },
       "vdda2": {
         "clusters": [
-          4707,
-          4707
+          1119,
+          1119
         ],
         "shorted_rails": []
       },
       "vssa2": {
         "clusters": [
-          5119,
-          5119
+          1531,
+          1531
         ],
         "shorted_rails": []
       },
       "vccd2": {
         "clusters": [
-          4664,
-          4664,
-          4664
+          1076,
+          1076,
+          1076
         ],
         "shorted_rails": []
       },
       "vssd2": {
         "clusters": [
-          4706,
-          4706,
-          4706
+          1118,
+          1118,
+          1118
         ],
         "shorted_rails": []
       }

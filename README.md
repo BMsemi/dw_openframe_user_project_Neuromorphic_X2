@@ -4,8 +4,7 @@ This project integrates one **512 × 512 GEN1 X2** macro into ChipFoundry’s 63
 
 **The current RTL has no SPI interface or Wishbone master.** You can test clock, reset, scan wiring and all 11 analog pad pairs. The X2 Wishbone slave stays idle until you [connect your own master](#connect-your-design). Without one, the wrapper cannot configure the array or issue commands.
 
-> [!WARNING]
-> **The bundled wrapper layout predates SPI removal.** The wrapper GDS, DEF, gate netlist, timing views and [signoff reports](signoff/README.md) belong to the [earlier SPI build](https://github.com/BMsemi/dw_openframe_user_project_Neuromorphic_X2/commit/2813c45d82973f5d62115ddd6d20a974389cf97c). The current RTL needs a fresh physical build and signoff. The separate `Neuromorphic_X2_wb` macro files are still the inputs for the current design.
+The [wrapper GDS](gds/double_wide_openframe_project_wrapper.gds.gz), DEF, netlists and [verification reports](signoff/README.md) use this single-X2 design. The macro GDS exposes pins only. The wrapper has no constrained setup or hold paths in this configuration. Review [timing coverage and electrical limits](signoff/README.md#issues-and-actions-before-release) before integrating your design.
 
 [Run the RTL check](#run-the-rtl-check) · [Connect your design](#connect-your-design) · [GPIO assignments](#gpio-assignments) · [Build the wrapper](#build-the-wrapper)
 
@@ -112,9 +111,9 @@ make verify-gl TAG="$tag" && bash scripts/sync_views_from_run.sh "$tag"
 
 For full-frame assembly, follow the [assembly instructions](docs/flow.md#verification-and-artifacts) with the new wrapper GDS and its matching route plan.
 
-### Inspecting the earlier build
+### Inspecting the published layout
 
-`make check-views` checks the archived files. `make views` restores the earlier SPI-enabled wrapper, and `make precheck` depends on that restore step. None of these commands builds the current RTL.
+Run `make check-views` to verify the [checksums](signoff/views.json). Run `make views` in a clean checkout to restore the compressed files. Open `gds/double_wide_openframe_project_wrapper.gds` in KLayout for the routed wrapper. The separate `gds/Neuromorphic_X2_wb.gds` contains only the X2 pin geometry. If an older copy is already unpacked, use a fresh checkout to avoid mixing layouts.
 
 ## Design inputs and sources
 

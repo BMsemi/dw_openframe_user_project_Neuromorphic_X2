@@ -1,0 +1,23 @@
+{
+  "filler_instances": 1651163,
+  "other_top_instances": 116881,
+  "pair_masters": 193,
+  "pair_occurrences": 119477,
+  "unique_pair_contents": 2883,
+  "block_masters": 134,
+  "pair_records_inside_blocks": 791,
+  "top_fill_records": 179,
+  "top_fill_occurrences": 1236,
+  "block_size_nm": [
+    128800,
+    114240
+  ],
+  "expanded_transforms_matched": 1768044,
+  "canonical_placement_sha256": "ad136d0dae360b7eb85074d71cdad9cbf5b0460606ba1c3d3411b6e3272ce138",
+  "original_cells_checked": 38,
+  "shape_xor_differences": 0,
+  "label_differences": 0,
+  "gds_sha256": "b8e520400ee0b5323fa02edf1ec1ecc5887fd2da3bbeb296776125d5ae91b488",
+  "gds_bytes": 13140730,
+  "elapsed_seconds": 35.62
+}

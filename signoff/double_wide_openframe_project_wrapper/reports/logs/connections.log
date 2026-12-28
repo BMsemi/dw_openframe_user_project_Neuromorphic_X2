@@ -1,0 +1,7 @@
+Read 1311 ordinary nets and 9 special-only nets
+Matched 907 DEF standard-cell placements against GDS
+Checked 2 explicit well terminal assignments and GDS labels separately
+X2: 129 terminals (113 digital, 33 intentionally open), 606/606 wrapper contacts, 95 logical nets
+DEF: 1741 standard-cell terminals, 1248 frame pins, 1320 logical nets, 1320 extracted clusters
+Missing or split nets: 0, shorted clusters: 0
+PASS: runs/X2D_FIXED/x2_connections.json
