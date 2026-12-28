@@ -1,0 +1,1097 @@
+{
+  "scope": "wrapper GDS",
+  "extraction": "All OBS geometry, all met2+ copper and via1. Filler, decap and tap LI through met1 omitted only for net extraction.",
+  "gds": "..\\results\\double_wide_openframe_project_wrapper.gds",
+  "placement": "r0 1350000,600000",
+  "connected_analog_shapes": 56,
+  "required_analog_shapes": 56,
+  "analog": {
+    "Iref": {
+      "pads": [
+        "analog_io[40]",
+        "analog_io[41]"
+      ],
+      "pad_clusters": [
+        4658,
+        4658
+      ],
+      "macro_clusters": [
+        4658,
+        4658,
+        4658,
+        4658,
+        4658,
+        4658,
+        4658,
+        4658
+      ],
+      "shapes_connected": 8,
+      "required_shapes": 8,
+      "foreign_pads": [],
+      "foreign_macro_pins": [],
+      "missed_shapes_nm": [],
+      "joined_outside_macro": true,
+      "tap_count": 16,
+      "join": {
+        "layer": "met4",
+        "axis_nm": 159000,
+        "entries_nm": [
+          2910120,
+          2694120
+        ],
+        "outputs_nm": [
+          1706200,
+          3056200
+        ]
+      },
+      "farthest_point_um": 1950.0,
+      "via_checks": {
+        "via3": {
+          "cuts": 408,
+          "expected_cuts": 408,
+          "size_nm": 200,
+          "arrays": {
+            "8x3": 16,
+            "4x3": 2
+          },
+          "pitch_nm": 400
+        },
+        "via4": {
+          "cuts": 30,
+          "expected_cuts": 30,
+          "size_nm": 800,
+          "arrays": {
+            "2x1": 2,
+            "2x2": 6,
+            "1x1": 2
+          },
+          "pitch_nm": 1600
+        }
+      },
+      "covered_run_widths_nm": {
+        "met3": {
+          "1300": 18
+        },
+        "met4": {
+          "3200": 3
+        },
+        "met5": {
+          "1600": 2,
+          "3200": 2
+        }
+      },
+      "differences": {},
+      "passed": true
+    },
+    "Vcomp": {
+      "pads": [
+        "analog_io[42]",
+        "analog_io[43]"
+      ],
+      "pad_clusters": [
+        4663,
+        4663
+      ],
+      "macro_clusters": [
+        4663,
+        4663,
+        4663,
+        4663,
+        4663,
+        4663,
+        4663,
+        4663
+      ],
+      "shapes_connected": 8,
+      "required_shapes": 8,
+      "foreign_pads": [],
+      "foreign_macro_pins": [],
+      "missed_shapes_nm": [],
+      "joined_outside_macro": true,
+      "tap_count": 16,
+      "join": {
+        "layer": "met4",
+        "axis_nm": 178000,
+        "entries_nm": [
+          2478120,
+          1840120
+        ],
+        "outputs_nm": [
+          1712400,
+          3062400
+        ]
+      },
+      "farthest_point_um": 1950.0,
+      "via_checks": {
+        "via3": {
+          "cuts": 408,
+          "expected_cuts": 408,
+          "size_nm": 200,
+          "arrays": {
+            "8x3": 16,
+            "4x3": 2
+          },
+          "pitch_nm": 400
+        },
+        "via4": {
+          "cuts": 30,
+          "expected_cuts": 30,
+          "size_nm": 800,
+          "arrays": {
+            "2x2": 6,
+            "2x1": 2,
+            "1x1": 2
+          },
+          "pitch_nm": 1600
+        }
+      },
+      "covered_run_widths_nm": {
+        "met3": {
+          "1300": 2,
+          "1200": 16
+        },
+        "met4": {
+          "3200": 3
+        },
+        "met5": {
+          "1600": 2,
+          "3200": 2
+        }
+      },
+      "differences": {},
+      "passed": true
+    },
+    "Vbias": {
+      "pads": [
+        "analog_io[37]",
+        "analog_io[39]"
+      ],
+      "pad_clusters": [
+        4651,
+        4651
+      ],
+      "macro_clusters": [
+        4651,
+        4651,
+        4651,
+        4651,
+        4651,
+        4651,
+        4651,
+        4651
+      ],
+      "shapes_connected": 8,
+      "required_shapes": 8,
+      "foreign_pads": [],
+      "foreign_macro_pins": [],
+      "missed_shapes_nm": [],
+      "joined_outside_macro": true,
+      "tap_count": 16,
+      "join": {
+        "layer": "met4",
+        "axis_nm": 140000,
+        "entries_nm": [
+          3558120,
+          3126120
+        ],
+        "outputs_nm": [
+          1700000,
+          3050000
+        ]
+      },
+      "farthest_point_um": 1950.0,
+      "via_checks": {
+        "via3": {
+          "cuts": 408,
+          "expected_cuts": 408,
+          "size_nm": 200,
+          "arrays": {
+            "8x3": 16,
+            "4x3": 2
+          },
+          "pitch_nm": 400
+        },
+        "via4": {
+          "cuts": 30,
+          "expected_cuts": 30,
+          "size_nm": 800,
+          "arrays": {
+            "2x2": 6,
+            "2x1": 2,
+            "1x1": 2
+          },
+          "pitch_nm": 1600
+        }
+      },
+      "covered_run_widths_nm": {
+        "met3": {
+          "1300": 2,
+          "1200": 16
+        },
+        "met4": {
+          "3200": 3
+        },
+        "met5": {
+          "1600": 2,
+          "3200": 2
+        }
+      },
+      "differences": {},
+      "passed": true
+    },
+    "Bias_comp2": {
+      "pads": [
+        "analog_io[44]",
+        "analog_io[45]"
+      ],
+      "pad_clusters": [
+        4567,
+        4567
+      ],
+      "macro_clusters": [
+        4567,
+        4567,
+        4567,
+        4567
+      ],
+      "shapes_connected": 4,
+      "required_shapes": 4,
+      "foreign_pads": [],
+      "foreign_macro_pins": [],
+      "missed_shapes_nm": [],
+      "joined_outside_macro": true,
+      "tap_count": 8,
+      "join": {
+        "layer": "met4",
+        "axis_nm": 197000,
+        "entries_nm": [
+          1624120,
+          1408120
+        ],
+        "outputs_nm": [
+          1718600,
+          3068600
+        ]
+      },
+      "farthest_point_um": 1950.0,
+      "via_checks": {
+        "via3": {
+          "cuts": 216,
+          "expected_cuts": 216,
+          "size_nm": 200,
+          "arrays": {
+            "8x3": 8,
+            "4x3": 2
+          },
+          "pitch_nm": 400
+        },
+        "via4": {
+          "cuts": 30,
+          "expected_cuts": 30,
+          "size_nm": 800,
+          "arrays": {
+            "2x2": 6,
+            "2x1": 2,
+            "1x1": 2
+          },
+          "pitch_nm": 1600
+        }
+      },
+      "covered_run_widths_nm": {
+        "met3": {
+          "1300": 2,
+          "1200": 8
+        },
+        "met4": {
+          "3200": 3
+        },
+        "met5": {
+          "1600": 2,
+          "3200": 2
+        }
+      },
+      "differences": {},
+      "passed": true
+    },
+    "dc_bias": {
+      "pads": [
+        "analog_io[46]",
+        "analog_io[47]"
+      ],
+      "pad_clusters": [
+        4441,
+        4441
+      ],
+      "macro_clusters": [
+        4441,
+        4441,
+        4441,
+        4441
+      ],
+      "shapes_connected": 4,
+      "required_shapes": 4,
+      "foreign_pads": [],
+      "foreign_macro_pins": [],
+      "missed_shapes_nm": [],
+      "joined_outside_macro": true,
+      "tap_count": 8,
+      "join": {
+        "layer": "met4",
+        "axis_nm": 216000,
+        "entries_nm": [
+          1196370,
+          976120
+        ],
+        "outputs_nm": [
+          1737300,
+          3074800
+        ]
+      },
+      "farthest_point_um": 1950.0,
+      "via_checks": {
+        "via3": {
+          "cuts": 216,
+          "expected_cuts": 216,
+          "size_nm": 200,
+          "arrays": {
+            "8x3": 8,
+            "4x3": 2
+          },
+          "pitch_nm": 400
+        },
+        "via4": {
+          "cuts": 30,
+          "expected_cuts": 30,
+          "size_nm": 800,
+          "arrays": {
+            "2x2": 6,
+            "1x1": 2,
+            "2x1": 2
+          },
+          "pitch_nm": 1600
+        }
+      },
+      "covered_run_widths_nm": {
+        "met3": {
+          "1300": 2,
+          "1200": 8
+        },
+        "met4": {
+          "1600": 1,
+          "3200": 3
+        },
+        "met5": {
+          "1600": 2,
+          "3200": 2
+        }
+      },
+      "differences": {},
+      "passed": true
+    },
+    "Vcc_read": {
+      "pads": [
+        "analog_io[19]",
+        "analog_io[28]"
+      ],
+      "pad_clusters": [
+        4679,
+        4679
+      ],
+      "macro_clusters": [
+        4679,
+        4679,
+        4679,
+        4679,
+        4679,
+        4679
+      ],
+      "shapes_connected": 6,
+      "required_shapes": 6,
+      "foreign_pads": [],
+      "foreign_macro_pins": [],
+      "missed_shapes_nm": [],
+      "joined_outside_macro": true,
+      "tap_count": 36,
+      "join": {
+        "layer": "met5",
+        "axis_nm": 4457800,
+        "entries_nm": [
+          4850120,
+          2216120
+        ],
+        "outputs_nm": [
+          1301800,
+          5298200
+        ]
+      },
+      "farthest_point_um": 608.73,
+      "via_checks": {
+        "via2": {
+          "cuts": 6,
+          "expected_cuts": 6,
+          "size_nm": 200,
+          "arrays": {
+            "1x3": 2
+          },
+          "pitch_nm": 400
+        },
+        "via3": {
+          "cuts": 24,
+          "expected_cuts": 24,
+          "size_nm": 200,
+          "arrays": {
+            "4x3": 2
+          },
+          "pitch_nm": 400
+        },
+        "via4": {
+          "cuts": 204,
+          "expected_cuts": 204,
+          "size_nm": 800,
+          "arrays": {
+            "2x2": 50,
+            "1x2": 2
+          },
+          "pitch_nm": 1600
+        }
+      },
+      "covered_run_widths_nm": {
+        "met2": {
+          "500": 2
+        },
+        "met4": {
+          "1600": 2,
+          "3200": 2
+        },
+        "met5": {
+          "3200": 7
+        }
+      },
+      "differences": {},
+      "passed": true
+    },
+    "Vcc_set": {
+      "pads": [
+        "analog_io[30]",
+        "analog_io[34]"
+      ],
+      "pad_clusters": [
+        4683,
+        4683
+      ],
+      "macro_clusters": [
+        4683,
+        4683,
+        4683,
+        4683,
+        4683,
+        4683
+      ],
+      "shapes_connected": 6,
+      "required_shapes": 6,
+      "foreign_pads": [],
+      "foreign_macro_pins": [],
+      "missed_shapes_nm": [],
+      "joined_outside_macro": true,
+      "tap_count": 36,
+      "join": {
+        "layer": "met5",
+        "axis_nm": 4465600,
+        "entries_nm": [
+          1262120,
+          233120
+        ],
+        "outputs_nm": [
+          1297600,
+          5302400
+        ]
+      },
+      "farthest_point_um": 614.53,
+      "via_checks": {
+        "via2": {
+          "cuts": 6,
+          "expected_cuts": 6,
+          "size_nm": 200,
+          "arrays": {
+            "1x3": 2
+          },
+          "pitch_nm": 400
+        },
+        "via3": {
+          "cuts": 24,
+          "expected_cuts": 24,
+          "size_nm": 200,
+          "arrays": {
+            "4x3": 2
+          },
+          "pitch_nm": 400
+        },
+        "via4": {
+          "cuts": 204,
+          "expected_cuts": 204,
+          "size_nm": 800,
+          "arrays": {
+            "2x2": 50,
+            "1x2": 2
+          },
+          "pitch_nm": 1600
+        }
+      },
+      "covered_run_widths_nm": {
+        "met2": {
+          "500": 2
+        },
+        "met4": {
+          "1600": 2,
+          "3200": 2
+        },
+        "met5": {
+          "3200": 7
+        }
+      },
+      "differences": {},
+      "passed": true
+    },
+    "Vcc_wl_read": {
+      "pads": [
+        "analog_io[20]",
+        "analog_io[27]"
+      ],
+      "pad_clusters": [
+        4688,
+        4688
+      ],
+      "macro_clusters": [
+        4688,
+        4688
+      ],
+      "shapes_connected": 2,
+      "required_shapes": 2,
+      "foreign_pads": [],
+      "foreign_macro_pins": [],
+      "missed_shapes_nm": [],
+      "joined_outside_macro": true,
+      "tap_count": 12,
+      "join": {
+        "layer": "met5",
+        "axis_nm": 4473400,
+        "entries_nm": [
+          4592120,
+          2473120
+        ],
+        "outputs_nm": [
+          1293400,
+          5306600
+        ]
+      },
+      "farthest_point_um": 620.33,
+      "via_checks": {
+        "via2": {
+          "cuts": 6,
+          "expected_cuts": 6,
+          "size_nm": 200,
+          "arrays": {
+            "1x3": 2
+          },
+          "pitch_nm": 400
+        },
+        "via3": {
+          "cuts": 24,
+          "expected_cuts": 24,
+          "size_nm": 200,
+          "arrays": {
+            "4x3": 2
+          },
+          "pitch_nm": 400
+        },
+        "via4": {
+          "cuts": 108,
+          "expected_cuts": 108,
+          "size_nm": 800,
+          "arrays": {
+            "2x2": 26,
+            "1x2": 2
+          },
+          "pitch_nm": 1600
+        }
+      },
+      "covered_run_widths_nm": {
+        "met2": {
+          "500": 2
+        },
+        "met4": {
+          "1600": 2,
+          "3200": 2
+        },
+        "met5": {
+          "3200": 7
+        }
+      },
+      "differences": {},
+      "passed": true
+    },
+    "Vcc_wl_reset": {
+      "pads": [
+        "analog_io[31]",
+        "analog_io[33]"
+      ],
+      "pad_clusters": [
+        4692,
+        4692
+      ],
+      "macro_clusters": [
+        4692,
+        4692
+      ],
+      "shapes_connected": 2,
+      "required_shapes": 2,
+      "foreign_pads": [],
+      "foreign_macro_pins": [],
+      "missed_shapes_nm": [],
+      "joined_outside_macro": true,
+      "tap_count": 12,
+      "join": {
+        "layer": "met5",
+        "axis_nm": 4489000,
+        "entries_nm": [
+          1002120,
+          490120
+        ],
+        "outputs_nm": [
+          1285000,
+          5315000
+        ]
+      },
+      "farthest_point_um": 631.93,
+      "via_checks": {
+        "via2": {
+          "cuts": 6,
+          "expected_cuts": 6,
+          "size_nm": 200,
+          "arrays": {
+            "1x3": 2
+          },
+          "pitch_nm": 400
+        },
+        "via3": {
+          "cuts": 24,
+          "expected_cuts": 24,
+          "size_nm": 200,
+          "arrays": {
+            "4x3": 2
+          },
+          "pitch_nm": 400
+        },
+        "via4": {
+          "cuts": 108,
+          "expected_cuts": 108,
+          "size_nm": 800,
+          "arrays": {
+            "2x2": 26,
+            "1x2": 2
+          },
+          "pitch_nm": 1600
+        }
+      },
+      "covered_run_widths_nm": {
+        "met2": {
+          "500": 2
+        },
+        "met4": {
+          "1600": 2,
+          "3200": 2
+        },
+        "met5": {
+          "3200": 7
+        }
+      },
+      "differences": {},
+      "passed": true
+    },
+    "Vcc_wl_set": {
+      "pads": [
+        "analog_io[24]",
+        "analog_io[26]"
+      ],
+      "pad_clusters": [
+        4691,
+        4691
+      ],
+      "macro_clusters": [
+        4691,
+        4691
+      ],
+      "shapes_connected": 2,
+      "required_shapes": 2,
+      "foreign_pads": [],
+      "foreign_macro_pins": [],
+      "missed_shapes_nm": [],
+      "joined_outside_macro": true,
+      "tap_count": 12,
+      "join": {
+        "layer": "met5",
+        "axis_nm": 4481200,
+        "entries_nm": [
+          3496120,
+          2982120
+        ],
+        "outputs_nm": [
+          1289200,
+          5310800
+        ]
+      },
+      "farthest_point_um": 626.13,
+      "via_checks": {
+        "via2": {
+          "cuts": 6,
+          "expected_cuts": 6,
+          "size_nm": 200,
+          "arrays": {
+            "1x3": 2
+          },
+          "pitch_nm": 400
+        },
+        "via3": {
+          "cuts": 24,
+          "expected_cuts": 24,
+          "size_nm": 200,
+          "arrays": {
+            "4x3": 2
+          },
+          "pitch_nm": 400
+        },
+        "via4": {
+          "cuts": 108,
+          "expected_cuts": 108,
+          "size_nm": 800,
+          "arrays": {
+            "1x2": 2,
+            "2x2": 26
+          },
+          "pitch_nm": 1600
+        }
+      },
+      "covered_run_widths_nm": {
+        "met2": {
+          "500": 2
+        },
+        "met4": {
+          "1600": 2,
+          "3200": 2
+        },
+        "met5": {
+          "3200": 7
+        }
+      },
+      "differences": {},
+      "passed": true
+    },
+    "VCC_SNEAK": {
+      "pads": [
+        "analog_io[18]",
+        "analog_io[29]"
+      ],
+      "pad_clusters": [
+        4675,
+        4675
+      ],
+      "macro_clusters": [
+        4675,
+        4675,
+        4675,
+        4675,
+        4675,
+        4675
+      ],
+      "shapes_connected": 6,
+      "required_shapes": 6,
+      "foreign_pads": [],
+      "foreign_macro_pins": [],
+      "missed_shapes_nm": [],
+      "joined_outside_macro": true,
+      "tap_count": 36,
+      "join": {
+        "layer": "met5",
+        "axis_nm": 4450000,
+        "entries_nm": [
+          5359120,
+          1771120
+        ],
+        "outputs_nm": [
+          1306000,
+          5294000
+        ]
+      },
+      "farthest_point_um": 602.93,
+      "via_checks": {
+        "via2": {
+          "cuts": 14,
+          "expected_cuts": 14,
+          "size_nm": 200,
+          "arrays": {
+            "1x7": 2
+          },
+          "pitch_nm": 400
+        },
+        "via3": {
+          "cuts": 98,
+          "expected_cuts": 98,
+          "size_nm": 200,
+          "arrays": {
+            "7x7": 2
+          },
+          "pitch_nm": 400
+        },
+        "via4": {
+          "cuts": 208,
+          "expected_cuts": 208,
+          "size_nm": 800,
+          "arrays": {
+            "2x2": 52
+          },
+          "pitch_nm": 1600
+        }
+      },
+      "covered_run_widths_nm": {
+        "met2": {
+          "500": 2
+        },
+        "met4": {
+          "3000": 2,
+          "3200": 2
+        },
+        "met5": {
+          "4000": 7
+        }
+      },
+      "differences": {},
+      "passed": true
+    }
+  },
+  "obstructions": {
+    "met5": {
+      "supply_contact_um2": 0.0,
+      "analog_contact_um2": 0.0,
+      "digital_contact_um2": 0.0,
+      "forbidden": {
+        "pieces": 0,
+        "area_um2": 0.0,
+        "examples_nm": []
+      }
+    },
+    "met4": {
+      "supply_contact_um2": 8117.7728,
+      "analog_contact_um2": 1428.48,
+      "digital_contact_um2": 0.0,
+      "forbidden": {
+        "pieces": 0,
+        "area_um2": 0.0,
+        "examples_nm": []
+      }
+    },
+    "met3": {
+      "supply_contact_um2": 0.0,
+      "analog_contact_um2": 0.0,
+      "digital_contact_um2": 0.0,
+      "forbidden": {
+        "pieces": 0,
+        "area_um2": 0.0,
+        "examples_nm": []
+      }
+    },
+    "met2": {
+      "supply_contact_um2": 0.0,
+      "analog_contact_um2": 0.0,
+      "digital_contact_um2": 0.0,
+      "forbidden": {
+        "pieces": 0,
+        "area_um2": 0.0,
+        "examples_nm": []
+      }
+    },
+    "met1": {
+      "supply_contact_um2": 0.0,
+      "analog_contact_um2": 0.0,
+      "digital_contact_um2": 0.0,
+      "forbidden": {
+        "pieces": 0,
+        "area_um2": 0.0,
+        "examples_nm": []
+      }
+    },
+    "li1": {
+      "supply_contact_um2": 0.0,
+      "analog_contact_um2": 0.0,
+      "digital_contact_um2": 0.0,
+      "forbidden": {
+        "pieces": 0,
+        "area_um2": 0.0,
+        "examples_nm": []
+      }
+    }
+  },
+  "power": {
+    "frame_accesses": 52,
+    "rails": {
+      "vddio": {
+        "clusters": [
+          657,
+          657,
+          657,
+          657
+        ],
+        "shorted_rails": []
+      },
+      "vssio": {
+        "clusters": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "shorted_rails": []
+      },
+      "vccd": {
+        "clusters": [
+          491,
+          491
+        ],
+        "shorted_rails": []
+      },
+      "vssd": {
+        "clusters": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "shorted_rails": []
+      },
+      "vdda": {
+        "clusters": [
+          15,
+          15,
+          15,
+          15
+        ],
+        "shorted_rails": []
+      },
+      "vssa": {
+        "clusters": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shorted_rails": []
+      },
+      "vdda1": {
+        "clusters": [
+          262,
+          262,
+          262,
+          262
+        ],
+        "shorted_rails": []
+      },
+      "vssa1": {
+        "clusters": [
+          4705,
+          4705,
+          4705,
+          4705,
+          4705,
+          4705
+        ],
+        "shorted_rails": []
+      },
+      "vccd1": {
+        "clusters": [
+          167,
+          167,
+          167
+        ],
+        "shorted_rails": []
+      },
+      "vssd1": {
+        "clusters": [
+          34,
+          34,
+          34
+        ],
+        "shorted_rails": []
+      },
+      "vdda2": {
+        "clusters": [
+          4707,
+          4707
+        ],
+        "shorted_rails": []
+      },
+      "vssa2": {
+        "clusters": [
+          5119,
+          5119
+        ],
+        "shorted_rails": []
+      },
+      "vccd2": {
+        "clusters": [
+          4664,
+          4664,
+          4664
+        ],
+        "shorted_rails": []
+      },
+      "vssd2": {
+        "clusters": [
+          4706,
+          4706,
+          4706
+        ],
+        "shorted_rails": []
+      }
+    },
+    "macro": {
+      "VDDC1": {
+        "target": "vccd1",
+        "connected": 122,
+        "required": 122,
+        "missed": []
+      },
+      "VDDC2": {
+        "target": "vccd2",
+        "connected": 40,
+        "required": 40,
+        "missed": []
+      },
+      "VDDA1": {
+        "target": "vdda",
+        "connected": 61,
+        "required": 61,
+        "missed": []
+      },
+      "VDDA2": {
+        "target": "vdda1",
+        "connected": 6,
+        "required": 6,
+        "missed": []
+      },
+      "VSS": {
+        "target": "vssd1",
+        "connected": 241,
+        "required": 241,
+        "missed": []
+      }
+    },
+    "connected": 470,
+    "required": 470,
+    "errors": []
+  },
+  "errors": [],
+  "passed": true
+}

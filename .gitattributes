@@ -1,0 +1,22 @@
+# Keep the Linux flow and supplied GEN1 text views portable across Windows checkouts.
+*.sh text eol=lf
+*.py text eol=lf
+*.v text eol=lf
+*.sv text eol=lf
+*.tcl text eol=lf
+*.magicrc text eol=lf
+*.sdc text eol=lf
+*.def text eol=lf
+*.lib text eol=lf
+*.lef text eol=lf
+*.json text eol=lf
+*.cfg text eol=lf
+*.gds binary
+Makefile text eol=lf
+*.xz binary
+*.gz binary
+*.sdf text eol=lf
+*.rpt text eol=lf
+*.csv -text
+# Preserve exact report bytes included in the SHA-256 manifest.
+signoff/** -text

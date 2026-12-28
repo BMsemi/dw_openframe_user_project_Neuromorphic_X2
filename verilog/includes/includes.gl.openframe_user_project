@@ -1,0 +1,6 @@
++define+NEUROMORPHIC_X2_WB_BEH_AS_RTL
+# Double-wide openframe user project GL includes
+-v $(USER_PROJECT_VERILOG)/gl/dw_vccd1_connection.v
+-v $(USER_PROJECT_VERILOG)/gl/dw_vssd1_connection.v
+-v $(USER_PROJECT_VERILOG)/beh_model/Neuromorphic_X2_wb_beh.v
+-v $(USER_PROJECT_VERILOG)/gl/double_wide_openframe_project_wrapper.v

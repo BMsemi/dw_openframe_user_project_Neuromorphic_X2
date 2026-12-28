@@ -1,0 +1,427 @@
+{
+  "scope": "DW padframe analog and power interface connectivity only",
+  "top": "double_wide_chip_io",
+  "wrapper_transform_nm": "r0 210685,210685",
+  "frame_accesses": {
+    "met2": 680,
+    "met3": 606
+  },
+  "pad_master": "sky130_ef_io__gpiov2_pad",
+  "protected_path": "PAD through two sky130_fd_io__res75only_small elements to PAD_A_ESD_0_H",
+  "gpio_count": 63,
+  "analog": {
+    "Iref": {
+      "pads": [
+        40,
+        41
+      ],
+      "bond_centers_nm": [
+        [
+          64215,
+          3100500
+        ],
+        [
+          64215,
+          2884500
+        ]
+      ],
+      "protected_terminal_cluster": 2823,
+      "connected": 8,
+      "expected": 8
+    },
+    "Vcomp": {
+      "pads": [
+        42,
+        43
+      ],
+      "bond_centers_nm": [
+        [
+          64215,
+          2668500
+        ],
+        [
+          64215,
+          2030500
+        ]
+      ],
+      "protected_terminal_cluster": 2826,
+      "connected": 8,
+      "expected": 8
+    },
+    "Vbias": {
+      "pads": [
+        37,
+        39
+      ],
+      "bond_centers_nm": [
+        [
+          64215,
+          3748500
+        ],
+        [
+          64215,
+          3316500
+        ]
+      ],
+      "protected_terminal_cluster": 2818,
+      "connected": 8,
+      "expected": 8
+    },
+    "Bias_comp2": {
+      "pads": [
+        44,
+        45
+      ],
+      "bond_centers_nm": [
+        [
+          64215,
+          1814500
+        ],
+        [
+          64215,
+          1598500
+        ]
+      ],
+      "protected_terminal_cluster": 2646,
+      "connected": 4,
+      "expected": 4
+    },
+    "dc_bias": {
+      "pads": [
+        46,
+        47
+      ],
+      "bond_centers_nm": [
+        [
+          64215,
+          1382500
+        ],
+        [
+          64215,
+          1166500
+        ]
+      ],
+      "protected_terminal_cluster": 2415,
+      "connected": 4,
+      "expected": 4
+    },
+    "Vcc_read": {
+      "pads": [
+        19,
+        28
+      ],
+      "bond_centers_nm": [
+        [
+          5040500,
+          5123785
+        ],
+        [
+          2406500,
+          5123785
+        ]
+      ],
+      "protected_terminal_cluster": 2854,
+      "connected": 6,
+      "expected": 6
+    },
+    "Vcc_set": {
+      "pads": [
+        30,
+        34
+      ],
+      "bond_centers_nm": [
+        [
+          1452500,
+          5123785
+        ],
+        [
+          423500,
+          5123785
+        ]
+      ],
+      "protected_terminal_cluster": 2858,
+      "connected": 6,
+      "expected": 6
+    },
+    "Vcc_wl_read": {
+      "pads": [
+        20,
+        27
+      ],
+      "bond_centers_nm": [
+        [
+          4782500,
+          5123785
+        ],
+        [
+          2663500,
+          5123785
+        ]
+      ],
+      "protected_terminal_cluster": 2861,
+      "connected": 2,
+      "expected": 2
+    },
+    "Vcc_wl_reset": {
+      "pads": [
+        31,
+        33
+      ],
+      "bond_centers_nm": [
+        [
+          1194500,
+          5123785
+        ],
+        [
+          680500,
+          5123785
+        ]
+      ],
+      "protected_terminal_cluster": 2868,
+      "connected": 2,
+      "expected": 2
+    },
+    "Vcc_wl_set": {
+      "pads": [
+        24,
+        26
+      ],
+      "bond_centers_nm": [
+        [
+          3686500,
+          5123785
+        ],
+        [
+          3172500,
+          5123785
+        ]
+      ],
+      "protected_terminal_cluster": 2864,
+      "connected": 2,
+      "expected": 2
+    },
+    "VCC_SNEAK": {
+      "pads": [
+        18,
+        29
+      ],
+      "bond_centers_nm": [
+        [
+          5549500,
+          5123785
+        ],
+        [
+          1961500,
+          5123785
+        ]
+      ],
+      "protected_terminal_cluster": 2853,
+      "connected": 6,
+      "expected": 6
+    }
+  },
+  "power": {
+    "frame_accesses": 52,
+    "rails": {
+      "vddio": {
+        "clusters": [
+          1011,
+          1011,
+          1011,
+          1011
+        ],
+        "shorted_rails": []
+      },
+      "vssio": {
+        "clusters": [
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13
+        ],
+        "shorted_rails": []
+      },
+      "vccd": {
+        "clusters": [
+          1021,
+          1021
+        ],
+        "shorted_rails": []
+      },
+      "vssd": {
+        "clusters": [
+          52,
+          52,
+          52,
+          52
+        ],
+        "shorted_rails": []
+      },
+      "vdda": {
+        "clusters": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "shorted_rails": []
+      },
+      "vssa": {
+        "clusters": [
+          51,
+          51,
+          51,
+          51
+        ],
+        "shorted_rails": []
+      },
+      "vdda1": {
+        "clusters": [
+          2830,
+          2830,
+          2830,
+          2830
+        ],
+        "shorted_rails": []
+      },
+      "vssa1": {
+        "clusters": [
+          2834,
+          2834,
+          2834,
+          2834,
+          2834,
+          2834
+        ],
+        "shorted_rails": []
+      },
+      "vccd1": {
+        "clusters": [
+          1127,
+          1127,
+          1127
+        ],
+        "shorted_rails": []
+      },
+      "vssd1": {
+        "clusters": [
+          1122,
+          1122,
+          1122
+        ],
+        "shorted_rails": []
+      },
+      "vdda2": {
+        "clusters": [
+          2887,
+          2887
+        ],
+        "shorted_rails": []
+      },
+      "vssa2": {
+        "clusters": [
+          3627,
+          3627
+        ],
+        "shorted_rails": []
+      },
+      "vccd2": {
+        "clusters": [
+          2899,
+          2899,
+          2899
+        ],
+        "shorted_rails": []
+      },
+      "vssd2": {
+        "clusters": [
+          2898,
+          2898,
+          2898
+        ],
+        "shorted_rails": []
+      }
+    },
+    "macro": {
+      "VDDC1": {
+        "target": "vccd1",
+        "connected": 122,
+        "required": 122,
+        "missed": []
+      },
+      "VDDC2": {
+        "target": "vccd2",
+        "connected": 40,
+        "required": 40,
+        "missed": []
+      },
+      "VDDA1": {
+        "target": "vdda",
+        "connected": 61,
+        "required": 61,
+        "missed": []
+      },
+      "VDDA2": {
+        "target": "vdda1",
+        "connected": 6,
+        "required": 6,
+        "missed": []
+      },
+      "VSS": {
+        "target": "vssd1",
+        "connected": 241,
+        "required": 241,
+        "missed": []
+      }
+    },
+    "connected": 470,
+    "required": 470,
+    "errors": []
+  },
+  "supply_bonds": {
+    "vccd1_pad": 1127,
+    "vccd2_pad": 2899,
+    "vccd_pad": 1021,
+    "vdda1_pad[0]": 2830,
+    "vdda1_pad[1]": 2830,
+    "vdda2_pad": 2887,
+    "vdda_pad[0]": 50,
+    "vdda_pad[1]": 50,
+    "vddio_pad[0]": 1011,
+    "vddio_pad[1]": 1011,
+    "vssa1_pad[0]": 2834,
+    "vssa1_pad[1]": 2834,
+    "vssa1_pad[2]": 2834,
+    "vssa2_pad": 3627,
+    "vssa_pad[0]": 51,
+    "vssa_pad[1]": 51,
+    "vssd1_pad": 1122,
+    "vssd2_pad": 2898,
+    "vssd_pad[0]": 52,
+    "vssd_pad[1]": 52,
+    "vssio_pad[0]": 13,
+    "vssio_pad[1]": 13,
+    "vssio_pad[2]": 13,
+    "vssio_pad[3]": 13
+  },
+  "errors": [],
+  "passed": true,
+  "mapping": {
+    "reused_leaves": [
+      "VIA_M1M2_PR",
+      "VIA_M2M3_PR",
+      "VIA_M3M4_PR",
+      "VIA_M4M5_PR"
+    ],
+    "renamed_conflicts": {}
+  },
+  "sha256": {
+    "harness": "ada03899570ac71cd27669ff168f19fc99f65c21e71e2fc55ebd1e5c6d450a37",
+    "wrapper": "040669bb8cdb41d652d17ccbce1e84ec856d8bd7c654edb140c27e408c20ad92",
+    "assembly": "21292bcc68d6f7047f7952cfc965a79851fe8b27f2898ecdd7ef6f14bd49eea7"
+  }
+}

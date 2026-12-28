@@ -1,0 +1,162 @@
+{
+  "frame_accesses": 52,
+  "rails": {
+    "vddio": {
+      "clusters": [
+        657,
+        657,
+        657,
+        657
+      ],
+      "shorted_rails": []
+    },
+    "vssio": {
+      "clusters": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "shorted_rails": []
+    },
+    "vccd": {
+      "clusters": [
+        491,
+        491
+      ],
+      "shorted_rails": []
+    },
+    "vssd": {
+      "clusters": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "shorted_rails": []
+    },
+    "vdda": {
+      "clusters": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "shorted_rails": []
+    },
+    "vssa": {
+      "clusters": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "shorted_rails": []
+    },
+    "vdda1": {
+      "clusters": [
+        262,
+        262,
+        262,
+        262
+      ],
+      "shorted_rails": []
+    },
+    "vssa1": {
+      "clusters": [
+        4705,
+        4705,
+        4705,
+        4705,
+        4705,
+        4705
+      ],
+      "shorted_rails": []
+    },
+    "vccd1": {
+      "clusters": [
+        167,
+        167,
+        167
+      ],
+      "shorted_rails": []
+    },
+    "vssd1": {
+      "clusters": [
+        34,
+        34,
+        34
+      ],
+      "shorted_rails": []
+    },
+    "vdda2": {
+      "clusters": [
+        4707,
+        4707
+      ],
+      "shorted_rails": []
+    },
+    "vssa2": {
+      "clusters": [
+        5119,
+        5119
+      ],
+      "shorted_rails": []
+    },
+    "vccd2": {
+      "clusters": [
+        4664,
+        4664,
+        4664
+      ],
+      "shorted_rails": []
+    },
+    "vssd2": {
+      "clusters": [
+        4706,
+        4706,
+        4706
+      ],
+      "shorted_rails": []
+    }
+  },
+  "macro": {
+    "VDDC1": {
+      "target": "vccd1",
+      "connected": 122,
+      "required": 122,
+      "missed": []
+    },
+    "VDDC2": {
+      "target": "vccd2",
+      "connected": 40,
+      "required": 40,
+      "missed": []
+    },
+    "VDDA1": {
+      "target": "vdda",
+      "connected": 61,
+      "required": 61,
+      "missed": []
+    },
+    "VDDA2": {
+      "target": "vdda1",
+      "connected": 6,
+      "required": 6,
+      "missed": []
+    },
+    "VSS": {
+      "target": "vssd1",
+      "connected": 241,
+      "required": 241,
+      "missed": []
+    }
+  },
+  "connected": 470,
+  "required": 470,
+  "errors": []
+}

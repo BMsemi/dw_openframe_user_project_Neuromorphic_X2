@@ -1,0 +1,200 @@
+{
+  "def/double_wide_openframe_project_wrapper.def.gz": {
+    "sha256": "6ec47799ec32de1a72227150e9cebca99ff4d047b3bcf10dea4292a706ba5e6f",
+    "unpacked_sha256": "fe379c42b73fb6428c859f8d69c7326c590a3f1c3006644116905431287885b7"
+  },
+  "gds/Neuromorphic_X2_wb.gds": {
+    "sha256": "24efe14fcfd4572abeb825f52d6c32fc65b2937e7e7f75974f38d18a706f1a06"
+  },
+  "gds/double_wide_openframe_project_wrapper.gds.gz": {
+    "sha256": "fe70a45fe632386295b0fc21dc22a9f06b50e8b156719e043b2c9fc80b6ed3b7",
+    "unpacked_sha256": "040669bb8cdb41d652d17ccbce1e84ec856d8bd7c654edb140c27e408c20ad92"
+  },
+  "lef/Neuromorphic_X2_wb.lef": {
+    "sha256": "125d7c39891f559a56bed94d12b726aeed62e7446c04c72eee02dae096d71a49"
+  },
+  "lef/double_wide_openframe_project_wrapper.lef": {
+    "sha256": "1c0f3d0f423f59a56d751cac823b604949b065f83eaf60c6a20debddc2312821"
+  },
+  "lib/Neuromorphic_X2_wb.lib": {
+    "sha256": "862633dce1ae273ceda0ffb2d58866814af2e0f5e5b55565510629440c89ceaf"
+  },
+  "lib/double_wide_openframe_project_wrapper.lib": {
+    "sha256": "493bb9810f4c54bcde24e3aa4a853d254f37484015bc70f2b56912acef65d615"
+  },
+  "lib/multicorner/double_wide_openframe_project_wrapper__max_ff_n40C_1v95.lib": {
+    "sha256": "30591c12c321447891924e59552d8283b5642932bb03f2e394e3c131a492f339"
+  },
+  "lib/multicorner/double_wide_openframe_project_wrapper__max_ss_100C_1v60.lib": {
+    "sha256": "f611dda19369f94804baa6cfe3abff36e67e540620f8a07ca7c21f112367c483"
+  },
+  "lib/multicorner/double_wide_openframe_project_wrapper__max_tt_025C_1v80.lib": {
+    "sha256": "953d31d5d43aaec9f2519729e04b3264f6a5a355fc87b1e4952496939730dafa"
+  },
+  "lib/multicorner/double_wide_openframe_project_wrapper__min_ff_n40C_1v95.lib": {
+    "sha256": "6c3d4d050b0e37cc95b65e65f5d570a4523e1be3aec6ff1892170f882bc47fcc"
+  },
+  "lib/multicorner/double_wide_openframe_project_wrapper__min_ss_100C_1v60.lib": {
+    "sha256": "9bdaf6abe323430e35ef8edec831ee1191c4e15279403c6561dfe07fab9223eb"
+  },
+  "lib/multicorner/double_wide_openframe_project_wrapper__min_tt_025C_1v80.lib": {
+    "sha256": "84a5bcc29a02400cdb5b4994a1de2a73bb99c3520792820138c3c907e1fe4655"
+  },
+  "lib/multicorner/double_wide_openframe_project_wrapper__nom_ff_n40C_1v95.lib": {
+    "sha256": "8bc01ea99db197ec34b6edf86c75b3e4b4303a0cb9491a5fe121af2743d67fa8"
+  },
+  "lib/multicorner/double_wide_openframe_project_wrapper__nom_ss_100C_1v60.lib": {
+    "sha256": "4c138e688fb878ce93087cd9ecd2a5d757a2d26c1baad8c819bdcdc4c0815908"
+  },
+  "lib/multicorner/double_wide_openframe_project_wrapper__nom_tt_025C_1v80.lib": {
+    "sha256": "493bb9810f4c54bcde24e3aa4a853d254f37484015bc70f2b56912acef65d615"
+  },
+  "mag/double_wide_openframe_project_wrapper.mag.xz": {
+    "sha256": "b90de819e91a40f118b27d051c5e76d809183473d7957470f4433f59cc5a912c",
+    "unpacked_sha256": "871e3c47b994c1624dcd86298086d83ccb35885ff2132567b6821ccc474f00ba"
+  },
+  "signoff/double_wide_openframe_project_wrapper/X2_analog_pairs.csv": {
+    "sha256": "b24e364c9652a81c41feca9256cdb681ee26b1de4b1918ea8169e6023c7a11dc"
+  },
+  "signoff/double_wide_openframe_project_wrapper/X2_metrics.json": {
+    "sha256": "754ffb4be2cb67af94cfd9bc66f7d23939df42585866e8e4c66a42a0c99fc66b"
+  },
+  "signoff/double_wide_openframe_project_wrapper/X2_tap_comparison.csv": {
+    "sha256": "845323405267c69da90063f26a52ef00b17d9c4b2c7ef5b03686a3856b80b5c0"
+  },
+  "signoff/double_wide_openframe_project_wrapper/X2_timing.csv": {
+    "sha256": "dda7b895644268ec3eabaf57ad59fe1363ede161be568adad31629fab24051ca"
+  },
+  "signoff/double_wide_openframe_project_wrapper/analog.json": {
+    "sha256": "4945d5da0779a919c61f40173f88fb06098898103743614ed9d31db2e4e958e5"
+  },
+  "signoff/double_wide_openframe_project_wrapper/assembled.json": {
+    "sha256": "03bf14e8d71316ebdbc1168975eac5ad6c7d07b8ebe27d9bbe361bed48fc7a37"
+  },
+  "signoff/double_wide_openframe_project_wrapper/nets.json": {
+    "sha256": "8529dbf151ba15d3da7d27e13851be7c8c7282ebb4fbd60550696a6b616f2bd1"
+  },
+  "signoff/double_wide_openframe_project_wrapper/nl/double_wide_openframe_project_wrapper.nl.v.gz": {
+    "sha256": "c5ff82843533aace1b411c8f4f6c60fd41135ab2937972786d8f818a72234fee",
+    "unpacked_sha256": "8c94160106d7c98d317a29657baa8d7d6104c6d675176a4d7d90a2566a4b48a2"
+  },
+  "signoff/double_wide_openframe_project_wrapper/power.json": {
+    "sha256": "8884581094865d5c4792e9f63bcae0696c5e7beb5439db4f65c95f7fe735075a"
+  },
+  "signoff/double_wide_openframe_project_wrapper/reports/X2FINAL/04-openroad-stapostpnr/state_out.json": {
+    "sha256": "3f31b4ba88dafde7d7124bf20c398b6fa4a58ca17b11f3f088b53cad613ed7fe"
+  },
+  "signoff/double_wide_openframe_project_wrapper/reports/X2FINAL/04-openroad-stapostpnr/summary.rpt": {
+    "sha256": "4191b02fa06c337daa5cf33339615af88de03fc23bb463cd15d15c83319dcbf7"
+  },
+  "signoff/double_wide_openframe_project_wrapper/reports/X2FINAL/08-checker-xor/state_out.json": {
+    "sha256": "c259d48e1ee88479008a4cb7177bab777fbc1d6de1308033f447f8deffb1ba0b"
+  },
+  "signoff/double_wide_openframe_project_wrapper/reports/X2FINAL/09-magic-drc/reports/drc_violations.magic.rpt": {
+    "sha256": "ef5e126b0bc4d94e336a9499cb4d92568a256ff455fbc7763d92b2f32ca0a176"
+  },
+  "signoff/double_wide_openframe_project_wrapper/reports/X2LVS/02-checker-illegaloverlap/state_out.json": {
+    "sha256": "64de2f0e570cb4f19be49d8f2178f40d6b6c6b270d9268383cd298d9f2f2f9bc"
+  },
+  "signoff/double_wide_openframe_project_wrapper/reports/X2LVS/03-netgen-lvs/reports/lvs.netgen.rpt": {
+    "sha256": "5d4f1c756974612a49fb76205b9365ff8cf7b180f307c6bb00dd2b9b0c516219"
+  },
+  "signoff/double_wide_openframe_project_wrapper/reports/X2LVS/04-checker-lvs/state_out.json": {
+    "sha256": "a9e1013230854b70b3fb7b67c0858a6a0598906fd35062e14b488792045f4cb1"
+  },
+  "signoff/double_wide_openframe_project_wrapper/reports/X2MAGIC/01-checker-magicdrc/state_out.json": {
+    "sha256": "aef99df7155e450411dbd93bbdd3250f44b4a2da679db00cd164b5ceb22618d5"
+  },
+  "signoff/double_wide_openframe_project_wrapper/reports/X2SIGN/01-klayout-drc/drc_only.json": {
+    "sha256": "3bb5d9478114df36a16b28bda51d9aed9e2eff15e62d35c11f34dd5c4d6e5bc3"
+  },
+  "signoff/double_wide_openframe_project_wrapper/reports/X2SIGN/01-klayout-drc/reports/drc_violations.klayout.xml": {
+    "sha256": "8a42cd6195fe7d952c2bdb7742a727f5b25aed72cce86311f1276aa1b68e121a"
+  },
+  "signoff/double_wide_openframe_project_wrapper/reports/X2SIGN/02-checker-klayoutdrc/state_out.json": {
+    "sha256": "644f646620dff256baffc5e829d6f08a35b8c027495ada1ad40c9e6a835b5f43"
+  },
+  "signoff/double_wide_openframe_project_wrapper/reports/X2T12/03-openroad-checkantennas-1/reports/antenna_summary.rpt": {
+    "sha256": "bd4c6489f063ba0e337ce9356da7a70bf063e08c5713b64eac28b6f9cd496d6a"
+  },
+  "signoff/double_wide_openframe_project_wrapper/reports/logs/FINALCHECK.log": {
+    "sha256": "3fec6c564b340dc65cfc8eda260a7de40283f1dbfbde710af2b1d84e13b4bf6c"
+  },
+  "signoff/double_wide_openframe_project_wrapper/reports/logs/SPICEFINAL.log": {
+    "sha256": "2bb3db70230c8b0c239bba57281b5fcbe64bc9575ab53a98c7f8cd4a4739e817"
+  },
+  "signoff/double_wide_openframe_project_wrapper/reports/logs/X2MAGIC.log": {
+    "sha256": "6071685c9f67e2a420b13b5102cba459f9a9c2af11e002642d3d92a3be4a6cd0"
+  },
+  "signoff/double_wide_openframe_project_wrapper/resistance.json": {
+    "sha256": "9690010e8b8a17c8c0a8de156613f23ac2f752ca245493313b5e665f9bcd11d8"
+  },
+  "signoff/double_wide_openframe_project_wrapper/sdc/double_wide_openframe_project_wrapper.sdc": {
+    "sha256": "d13eee4d96fba01b8b48172c0d7c7881496a50886bfe9a7b16a0c1e105fee646"
+  },
+  "signoff/double_wide_openframe_project_wrapper/sdf/max_ff_n40C_1v95/double_wide_openframe_project_wrapper__max_ff_n40C_1v95.sdf": {
+    "sha256": "499d35ec358a3fc2a731129d7d8ab95512ed574a4c8d9e1e7d8b61ea42518889"
+  },
+  "signoff/double_wide_openframe_project_wrapper/sdf/max_ss_100C_1v60/double_wide_openframe_project_wrapper__max_ss_100C_1v60.sdf": {
+    "sha256": "1f51678f7fb57921d0ed00530e20c08a9bdaedd9d0bc3b733b1523dae392855f"
+  },
+  "signoff/double_wide_openframe_project_wrapper/sdf/max_tt_025C_1v80/double_wide_openframe_project_wrapper__max_tt_025C_1v80.sdf": {
+    "sha256": "9448fdcf6c677b1c61116944b1bc843b22775dec80357d53d3dd045c11a35a66"
+  },
+  "signoff/double_wide_openframe_project_wrapper/sdf/min_ff_n40C_1v95/double_wide_openframe_project_wrapper__min_ff_n40C_1v95.sdf": {
+    "sha256": "b41ca596c22a471ea0bee96fbe8838b9dc58eb9398248debb0d2a891e42a0733"
+  },
+  "signoff/double_wide_openframe_project_wrapper/sdf/min_ss_100C_1v60/double_wide_openframe_project_wrapper__min_ss_100C_1v60.sdf": {
+    "sha256": "b6e30352b7edf6ba4ceefa1c7c53ad69a6d442b8500ceeb94db243923d26da91"
+  },
+  "signoff/double_wide_openframe_project_wrapper/sdf/min_tt_025C_1v80/double_wide_openframe_project_wrapper__min_tt_025C_1v80.sdf": {
+    "sha256": "d77eba2115bd6fb38c28300de97687267058bc8bfb5918ffb056e9c8c234e6ff"
+  },
+  "signoff/double_wide_openframe_project_wrapper/sdf/nom_ff_n40C_1v95/double_wide_openframe_project_wrapper__nom_ff_n40C_1v95.sdf": {
+    "sha256": "4967ccc4e45aebc2a55c41da8be57b5a7922c55d78426a9f6483ed0e49d7d4de"
+  },
+  "signoff/double_wide_openframe_project_wrapper/sdf/nom_ss_100C_1v60/double_wide_openframe_project_wrapper__nom_ss_100C_1v60.sdf": {
+    "sha256": "62699480b801a3c1b2d5871cc642746c4e00253ddce520bb886f38ef3ab5f41a"
+  },
+  "signoff/double_wide_openframe_project_wrapper/sdf/nom_tt_025C_1v80/double_wide_openframe_project_wrapper__nom_tt_025C_1v80.sdf": {
+    "sha256": "f6fc30e5f13a18bb4507d963fc40bce30d6649124d1ecb686d57555ff707f073"
+  },
+  "signoff/double_wide_openframe_project_wrapper/via_repetitions.json": {
+    "sha256": "ff81afdfdf232b8bf2ea1c33ddd70bcaadb6611129dfceddd66dc6bfe1c7eda7"
+  },
+  "signoff/double_wide_openframe_project_wrapper/x2_routes.json": {
+    "sha256": "9615468a5b604011a87f8659e4410fd24dcf3063a7c6390e515891e2b939f51b"
+  },
+  "spef/double_wide_openframe_project_wrapper.spef.gz": {
+    "sha256": "125876e8aa36f9662e080ff4cee2ab2a9d07d32a63a843169dbefb8511c08d6c",
+    "unpacked_sha256": "638fe25cd1075a8d025c3d9b5da38bc585fa74f758244172048be85ee1f40036"
+  },
+  "spef/multicorner/double_wide_openframe_project_wrapper.max.spef.gz": {
+    "sha256": "e85c8ff8151787ae525a269e44e46e17ded54ad31e59d11e41734d91be845e45",
+    "unpacked_sha256": "8dc25e275967f427e0262f396cb0b69c7c9b3bb17c2b2539ced169838da8a796"
+  },
+  "spef/multicorner/double_wide_openframe_project_wrapper.min.spef.gz": {
+    "sha256": "4d65956d00b8eff322b5f56bebe077956c0a7c03e2ac10a6eb3b0d18f1aba9e6",
+    "unpacked_sha256": "4d7528d22f0f3d361961983a5d934846c48f946c602fd2babe327f0d9318ccba"
+  },
+  "spef/multicorner/double_wide_openframe_project_wrapper.nom.spef.gz": {
+    "sha256": "125876e8aa36f9662e080ff4cee2ab2a9d07d32a63a843169dbefb8511c08d6c",
+    "unpacked_sha256": "638fe25cd1075a8d025c3d9b5da38bc585fa74f758244172048be85ee1f40036"
+  },
+  "verilog/beh_model/Neuromorphic_X2_wb_beh.v": {
+    "sha256": "8d438b7fd7cbe4b2c61174763e88f1c6f0fda94e6232c8d5b6821f568ae047c4"
+  },
+  "verilog/gl/Neuromorphic_X2_wb.v": {
+    "sha256": "41f215381c802395c6e2fd3daa4460dfc33f3c925b5b95ff92f28f05acc57b2b"
+  },
+  "verilog/gl/double_wide_openframe_project_wrapper.v.gz": {
+    "sha256": "2b75e427435c568b18c2eba9e9dfaea7d0f15a1cf2991c2be92a0d50fcc0fe48",
+    "unpacked_sha256": "b8defb62d0eb8002f576cab56c64f1badbb40c2cd022265492d91ce159524212"
+  },
+  "verilog/gl/dw_vccd1_connection.v": {
+    "sha256": "a86848bf7860d9364960bf56df541d8d7f142de79bc333b2def7162edb1fa1a2"
+  },
+  "verilog/gl/dw_vssd1_connection.v": {
+    "sha256": "bb5722eceddb58f416f6384d6af72320bc3674f05151c0b37cb3e7ff108b911e"
+  }
+}

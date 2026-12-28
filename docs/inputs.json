@@ -1,0 +1,35 @@
+{
+  "template": "chipfoundry/dw_openframe_user_project@0e391a4e92e18fe1072d5cf8be33d04341287d36",
+  "ip": "Baavanes/Neuromorphic_X2@d674a4ac561ba488565240e0f75c6c9d33094e07",
+  "views": {
+    "gds/Neuromorphic_X2_wb.gds": {
+      "upstream": "gds/Neuromorphic_X2_wb.gds",
+      "sha256": "24efe14fcfd4572abeb825f52d6c32fc65b2937e7e7f75974f38d18a706f1a06"
+    },
+    "lef/Neuromorphic_X2_wb.lef": {
+      "upstream": "lef/Neuromorphic_X2_wb.lef",
+      "sha256": "125d7c39891f559a56bed94d12b726aeed62e7446c04c72eee02dae096d71a49"
+    },
+    "lib/Neuromorphic_X2_wb.lib": {
+      "upstream": "lib/Neuromorphic_X2_wb.lib",
+      "sha256": "862633dce1ae273ceda0ffb2d58866814af2e0f5e5b55565510629440c89ceaf"
+    },
+    "verilog/beh_model/Neuromorphic_X2_wb_beh.v": {
+      "upstream": "hdl/beh_model/Neuromorphic_X2_wb_beh.v",
+      "sha256": "8d438b7fd7cbe4b2c61174763e88f1c6f0fda94e6232c8d5b6821f568ae047c4"
+    }
+  },
+  "wrapping_reference": "Baavanes/sky130-reram-fpga@a6075b73201a99774b70ba514738c18539344885",
+  "fixed_inputs": {
+    "openlane/double_wide_openframe_project_wrapper/pin_template.def": "23e72272e77045f0396b5ec6edfb9d8721be6f65865efeea7c2a661f00b8a810",
+    "openlane/double_wide_openframe_project_wrapper/fixed_dont_change/dw_vccd1_connection.gds": "ee79138e76a8ae5597744afc418a12a62db980ae5bac6882c2e0a8091037814f",
+    "openlane/double_wide_openframe_project_wrapper/fixed_dont_change/dw_vccd1_connection.lef": "26f2bab2d16d345aaaff729e8c7c1e8cebebe26deca6d59cb6f7bff4d125e731",
+    "openlane/double_wide_openframe_project_wrapper/fixed_dont_change/dw_vccd1_connection.mag": "4b18672d8a98ba7a686f0d7b7850932b5b4e8c93011a4c49f7a1c0222148231c",
+    "openlane/double_wide_openframe_project_wrapper/fixed_dont_change/dw_vssd1_connection.gds": "b0a1f8de53df08be1fd72358e1aff61740120aa272b0a7693b39c9c6b2eeca8c",
+    "openlane/double_wide_openframe_project_wrapper/fixed_dont_change/dw_vssd1_connection.lef": "a428de061bab6c10303e71bd471563febc19eeb0155d4b70d68fa73ced9a31aa",
+    "openlane/double_wide_openframe_project_wrapper/fixed_dont_change/dw_vssd1_connection.mag": "7d9c167c8bca071b890d324b650d2b38d12b8fd7a5a0d1ef806e1ea537fcbb3f",
+    "openlane/double_wide_openframe_project_wrapper/fixed_dont_change/pdn_cfg.tcl": "1d24261557562f5249383a5aabe5fac04ebe5aaf478dfaf00469cbd8ad960967"
+  },
+  "frame": "chipfoundry/double_wide_openframe@c7d2880c0abd5d2a2f52a8a071e61217ab30f884",
+  "double_wide_chip_io_uncompressed_sha256": "ada03899570ac71cd27669ff168f19fc99f65c21e71e2fc55ebd1e5c6d450a37"
+}

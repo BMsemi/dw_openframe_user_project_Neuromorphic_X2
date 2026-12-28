@@ -1,29 +1,21 @@
 #!/usr/bin/env bash
-# Copy LibreLane --save-views-to style artifacts from the latest run into the
-# repo root (useful if harden exits before --save-views-to finishes).
+# Export a successful staged X2 build to a fresh directory for comparison.
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-DESIGN="${DESIGN:-double_wide_openframe_project_wrapper}"
-RUNS="$ROOT/openlane/$DESIGN/runs"
-LATEST="$(ls -td "$RUNS"/RUN_* 2>/dev/null | head -1 || true)"
-if [[ -z "${LATEST}" || ! -d "$LATEST/final" ]]; then
-  echo "No completed run found under $RUNS" >&2
-  exit 1
-fi
-FINAL="$LATEST/final"
-echo "Using $FINAL"
-mkdir -p "$ROOT"/{gds,lef,def,mag,lib,sdc,spef,verilog/gl,signoff/"$DESIGN"}
-cp -f "$FINAL/gds/$DESIGN.gds" "$ROOT/gds/"
-cp -f "$FINAL/lef/$DESIGN.lef" "$ROOT/lef/"
-cp -f "$FINAL/def/$DESIGN.def" "$ROOT/def/"
-if [[ -f "$FINAL/pnl/$DESIGN.pnl.v" ]]; then
-  cp -f "$FINAL/pnl/$DESIGN.pnl.v" "$ROOT/verilog/gl/$DESIGN.v"
-elif [[ -f "$FINAL/nl/$DESIGN.nl.v" ]]; then
-  cp -f "$FINAL/nl/$DESIGN.nl.v" "$ROOT/verilog/gl/$DESIGN.v"
-fi
-cp -f "$FINAL"/mag/*.mag "$ROOT/mag/" 2>/dev/null || true
-cp -rf "$FINAL"/lib/. "$ROOT/lib/" 2>/dev/null || true
-cp -rf "$FINAL"/sdc/. "$ROOT/sdc/" 2>/dev/null || true
-cp -rf "$FINAL"/spef/. "$ROOT/spef/" 2>/dev/null || true
-cp -f "$FINAL/metrics.csv" "$ROOT/signoff/$DESIGN/" 2>/dev/null || true
-echo "Views updated. GL lines: $(wc -l < "$ROOT/verilog/gl/$DESIGN.v")"
+root=$(cd "$(dirname "$0")/.." && pwd)
+d=double_wide_openframe_project_wrapper
+runs=${X2_RUNS_DIR:-"$root/openlane/$d/runs"}
+tag=${1:?Usage: scripts/sync_views_from_run.sh TAG [new output directory]}
+[[ "$tag" =~ ^[[:alnum:]][[:alnum:]_-]*$ ]] || exit 2
+out=${2:-"$root/build/$tag"}
+fixed="$runs/${tag}_FIXED"
+[[ -f "$fixed/exit_code" && $(cat "$fixed/exit_code") == 0 && -d "$runs/$tag/final" ]] || {
+    echo "A completed X2 run with passing checks is required" >&2
+    exit 1
+}
+mkdir -p "$(dirname "$out")"
+mkdir "$out"
+cp -R "$runs/$tag/final/." "$out/"
+mkdir -p "$out/lef" "$out/verification"
+cp "$fixed/$d.lef" "$out/lef/"
+cp "$fixed"/*.json "$fixed"/*.csv "$fixed"/*.log "$out/verification/"
+echo "Exported $tag to $out"

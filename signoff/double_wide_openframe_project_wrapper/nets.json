@@ -1,0 +1,3956 @@
+{
+  "passed": true,
+  "errors": [],
+  "scope": "X2 wrapper metal from LI through met5. Macro internals, devices, implicit standard-cell supply pins and filler/tap/decap LI through met1 excluded.",
+  "well_assignments": [
+    {
+      "instance": "x2_clk_copy_0",
+      "master": "sky130_fd_sc_hd__clkbuf_16",
+      "terminal": "VPB",
+      "rail": "vccd1",
+      "companion_metal_terminal": "VPWR",
+      "label": "64/5"
+    },
+    {
+      "instance": "x2_clk_copy_0",
+      "master": "sky130_fd_sc_hd__clkbuf_16",
+      "terminal": "VNB",
+      "rail": "vssd1",
+      "companion_metal_terminal": "VGND",
+      "label": "64/59"
+    },
+    {
+      "instance": "x2_clk_copy_1",
+      "master": "sky130_fd_sc_hd__clkbuf_8",
+      "terminal": "VPB",
+      "rail": "vccd1",
+      "companion_metal_terminal": "VPWR",
+      "label": "64/5"
+    },
+    {
+      "instance": "x2_clk_copy_1",
+      "master": "sky130_fd_sc_hd__clkbuf_8",
+      "terminal": "VNB",
+      "rail": "vssd1",
+      "companion_metal_terminal": "VGND",
+      "label": "64/59"
+    },
+    {
+      "instance": "x2_clk_copy_2",
+      "master": "sky130_fd_sc_hd__clkbuf_8",
+      "terminal": "VPB",
+      "rail": "vccd1",
+      "companion_metal_terminal": "VPWR",
+      "label": "64/5"
+    },
+    {
+      "instance": "x2_clk_copy_2",
+      "master": "sky130_fd_sc_hd__clkbuf_8",
+      "terminal": "VNB",
+      "rail": "vssd1",
+      "companion_metal_terminal": "VGND",
+      "label": "64/59"
+    },
+    {
+      "instance": "x2_clk_copy_3",
+      "master": "sky130_fd_sc_hd__clkbuf_8",
+      "terminal": "VPB",
+      "rail": "vccd1",
+      "companion_metal_terminal": "VPWR",
+      "label": "64/5"
+    },
+    {
+      "instance": "x2_clk_copy_3",
+      "master": "sky130_fd_sc_hd__clkbuf_8",
+      "terminal": "VNB",
+      "rail": "vssd1",
+      "companion_metal_terminal": "VGND",
+      "label": "64/59"
+    },
+    {
+      "instance": "x2_local_ant_0",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VPB",
+      "rail": "vccd1",
+      "companion_metal_terminal": "VPWR",
+      "label": "64/5"
+    },
+    {
+      "instance": "x2_local_ant_0",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VNB",
+      "rail": "vssd1",
+      "companion_metal_terminal": "VGND",
+      "label": "64/59"
+    },
+    {
+      "instance": "x2_local_ant_1",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VPB",
+      "rail": "vccd1",
+      "companion_metal_terminal": "VPWR",
+      "label": "64/5"
+    },
+    {
+      "instance": "x2_local_ant_1",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VNB",
+      "rail": "vssd1",
+      "companion_metal_terminal": "VGND",
+      "label": "64/59"
+    },
+    {
+      "instance": "x2_local_ant_2",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VPB",
+      "rail": "vccd1",
+      "companion_metal_terminal": "VPWR",
+      "label": "64/5"
+    },
+    {
+      "instance": "x2_local_ant_2",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VNB",
+      "rail": "vssd1",
+      "companion_metal_terminal": "VGND",
+      "label": "64/59"
+    },
+    {
+      "instance": "x2_local_ant_3",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VPB",
+      "rail": "vccd1",
+      "companion_metal_terminal": "VPWR",
+      "label": "64/5"
+    },
+    {
+      "instance": "x2_local_ant_3",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VNB",
+      "rail": "vssd1",
+      "companion_metal_terminal": "VGND",
+      "label": "64/59"
+    },
+    {
+      "instance": "x2_local_ant_4",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VPB",
+      "rail": "vccd1",
+      "companion_metal_terminal": "VPWR",
+      "label": "64/5"
+    },
+    {
+      "instance": "x2_local_ant_4",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VNB",
+      "rail": "vssd1",
+      "companion_metal_terminal": "VGND",
+      "label": "64/59"
+    },
+    {
+      "instance": "x2_local_ant_5",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VPB",
+      "rail": "vccd1",
+      "companion_metal_terminal": "VPWR",
+      "label": "64/5"
+    },
+    {
+      "instance": "x2_local_ant_5",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VNB",
+      "rail": "vssd1",
+      "companion_metal_terminal": "VGND",
+      "label": "64/59"
+    },
+    {
+      "instance": "x2_local_ant_6",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VPB",
+      "rail": "vccd1",
+      "companion_metal_terminal": "VPWR",
+      "label": "64/5"
+    },
+    {
+      "instance": "x2_local_ant_6",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VNB",
+      "rail": "vssd1",
+      "companion_metal_terminal": "VGND",
+      "label": "64/59"
+    },
+    {
+      "instance": "x2_local_ant_7",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VPB",
+      "rail": "vccd1",
+      "companion_metal_terminal": "VPWR",
+      "label": "64/5"
+    },
+    {
+      "instance": "x2_local_ant_7",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VNB",
+      "rail": "vssd1",
+      "companion_metal_terminal": "VGND",
+      "label": "64/59"
+    },
+    {
+      "instance": "x2_local_ant_8",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VPB",
+      "rail": "vccd1",
+      "companion_metal_terminal": "VPWR",
+      "label": "64/5"
+    },
+    {
+      "instance": "x2_local_ant_8",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VNB",
+      "rail": "vssd1",
+      "companion_metal_terminal": "VGND",
+      "label": "64/59"
+    },
+    {
+      "instance": "x2_local_ant_9",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VPB",
+      "rail": "vccd1",
+      "companion_metal_terminal": "VPWR",
+      "label": "64/5"
+    },
+    {
+      "instance": "x2_local_ant_9",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VNB",
+      "rail": "vssd1",
+      "companion_metal_terminal": "VGND",
+      "label": "64/59"
+    },
+    {
+      "instance": "x2_protection_0",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VPB",
+      "rail": "vccd1",
+      "companion_metal_terminal": "VPWR",
+      "label": "64/5"
+    },
+    {
+      "instance": "x2_protection_0",
+      "master": "sky130_fd_sc_hd__diode_2",
+      "terminal": "VNB",
+      "rail": "vssd1",
+      "companion_metal_terminal": "VGND",
+      "label": "64/59"
+    },
+    {
+      "instance": "x2_tm_feed",
+      "master": "sky130_fd_sc_hd__clkbuf_16",
+      "terminal": "VPB",
+      "rail": "vccd1",
+      "companion_metal_terminal": "VPWR",
+      "label": "64/5"
+    },
+    {
+      "instance": "x2_tm_feed",
+      "master": "sky130_fd_sc_hd__clkbuf_16",
+      "terminal": "VNB",
+      "rail": "vssd1",
+      "companion_metal_terminal": "VGND",
+      "label": "64/59"
+    }
+  ],
+  "well_scope": "DEF rail assignments and GDS well labels. Substrate and well connectivity are checked by Magic and Netgen separately.",
+  "sections": {
+    "COMPONENTS": {
+      "declared": 1652449,
+      "read": 1652449
+    },
+    "PINS": {
+      "declared": 1248,
+      "read": 1248
+    },
+    "SPECIALNETS": {
+      "declared": 25,
+      "read": 25
+    },
+    "NETS": {
+      "declared": 2209,
+      "read": 2209
+    }
+  },
+  "logical_nets": 2218,
+  "ordinary_nets": 2209,
+  "special_only_nets": [
+    "vccd",
+    "vdda2",
+    "vddio",
+    "vssa",
+    "vssa1",
+    "vssa2",
+    "vssd",
+    "vssd2",
+    "vssio"
+  ],
+  "physical_clusters": 2218,
+  "std_cell_transforms_checked": 2017,
+  "std_cell_terminals": 5084,
+  "std_cell_metal_terminals": 5052,
+  "std_cell_well_terminals": 32,
+  "frame_pins": 1248,
+  "frame_rectangles": 1286,
+  "macro_terminals": 129,
+  "digital_terminals": 113,
+  "macro_rectangles": 639,
+  "missed_macro_rectangles_nm": [],
+  "macro_net_count": 125,
+  "macro_net_endpoints": {
+    "frame": 27,
+    "macro": 129,
+    "stdcell": 271
+  },
+  "split_or_missing_nets": {},
+  "shorted_clusters": {},
+  "macro_nets": {
+    "analog_io[18]": {
+      "endpoints": [
+        [
+          "PIN",
+          "analog_io[29]",
+          [
+            4675
+          ]
+        ],
+        [
+          "PIN",
+          "analog_io[18]",
+          [
+            4675
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "VCC_SNEAK",
+          [
+            4675
+          ]
+        ]
+      ],
+      "clusters": [
+        4675
+      ]
+    },
+    "analog_io[19]": {
+      "endpoints": [
+        [
+          "PIN",
+          "analog_io[28]",
+          [
+            4679
+          ]
+        ],
+        [
+          "PIN",
+          "analog_io[19]",
+          [
+            4679
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "Vcc_read",
+          [
+            4679
+          ]
+        ]
+      ],
+      "clusters": [
+        4679
+      ]
+    },
+    "analog_io[20]": {
+      "endpoints": [
+        [
+          "PIN",
+          "analog_io[27]",
+          [
+            4688
+          ]
+        ],
+        [
+          "PIN",
+          "analog_io[20]",
+          [
+            4688
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "Vcc_wl_read",
+          [
+            4688
+          ]
+        ]
+      ],
+      "clusters": [
+        4688
+      ]
+    },
+    "analog_io[24]": {
+      "endpoints": [
+        [
+          "PIN",
+          "analog_io[26]",
+          [
+            4691
+          ]
+        ],
+        [
+          "PIN",
+          "analog_io[24]",
+          [
+            4691
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "Vcc_wl_set",
+          [
+            4691
+          ]
+        ]
+      ],
+      "clusters": [
+        4691
+      ]
+    },
+    "analog_io[30]": {
+      "endpoints": [
+        [
+          "PIN",
+          "analog_io[34]",
+          [
+            4683
+          ]
+        ],
+        [
+          "PIN",
+          "analog_io[30]",
+          [
+            4683
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "Vcc_set",
+          [
+            4683
+          ]
+        ]
+      ],
+      "clusters": [
+        4683
+      ]
+    },
+    "analog_io[31]": {
+      "endpoints": [
+        [
+          "PIN",
+          "analog_io[33]",
+          [
+            4692
+          ]
+        ],
+        [
+          "PIN",
+          "analog_io[31]",
+          [
+            4692
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "Vcc_wl_reset",
+          [
+            4692
+          ]
+        ]
+      ],
+      "clusters": [
+        4692
+      ]
+    },
+    "analog_io[37]": {
+      "endpoints": [
+        [
+          "PIN",
+          "analog_io[39]",
+          [
+            4651
+          ]
+        ],
+        [
+          "PIN",
+          "analog_io[37]",
+          [
+            4651
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "Vbias",
+          [
+            4651
+          ]
+        ]
+      ],
+      "clusters": [
+        4651
+      ]
+    },
+    "analog_io[40]": {
+      "endpoints": [
+        [
+          "PIN",
+          "analog_io[41]",
+          [
+            4658
+          ]
+        ],
+        [
+          "PIN",
+          "analog_io[40]",
+          [
+            4658
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "Iref",
+          [
+            4658
+          ]
+        ]
+      ],
+      "clusters": [
+        4658
+      ]
+    },
+    "analog_io[42]": {
+      "endpoints": [
+        [
+          "PIN",
+          "analog_io[43]",
+          [
+            4663
+          ]
+        ],
+        [
+          "PIN",
+          "analog_io[42]",
+          [
+            4663
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "Vcomp",
+          [
+            4663
+          ]
+        ]
+      ],
+      "clusters": [
+        4663
+      ]
+    },
+    "analog_io[44]": {
+      "endpoints": [
+        [
+          "PIN",
+          "analog_io[45]",
+          [
+            4567
+          ]
+        ],
+        [
+          "PIN",
+          "analog_io[44]",
+          [
+            4567
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "Bias_comp2",
+          [
+            4567
+          ]
+        ]
+      ],
+      "clusters": [
+        4567
+      ]
+    },
+    "analog_io[46]": {
+      "endpoints": [
+        [
+          "PIN",
+          "analog_io[47]",
+          [
+            4441
+          ]
+        ],
+        [
+          "PIN",
+          "analog_io[46]",
+          [
+            4441
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "dc_bias",
+          [
+            4441
+          ]
+        ]
+      ],
+      "clusters": [
+        4441
+      ]
+    },
+    "clknet_4_5__leaf_gpio_in[55]": {
+      "endpoints": [
+        [
+          "_1190_",
+          "CLK",
+          [
+            3895
+          ]
+        ],
+        [
+          "_1194_",
+          "CLK",
+          [
+            3895
+          ]
+        ],
+        [
+          "_1361_",
+          "CLK",
+          [
+            3895
+          ]
+        ],
+        [
+          "_1395_",
+          "CLK",
+          [
+            3895
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "user_clk",
+          [
+            3895
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wb_clk_i",
+          [
+            3895
+          ]
+        ],
+        [
+          "clkbuf_4_5__f_gpio_in[55]",
+          "X",
+          [
+            3895
+          ]
+        ]
+      ],
+      "clusters": [
+        3895
+      ]
+    },
+    "mprj.ScanOutCC": {
+      "endpoints": [
+        [
+          "ANTENNA_87",
+          "DIODE",
+          [
+            680
+          ]
+        ],
+        [
+          "wire24",
+          "A",
+          [
+            680
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "ScanOutCC",
+          [
+            680
+          ]
+        ]
+      ],
+      "clusters": [
+        680
+      ]
+    },
+    "mprj.macro_rst": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wb_rst_i",
+          [
+            4078
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "user_rst",
+          [
+            4078
+          ]
+        ],
+        [
+          "mprj.u_macro_rst_buf",
+          "X",
+          [
+            4078
+          ]
+        ]
+      ],
+      "clusters": [
+        4078
+      ]
+    },
+    "mprj.u_wb_master.wb_ack_i": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_ack_o",
+          [
+            3680
+          ]
+        ],
+        [
+          "_0635_",
+          "B",
+          [
+            3680
+          ]
+        ],
+        [
+          "_0631_",
+          "A_N",
+          [
+            3680
+          ]
+        ]
+      ],
+      "clusters": [
+        3680
+      ]
+    },
+    "mprj.u_wb_master.wb_adr_o\\[28\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[2]",
+          [
+            3612
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[29]",
+          [
+            3612
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[28]",
+          [
+            3612
+          ]
+        ],
+        [
+          "_1361_",
+          "Q",
+          [
+            3612
+          ]
+        ],
+        [
+          "_0668_",
+          "A0",
+          [
+            3612
+          ]
+        ]
+      ],
+      "clusters": [
+        3612
+      ]
+    },
+    "mprj.u_wb_master.wb_cyc_o": {
+      "endpoints": [
+        [
+          "load_slew23",
+          "A",
+          [
+            3893
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_stb_i",
+          [
+            3893
+          ]
+        ],
+        [
+          "_1395_",
+          "Q",
+          [
+            3893
+          ]
+        ],
+        [
+          "_0633_",
+          "A1",
+          [
+            3893
+          ]
+        ]
+      ],
+      "clusters": [
+        3893
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[0\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_148",
+          "DIODE",
+          [
+            3400
+          ]
+        ],
+        [
+          "ANTENNA_147",
+          "DIODE",
+          [
+            3400
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[0]",
+          [
+            3400
+          ]
+        ],
+        [
+          "_0667_",
+          "A0",
+          [
+            3400
+          ]
+        ]
+      ],
+      "clusters": [
+        3400
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[10\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[10]",
+          [
+            4174
+          ]
+        ],
+        [
+          "_0657_",
+          "A0",
+          [
+            4174
+          ]
+        ]
+      ],
+      "clusters": [
+        4174
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[11\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[11]",
+          [
+            4177
+          ]
+        ],
+        [
+          "_0656_",
+          "A0",
+          [
+            4177
+          ]
+        ]
+      ],
+      "clusters": [
+        4177
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[12\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[12]",
+          [
+            4175
+          ]
+        ],
+        [
+          "_0655_",
+          "A0",
+          [
+            4175
+          ]
+        ]
+      ],
+      "clusters": [
+        4175
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[13\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[13]",
+          [
+            4012
+          ]
+        ],
+        [
+          "_0654_",
+          "A0",
+          [
+            4012
+          ]
+        ]
+      ],
+      "clusters": [
+        4012
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[14\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[14]",
+          [
+            4182
+          ]
+        ],
+        [
+          "_0653_",
+          "A0",
+          [
+            4182
+          ]
+        ]
+      ],
+      "clusters": [
+        4182
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[15\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[15]",
+          [
+            4184
+          ]
+        ],
+        [
+          "_0652_",
+          "A0",
+          [
+            4184
+          ]
+        ]
+      ],
+      "clusters": [
+        4184
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[16\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[16]",
+          [
+            4344
+          ]
+        ],
+        [
+          "_0651_",
+          "A0",
+          [
+            4344
+          ]
+        ]
+      ],
+      "clusters": [
+        4344
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[17\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[17]",
+          [
+            4014
+          ]
+        ],
+        [
+          "_0650_",
+          "A0",
+          [
+            4014
+          ]
+        ]
+      ],
+      "clusters": [
+        4014
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[18\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[18]",
+          [
+            4013
+          ]
+        ],
+        [
+          "_0649_",
+          "A0",
+          [
+            4013
+          ]
+        ]
+      ],
+      "clusters": [
+        4013
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[19\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[19]",
+          [
+            3821
+          ]
+        ],
+        [
+          "_0648_",
+          "A0",
+          [
+            3821
+          ]
+        ]
+      ],
+      "clusters": [
+        3821
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[1\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_149",
+          "DIODE",
+          [
+            3401
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[1]",
+          [
+            3401
+          ]
+        ],
+        [
+          "_0666_",
+          "A0",
+          [
+            3401
+          ]
+        ]
+      ],
+      "clusters": [
+        3401
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[20\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[20]",
+          [
+            4015
+          ]
+        ],
+        [
+          "_0647_",
+          "A0",
+          [
+            4015
+          ]
+        ]
+      ],
+      "clusters": [
+        4015
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[21\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[21]",
+          [
+            4340
+          ]
+        ],
+        [
+          "_0646_",
+          "A0",
+          [
+            4340
+          ]
+        ]
+      ],
+      "clusters": [
+        4340
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[22\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[22]",
+          [
+            4345
+          ]
+        ],
+        [
+          "_0645_",
+          "A0",
+          [
+            4345
+          ]
+        ]
+      ],
+      "clusters": [
+        4345
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[23\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[23]",
+          [
+            3857
+          ]
+        ],
+        [
+          "_0644_",
+          "A0",
+          [
+            3857
+          ]
+        ]
+      ],
+      "clusters": [
+        3857
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[24\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_150",
+          "DIODE",
+          [
+            3378
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[24]",
+          [
+            3378
+          ]
+        ],
+        [
+          "_0643_",
+          "A0",
+          [
+            3378
+          ]
+        ]
+      ],
+      "clusters": [
+        3378
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[25\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_151",
+          "DIODE",
+          [
+            3379
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[25]",
+          [
+            3379
+          ]
+        ],
+        [
+          "_0642_",
+          "A0",
+          [
+            3379
+          ]
+        ]
+      ],
+      "clusters": [
+        3379
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[26\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_152",
+          "DIODE",
+          [
+            3352
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[26]",
+          [
+            3352
+          ]
+        ],
+        [
+          "_0641_",
+          "A0",
+          [
+            3352
+          ]
+        ]
+      ],
+      "clusters": [
+        3352
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[27\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_154",
+          "DIODE",
+          [
+            3369
+          ]
+        ],
+        [
+          "ANTENNA_153",
+          "DIODE",
+          [
+            3369
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[27]",
+          [
+            3369
+          ]
+        ],
+        [
+          "_0640_",
+          "A0",
+          [
+            3369
+          ]
+        ]
+      ],
+      "clusters": [
+        3369
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[28\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[28]",
+          [
+            4017
+          ]
+        ],
+        [
+          "_0639_",
+          "A0",
+          [
+            4017
+          ]
+        ]
+      ],
+      "clusters": [
+        4017
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[29\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[29]",
+          [
+            4016
+          ]
+        ],
+        [
+          "_0638_",
+          "A0",
+          [
+            4016
+          ]
+        ]
+      ],
+      "clusters": [
+        4016
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[2\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_155",
+          "DIODE",
+          [
+            3453
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[2]",
+          [
+            3453
+          ]
+        ],
+        [
+          "_0665_",
+          "A0",
+          [
+            3453
+          ]
+        ]
+      ],
+      "clusters": [
+        3453
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[30\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[30]",
+          [
+            3858
+          ]
+        ],
+        [
+          "_0637_",
+          "A0",
+          [
+            3858
+          ]
+        ]
+      ],
+      "clusters": [
+        3858
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[31\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[31]",
+          [
+            3860
+          ]
+        ],
+        [
+          "_0636_",
+          "A0",
+          [
+            3860
+          ]
+        ]
+      ],
+      "clusters": [
+        3860
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[3\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_156",
+          "DIODE",
+          [
+            3426
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[3]",
+          [
+            3426
+          ]
+        ],
+        [
+          "_0664_",
+          "A0",
+          [
+            3426
+          ]
+        ]
+      ],
+      "clusters": [
+        3426
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[4\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_157",
+          "DIODE",
+          [
+            3427
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[4]",
+          [
+            3427
+          ]
+        ],
+        [
+          "_0663_",
+          "A0",
+          [
+            3427
+          ]
+        ]
+      ],
+      "clusters": [
+        3427
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[5\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_158",
+          "DIODE",
+          [
+            3460
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[5]",
+          [
+            3460
+          ]
+        ],
+        [
+          "_0662_",
+          "A0",
+          [
+            3460
+          ]
+        ]
+      ],
+      "clusters": [
+        3460
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[6\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_160",
+          "DIODE",
+          [
+            3463
+          ]
+        ],
+        [
+          "ANTENNA_159",
+          "DIODE",
+          [
+            3463
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[6]",
+          [
+            3463
+          ]
+        ],
+        [
+          "_0661_",
+          "A0",
+          [
+            3463
+          ]
+        ]
+      ],
+      "clusters": [
+        3463
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[7\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_161",
+          "DIODE",
+          [
+            3466
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[7]",
+          [
+            3466
+          ]
+        ],
+        [
+          "_0660_",
+          "A0",
+          [
+            3466
+          ]
+        ]
+      ],
+      "clusters": [
+        3466
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[8\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[8]",
+          [
+            3879
+          ]
+        ],
+        [
+          "_0659_",
+          "A0",
+          [
+            3879
+          ]
+        ]
+      ],
+      "clusters": [
+        3879
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_i\\[9\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_o[9]",
+          [
+            3880
+          ]
+        ],
+        [
+          "_0658_",
+          "A0",
+          [
+            3880
+          ]
+        ]
+      ],
+      "clusters": [
+        3880
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[0\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_162",
+          "DIODE",
+          [
+            3779
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[0]",
+          [
+            3779
+          ]
+        ],
+        [
+          "_1293_",
+          "Q",
+          [
+            3779
+          ]
+        ],
+        [
+          "_0734_",
+          "A0",
+          [
+            3779
+          ]
+        ]
+      ],
+      "clusters": [
+        3779
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[10\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[10]",
+          [
+            3873
+          ]
+        ],
+        [
+          "_1303_",
+          "Q",
+          [
+            3873
+          ]
+        ],
+        [
+          "_0724_",
+          "A0",
+          [
+            3873
+          ]
+        ]
+      ],
+      "clusters": [
+        3873
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[11\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[11]",
+          [
+            3874
+          ]
+        ],
+        [
+          "_1304_",
+          "Q",
+          [
+            3874
+          ]
+        ],
+        [
+          "_0723_",
+          "A0",
+          [
+            3874
+          ]
+        ]
+      ],
+      "clusters": [
+        3874
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[12\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_163",
+          "DIODE",
+          [
+            3276
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[12]",
+          [
+            3276
+          ]
+        ],
+        [
+          "_1305_",
+          "Q",
+          [
+            3276
+          ]
+        ],
+        [
+          "_0722_",
+          "A0",
+          [
+            3276
+          ]
+        ]
+      ],
+      "clusters": [
+        3276
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[13\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_164",
+          "DIODE",
+          [
+            3232
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[13]",
+          [
+            3232
+          ]
+        ],
+        [
+          "_1306_",
+          "Q",
+          [
+            3232
+          ]
+        ],
+        [
+          "_0721_",
+          "A0",
+          [
+            3232
+          ]
+        ]
+      ],
+      "clusters": [
+        3232
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[14\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_165",
+          "DIODE",
+          [
+            3063
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[14]",
+          [
+            3063
+          ]
+        ],
+        [
+          "_1307_",
+          "Q",
+          [
+            3063
+          ]
+        ],
+        [
+          "_0720_",
+          "A0",
+          [
+            3063
+          ]
+        ]
+      ],
+      "clusters": [
+        3063
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[15\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_166",
+          "DIODE",
+          [
+            3033
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[15]",
+          [
+            3033
+          ]
+        ],
+        [
+          "_1308_",
+          "Q",
+          [
+            3033
+          ]
+        ],
+        [
+          "_0719_",
+          "A0",
+          [
+            3033
+          ]
+        ]
+      ],
+      "clusters": [
+        3033
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[16\\]": {
+      "endpoints": [
+        [
+          "x2_local_ant_8",
+          "DIODE",
+          [
+            3069
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[16]",
+          [
+            3069
+          ]
+        ],
+        [
+          "_1309_",
+          "Q",
+          [
+            3069
+          ]
+        ],
+        [
+          "_0718_",
+          "A0",
+          [
+            3069
+          ]
+        ]
+      ],
+      "clusters": [
+        3069
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[17\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_168",
+          "DIODE",
+          [
+            2921
+          ]
+        ],
+        [
+          "ANTENNA_167",
+          "DIODE",
+          [
+            2921
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[17]",
+          [
+            2921
+          ]
+        ],
+        [
+          "_1310_",
+          "Q",
+          [
+            2921
+          ]
+        ],
+        [
+          "_0717_",
+          "A0",
+          [
+            2921
+          ]
+        ]
+      ],
+      "clusters": [
+        2921
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[18\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[18]",
+          [
+            3036
+          ]
+        ],
+        [
+          "_1311_",
+          "Q",
+          [
+            3036
+          ]
+        ],
+        [
+          "_0716_",
+          "A0",
+          [
+            3036
+          ]
+        ]
+      ],
+      "clusters": [
+        3036
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[19\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_170",
+          "DIODE",
+          [
+            2826
+          ]
+        ],
+        [
+          "ANTENNA_169",
+          "DIODE",
+          [
+            2826
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[19]",
+          [
+            2826
+          ]
+        ],
+        [
+          "_1312_",
+          "Q",
+          [
+            2826
+          ]
+        ],
+        [
+          "_0715_",
+          "A0",
+          [
+            2826
+          ]
+        ]
+      ],
+      "clusters": [
+        2826
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[1\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_171",
+          "DIODE",
+          [
+            3842
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[1]",
+          [
+            3842
+          ]
+        ],
+        [
+          "_1294_",
+          "Q",
+          [
+            3842
+          ]
+        ],
+        [
+          "_0733_",
+          "A0",
+          [
+            3842
+          ]
+        ]
+      ],
+      "clusters": [
+        3842
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[20\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_173",
+          "DIODE",
+          [
+            2939
+          ]
+        ],
+        [
+          "ANTENNA_172",
+          "DIODE",
+          [
+            2939
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[20]",
+          [
+            2939
+          ]
+        ],
+        [
+          "_1313_",
+          "Q",
+          [
+            2939
+          ]
+        ],
+        [
+          "_0714_",
+          "A0",
+          [
+            2939
+          ]
+        ]
+      ],
+      "clusters": [
+        2939
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[21\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_174",
+          "DIODE",
+          [
+            3122
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[21]",
+          [
+            3122
+          ]
+        ],
+        [
+          "_1314_",
+          "Q",
+          [
+            3122
+          ]
+        ],
+        [
+          "_0713_",
+          "A0",
+          [
+            3122
+          ]
+        ]
+      ],
+      "clusters": [
+        3122
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[22\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_175",
+          "DIODE",
+          [
+            3126
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[22]",
+          [
+            3126
+          ]
+        ],
+        [
+          "_1315_",
+          "Q",
+          [
+            3126
+          ]
+        ],
+        [
+          "_0712_",
+          "A0",
+          [
+            3126
+          ]
+        ]
+      ],
+      "clusters": [
+        3126
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[23\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_177",
+          "DIODE",
+          [
+            3207
+          ]
+        ],
+        [
+          "ANTENNA_176",
+          "DIODE",
+          [
+            3207
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[23]",
+          [
+            3207
+          ]
+        ],
+        [
+          "_1316_",
+          "Q",
+          [
+            3207
+          ]
+        ],
+        [
+          "_0711_",
+          "A0",
+          [
+            3207
+          ]
+        ]
+      ],
+      "clusters": [
+        3207
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[24\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_179",
+          "DIODE",
+          [
+            3129
+          ]
+        ],
+        [
+          "ANTENNA_178",
+          "DIODE",
+          [
+            3129
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[24]",
+          [
+            3129
+          ]
+        ],
+        [
+          "_1317_",
+          "Q",
+          [
+            3129
+          ]
+        ],
+        [
+          "_0710_",
+          "A0",
+          [
+            3129
+          ]
+        ]
+      ],
+      "clusters": [
+        3129
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[25\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_181",
+          "DIODE",
+          [
+            3067
+          ]
+        ],
+        [
+          "ANTENNA_180",
+          "DIODE",
+          [
+            3067
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[25]",
+          [
+            3067
+          ]
+        ],
+        [
+          "_1318_",
+          "Q",
+          [
+            3067
+          ]
+        ],
+        [
+          "_0709_",
+          "A0",
+          [
+            3067
+          ]
+        ]
+      ],
+      "clusters": [
+        3067
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[26\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_183",
+          "DIODE",
+          [
+            2940
+          ]
+        ],
+        [
+          "ANTENNA_182",
+          "DIODE",
+          [
+            2940
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[26]",
+          [
+            2940
+          ]
+        ],
+        [
+          "_1319_",
+          "Q",
+          [
+            2940
+          ]
+        ],
+        [
+          "_0708_",
+          "A0",
+          [
+            2940
+          ]
+        ]
+      ],
+      "clusters": [
+        2940
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[27\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_185",
+          "DIODE",
+          [
+            2827
+          ]
+        ],
+        [
+          "ANTENNA_184",
+          "DIODE",
+          [
+            2827
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[27]",
+          [
+            2827
+          ]
+        ],
+        [
+          "_1320_",
+          "Q",
+          [
+            2827
+          ]
+        ],
+        [
+          "_0707_",
+          "A0",
+          [
+            2827
+          ]
+        ]
+      ],
+      "clusters": [
+        2827
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[28\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_186",
+          "DIODE",
+          [
+            2947
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[28]",
+          [
+            2947
+          ]
+        ],
+        [
+          "_1321_",
+          "Q",
+          [
+            2947
+          ]
+        ],
+        [
+          "_0706_",
+          "A0",
+          [
+            2947
+          ]
+        ]
+      ],
+      "clusters": [
+        2947
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[29\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_187",
+          "DIODE",
+          [
+            2981
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[29]",
+          [
+            2981
+          ]
+        ],
+        [
+          "_1322_",
+          "Q",
+          [
+            2981
+          ]
+        ],
+        [
+          "_0705_",
+          "A0",
+          [
+            2981
+          ]
+        ]
+      ],
+      "clusters": [
+        2981
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[2\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_188",
+          "DIODE",
+          [
+            3829
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[2]",
+          [
+            3829
+          ]
+        ],
+        [
+          "_1295_",
+          "Q",
+          [
+            3829
+          ]
+        ],
+        [
+          "_0732_",
+          "A0",
+          [
+            3829
+          ]
+        ]
+      ],
+      "clusters": [
+        3829
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[30\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_190",
+          "DIODE",
+          [
+            3071
+          ]
+        ],
+        [
+          "ANTENNA_189",
+          "DIODE",
+          [
+            3071
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[30]",
+          [
+            3071
+          ]
+        ],
+        [
+          "_1323_",
+          "Q",
+          [
+            3071
+          ]
+        ],
+        [
+          "_0704_",
+          "A0",
+          [
+            3071
+          ]
+        ]
+      ],
+      "clusters": [
+        3071
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[31\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_192",
+          "DIODE",
+          [
+            2984
+          ]
+        ],
+        [
+          "ANTENNA_191",
+          "DIODE",
+          [
+            2984
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[31]",
+          [
+            2984
+          ]
+        ],
+        [
+          "_1324_",
+          "Q",
+          [
+            2984
+          ]
+        ],
+        [
+          "_0703_",
+          "A0",
+          [
+            2984
+          ]
+        ]
+      ],
+      "clusters": [
+        2984
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[3\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_193",
+          "DIODE",
+          [
+            4081
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[3]",
+          [
+            4081
+          ]
+        ],
+        [
+          "_1296_",
+          "Q",
+          [
+            4081
+          ]
+        ],
+        [
+          "_0731_",
+          "A0",
+          [
+            4081
+          ]
+        ]
+      ],
+      "clusters": [
+        4081
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[4\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_194",
+          "DIODE",
+          [
+            3869
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[4]",
+          [
+            3869
+          ]
+        ],
+        [
+          "_1297_",
+          "Q",
+          [
+            3869
+          ]
+        ],
+        [
+          "_0730_",
+          "A0",
+          [
+            3869
+          ]
+        ]
+      ],
+      "clusters": [
+        3869
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[5\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_195",
+          "DIODE",
+          [
+            3903
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[5]",
+          [
+            3903
+          ]
+        ],
+        [
+          "_1298_",
+          "Q",
+          [
+            3903
+          ]
+        ],
+        [
+          "_0729_",
+          "A0",
+          [
+            3903
+          ]
+        ]
+      ],
+      "clusters": [
+        3903
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[6\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_196",
+          "DIODE",
+          [
+            3872
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[6]",
+          [
+            3872
+          ]
+        ],
+        [
+          "_1299_",
+          "Q",
+          [
+            3872
+          ]
+        ],
+        [
+          "_0728_",
+          "A0",
+          [
+            3872
+          ]
+        ]
+      ],
+      "clusters": [
+        3872
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[7\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[7]",
+          [
+            4011
+          ]
+        ],
+        [
+          "_1300_",
+          "Q",
+          [
+            4011
+          ]
+        ],
+        [
+          "_0727_",
+          "A0",
+          [
+            4011
+          ]
+        ]
+      ],
+      "clusters": [
+        4011
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[8\\]": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[8]",
+          [
+            3311
+          ]
+        ],
+        [
+          "_1301_",
+          "Q",
+          [
+            3311
+          ]
+        ],
+        [
+          "_0726_",
+          "A0",
+          [
+            3311
+          ]
+        ]
+      ],
+      "clusters": [
+        3311
+      ]
+    },
+    "mprj.u_wb_master.wb_dat_o\\[9\\]": {
+      "endpoints": [
+        [
+          "ANTENNA_197",
+          "DIODE",
+          [
+            3360
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[9]",
+          [
+            3360
+          ]
+        ],
+        [
+          "_1302_",
+          "Q",
+          [
+            3360
+          ]
+        ],
+        [
+          "_0725_",
+          "A0",
+          [
+            3360
+          ]
+        ]
+      ],
+      "clusters": [
+        3360
+      ]
+    },
+    "mprj.u_wb_master.wb_we_o": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_we_i",
+          [
+            3094
+          ]
+        ],
+        [
+          "_1394_",
+          "Q",
+          [
+            3094
+          ]
+        ],
+        [
+          "_0634_",
+          "B2",
+          [
+            3094
+          ]
+        ]
+      ],
+      "clusters": [
+        3094
+      ]
+    },
+    "net19": {
+      "endpoints": [
+        [
+          "load_slew19",
+          "X",
+          [
+            4064
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_sel_i[3]",
+          [
+            4064
+          ]
+        ]
+      ],
+      "clusters": [
+        4064
+      ]
+    },
+    "net20": {
+      "endpoints": [
+        [
+          "load_slew20",
+          "X",
+          [
+            3892
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_sel_i[1]",
+          [
+            3892
+          ]
+        ]
+      ],
+      "clusters": [
+        3892
+      ]
+    },
+    "net21": {
+      "endpoints": [
+        [
+          "load_slew21",
+          "X",
+          [
+            4065
+          ]
+        ],
+        [
+          "load_slew19",
+          "A",
+          [
+            4065
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_sel_i[2]",
+          [
+            4065
+          ]
+        ],
+        [
+          "load_slew20",
+          "A",
+          [
+            4065
+          ]
+        ]
+      ],
+      "clusters": [
+        4065
+      ]
+    },
+    "net22": {
+      "endpoints": [
+        [
+          "load_slew22",
+          "X",
+          [
+            4067
+          ]
+        ],
+        [
+          "load_slew21",
+          "A",
+          [
+            4067
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_sel_i[0]",
+          [
+            4067
+          ]
+        ]
+      ],
+      "clusters": [
+        4067
+      ]
+    },
+    "net23": {
+      "endpoints": [
+        [
+          "load_slew23",
+          "X",
+          [
+            3866
+          ]
+        ],
+        [
+          "load_slew22",
+          "A",
+          [
+            3866
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "wbs_cyc_i",
+          [
+            3866
+          ]
+        ]
+      ],
+      "clusters": [
+        3866
+      ]
+    },
+    "net27": {
+      "endpoints": [
+        [
+          "wire27",
+          "X",
+          [
+            570
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "ScanInCC",
+          [
+            570
+          ]
+        ]
+      ],
+      "clusters": [
+        570
+      ]
+    },
+    "net57": {
+      "endpoints": [
+        [
+          "wire57",
+          "X",
+          [
+            564
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "ScanInDL",
+          [
+            564
+          ]
+        ]
+      ],
+      "clusters": [
+        564
+      ]
+    },
+    "net58": {
+      "endpoints": [
+        [
+          "wire58",
+          "X",
+          [
+            562
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "ScanInDR",
+          [
+            562
+          ]
+        ]
+      ],
+      "clusters": [
+        562
+      ]
+    },
+    "net59": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[0]",
+          [
+            4041
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_59",
+          "LO",
+          [
+            4041
+          ]
+        ]
+      ],
+      "clusters": [
+        4041
+      ]
+    },
+    "net60": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[1]",
+          [
+            4194
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_60",
+          "LO",
+          [
+            4194
+          ]
+        ]
+      ],
+      "clusters": [
+        4194
+      ]
+    },
+    "net61": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[3]",
+          [
+            4042
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_61",
+          "LO",
+          [
+            4042
+          ]
+        ]
+      ],
+      "clusters": [
+        4042
+      ]
+    },
+    "net62": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[4]",
+          [
+            4043
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_62",
+          "LO",
+          [
+            4043
+          ]
+        ]
+      ],
+      "clusters": [
+        4043
+      ]
+    },
+    "net63": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[5]",
+          [
+            4044
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_63",
+          "LO",
+          [
+            4044
+          ]
+        ]
+      ],
+      "clusters": [
+        4044
+      ]
+    },
+    "net64": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[6]",
+          [
+            4045
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_64",
+          "LO",
+          [
+            4045
+          ]
+        ]
+      ],
+      "clusters": [
+        4045
+      ]
+    },
+    "net65": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[7]",
+          [
+            4195
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_65",
+          "LO",
+          [
+            4195
+          ]
+        ]
+      ],
+      "clusters": [
+        4195
+      ]
+    },
+    "net66": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[8]",
+          [
+            4046
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_66",
+          "LO",
+          [
+            4046
+          ]
+        ]
+      ],
+      "clusters": [
+        4046
+      ]
+    },
+    "net67": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[9]",
+          [
+            4047
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_67",
+          "LO",
+          [
+            4047
+          ]
+        ]
+      ],
+      "clusters": [
+        4047
+      ]
+    },
+    "net68": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[10]",
+          [
+            4048
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_68",
+          "LO",
+          [
+            4048
+          ]
+        ]
+      ],
+      "clusters": [
+        4048
+      ]
+    },
+    "net69": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[11]",
+          [
+            4049
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_69",
+          "LO",
+          [
+            4049
+          ]
+        ]
+      ],
+      "clusters": [
+        4049
+      ]
+    },
+    "net70": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[12]",
+          [
+            4050
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_70",
+          "LO",
+          [
+            4050
+          ]
+        ]
+      ],
+      "clusters": [
+        4050
+      ]
+    },
+    "net71": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[13]",
+          [
+            4051
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_71",
+          "LO",
+          [
+            4051
+          ]
+        ]
+      ],
+      "clusters": [
+        4051
+      ]
+    },
+    "net72": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[14]",
+          [
+            4052
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_72",
+          "LO",
+          [
+            4052
+          ]
+        ]
+      ],
+      "clusters": [
+        4052
+      ]
+    },
+    "net73": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[15]",
+          [
+            4196
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_73",
+          "LO",
+          [
+            4196
+          ]
+        ]
+      ],
+      "clusters": [
+        4196
+      ]
+    },
+    "net74": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[16]",
+          [
+            4053
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_74",
+          "LO",
+          [
+            4053
+          ]
+        ]
+      ],
+      "clusters": [
+        4053
+      ]
+    },
+    "net75": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[17]",
+          [
+            4054
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_75",
+          "LO",
+          [
+            4054
+          ]
+        ]
+      ],
+      "clusters": [
+        4054
+      ]
+    },
+    "net76": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[18]",
+          [
+            4055
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_76",
+          "LO",
+          [
+            4055
+          ]
+        ]
+      ],
+      "clusters": [
+        4055
+      ]
+    },
+    "net77": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[19]",
+          [
+            4056
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_77",
+          "LO",
+          [
+            4056
+          ]
+        ]
+      ],
+      "clusters": [
+        4056
+      ]
+    },
+    "net78": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[20]",
+          [
+            4197
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_78",
+          "LO",
+          [
+            4197
+          ]
+        ]
+      ],
+      "clusters": [
+        4197
+      ]
+    },
+    "net79": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[21]",
+          [
+            4057
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_79",
+          "LO",
+          [
+            4057
+          ]
+        ]
+      ],
+      "clusters": [
+        4057
+      ]
+    },
+    "net80": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[22]",
+          [
+            4198
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_80",
+          "LO",
+          [
+            4198
+          ]
+        ]
+      ],
+      "clusters": [
+        4198
+      ]
+    },
+    "net81": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[23]",
+          [
+            4058
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_81",
+          "LO",
+          [
+            4058
+          ]
+        ]
+      ],
+      "clusters": [
+        4058
+      ]
+    },
+    "net82": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[24]",
+          [
+            4199
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_82",
+          "LO",
+          [
+            4199
+          ]
+        ]
+      ],
+      "clusters": [
+        4199
+      ]
+    },
+    "net83": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[25]",
+          [
+            4059
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_83",
+          "LO",
+          [
+            4059
+          ]
+        ]
+      ],
+      "clusters": [
+        4059
+      ]
+    },
+    "net84": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[26]",
+          [
+            4060
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_84",
+          "LO",
+          [
+            4060
+          ]
+        ]
+      ],
+      "clusters": [
+        4060
+      ]
+    },
+    "net85": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[27]",
+          [
+            4061
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_85",
+          "LO",
+          [
+            4061
+          ]
+        ]
+      ],
+      "clusters": [
+        4061
+      ]
+    },
+    "net86": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[30]",
+          [
+            4062
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_86",
+          "LO",
+          [
+            4062
+          ]
+        ]
+      ],
+      "clusters": [
+        4062
+      ]
+    },
+    "net87": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[31]",
+          [
+            4063
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_87",
+          "LO",
+          [
+            4063
+          ]
+        ]
+      ],
+      "clusters": [
+        4063
+      ]
+    },
+    "vccd1": {
+      "endpoints": [
+        [
+          "PIN",
+          "vccd1",
+          [
+            167
+          ]
+        ],
+        [
+          "x2_local_ant_9",
+          "VPWR",
+          [
+            167
+          ]
+        ],
+        [
+          "x2_local_ant_8",
+          "VPWR",
+          [
+            167
+          ]
+        ],
+        [
+          "x2_local_ant_7",
+          "VPWR",
+          [
+            167
+          ]
+        ],
+        [
+          "x2_local_ant_6",
+          "VPWR",
+          [
+            167
+          ]
+        ],
+        [
+          "x2_local_ant_5",
+          "VPWR",
+          [
+            167
+          ]
+        ],
+        [
+          "x2_local_ant_4",
+          "VPWR",
+          [
+            167
+          ]
+        ],
+        [
+          "x2_local_ant_3",
+          "VPWR",
+          [
+            167
+          ]
+        ],
+        [
+          "x2_local_ant_2",
+          "VPWR",
+          [
+            167
+          ]
+        ],
+        [
+          "x2_local_ant_1",
+          "VPWR",
+          [
+            167
+          ]
+        ],
+        [
+          "x2_local_ant_0",
+          "VPWR",
+          [
+            167
+          ]
+        ],
+        [
+          "x2_protection_0",
+          "VPWR",
+          [
+            167
+          ]
+        ],
+        [
+          "x2_tm_feed",
+          "VPWR",
+          [
+            167
+          ]
+        ],
+        [
+          "x2_clk_copy_3",
+          "VPWR",
+          [
+            167
+          ]
+        ],
+        [
+          "x2_clk_copy_2",
+          "VPWR",
+          [
+            167
+          ]
+        ],
+        [
+          "x2_clk_copy_1",
+          "VPWR",
+          [
+            167
+          ]
+        ],
+        [
+          "x2_clk_copy_0",
+          "VPWR",
+          [
+            167
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "VDDC1",
+          [
+            167
+          ]
+        ]
+      ],
+      "clusters": [
+        167
+      ]
+    },
+    "vccd2": {
+      "endpoints": [
+        [
+          "PIN",
+          "vccd2",
+          [
+            4664
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "VDDC2",
+          [
+            4664
+          ]
+        ]
+      ],
+      "clusters": [
+        4664
+      ]
+    },
+    "vdda": {
+      "endpoints": [
+        [
+          "PIN",
+          "vdda",
+          [
+            15
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "VDDA1",
+          [
+            15
+          ]
+        ]
+      ],
+      "clusters": [
+        15
+      ]
+    },
+    "vdda1": {
+      "endpoints": [
+        [
+          "PIN",
+          "vdda1",
+          [
+            262
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "VDDA2",
+          [
+            262
+          ]
+        ]
+      ],
+      "clusters": [
+        262
+      ]
+    },
+    "vssd1": {
+      "endpoints": [
+        [
+          "PIN",
+          "vssd1",
+          [
+            34
+          ]
+        ],
+        [
+          "x2_local_ant_9",
+          "VGND",
+          [
+            34
+          ]
+        ],
+        [
+          "x2_local_ant_8",
+          "VGND",
+          [
+            34
+          ]
+        ],
+        [
+          "x2_local_ant_7",
+          "VGND",
+          [
+            34
+          ]
+        ],
+        [
+          "x2_local_ant_6",
+          "VGND",
+          [
+            34
+          ]
+        ],
+        [
+          "x2_local_ant_5",
+          "VGND",
+          [
+            34
+          ]
+        ],
+        [
+          "x2_local_ant_4",
+          "VGND",
+          [
+            34
+          ]
+        ],
+        [
+          "x2_local_ant_3",
+          "VGND",
+          [
+            34
+          ]
+        ],
+        [
+          "x2_local_ant_2",
+          "VGND",
+          [
+            34
+          ]
+        ],
+        [
+          "x2_local_ant_1",
+          "VGND",
+          [
+            34
+          ]
+        ],
+        [
+          "x2_local_ant_0",
+          "VGND",
+          [
+            34
+          ]
+        ],
+        [
+          "x2_protection_0",
+          "VGND",
+          [
+            34
+          ]
+        ],
+        [
+          "x2_tm_feed",
+          "VGND",
+          [
+            34
+          ]
+        ],
+        [
+          "x2_clk_copy_3",
+          "VGND",
+          [
+            34
+          ]
+        ],
+        [
+          "x2_clk_copy_2",
+          "VGND",
+          [
+            34
+          ]
+        ],
+        [
+          "x2_clk_copy_1",
+          "VGND",
+          [
+            34
+          ]
+        ],
+        [
+          "x2_clk_copy_0",
+          "VGND",
+          [
+            34
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "VSS",
+          [
+            34
+          ]
+        ]
+      ],
+      "clusters": [
+        34
+      ]
+    },
+    "x2_tm_feed_out": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "TM",
+          [
+            2688
+          ]
+        ],
+        [
+          "x2_tm_feed",
+          "X",
+          [
+            2688
+          ]
+        ]
+      ],
+      "clusters": [
+        2688
+      ]
+    }
+  }
+}

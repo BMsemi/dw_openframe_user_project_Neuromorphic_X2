@@ -1,231 +1,133 @@
 #!/usr/bin/env bash
-# Reproduce the successful double-wide OpenFrame LibreLane/OpenLane flow.
-#
-# Base repo cloned:
-#   https://github.com/chipfoundry/dw_openframe_user_project.git
-#
-# Design:
-#   double_wide_openframe_project_wrapper
-#
-# Important note:
-#   The clean final run used GDS-based Magic extraction, then a small LVS-only
-#   SPICE canonicalization step to rename Magic's disconnected top-level supply
-#   labels such as vccd_uq0 -> vccd. This fixes Netgen top-pin matching while
-#   keeping the GDS/DEF/DRC/LVS topology unchanged.
-
+# X2 GEN1 on the 63 GPIO Double-Wide frame. Run with bash from the repository.
 set -euo pipefail
-
-REPO_URL="${REPO_URL:-https://github.com/chipfoundry/dw_openframe_user_project.git}"
-REPO_COMMIT="${REPO_COMMIT:-1930e728be1ed785c472edee35bf2a4edd0795a7}"
-
-PROJECT_DIR="${PROJECT_DIR:-/home/vboxuser/dw_openframe_user_Neuromorphic_X1_32x32}"
-PDK_ROOT="${PDK_ROOT:-/home/vboxuser/.ciel}"
-PDK="${PDK:-sky130A}"
-DESIGN="${DESIGN:-double_wide_openframe_project_wrapper}"
-ASSET_DIR="${ASSET_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
-TAG_PREFIX="${TAG_PREFIX:-REPRO_DOUBLEWIDE_$(date +%Y%m%d_%H%M%S)}"
-
-CFG="$PROJECT_DIR/openlane/$DESIGN/config.json"
-RUNS_DIR="$PROJECT_DIR/openlane/$DESIGN/runs"
-LOG_DIR="$PROJECT_DIR/codex_flow_logs"
-mkdir -p "$LOG_DIR"
-
-echo "=== Clone/check out double-wide base repo ==="
-if [ ! -d "$PROJECT_DIR/.git" ]; then
-  git clone "$REPO_URL" "$PROJECT_DIR"
+root=$(cd "$(dirname "$0")" && pwd)
+design=double_wide_openframe_project_wrapper
+cfg="openlane/$design"
+cd "$root"
+if [[ ${1:-} != --inside ]]; then
+    image=${X2_IMAGE:-ghcr.io/librelane/librelane:2.4.6}
+    revision=${PDK_COMMIT:-0fe599b2afb6708d281543108caf8310912f54af}
+    pdk=${PDK_ROOT:-$HOME/.ciel}
+    if [[ ! -d "$pdk/sky130A/libs.tech" ]]; then
+        pdk="$pdk/ciel/sky130/versions/$revision"
+    fi
+    [[ -f "$pdk/sky130A/libs.tech/openlane/config.tcl" ]] || {
+        echo "Set PDK_ROOT to the installed sky130A parent or Ciel cache" >&2
+        exit 2
+    }
+    runs=${X2_RUNS_DIR:-$root/$cfg/runs}
+    mkdir -p "$runs" "$root/$cfg/runs"
+    runs=$(cd "$runs" && pwd)
+    exec docker run --rm -u "$(id -u):$(id -g)" \
+        -v "$root:/design" -v "$runs:/design/$cfg/runs" -v "$pdk:/pdk:ro" \
+        -e HOME=/tmp -e PDK_ROOT=/pdk -e PDK=sky130A -e PYTHONUNBUFFERED=1 \
+        -e X2_COMPACT_DRC="${X2_COMPACT_DRC:-1}" \
+        -e X2_TILE_MCON="${X2_TILE_MCON:-0}" -e X2_JOBS="${X2_JOBS:-4}" -w /design "$image" bash run_double_openframe_flow.sh --inside "$@"
 fi
-cd "$PROJECT_DIR"
-git checkout "$REPO_COMMIT"
-
-echo "=== Install/copy migrated design collateral ==="
-mkdir -p \
-  "$PROJECT_DIR/verilog/rtl" \
-  "$PROJECT_DIR/verilog/gl" \
-  "$PROJECT_DIR/lef" \
-  "$PROJECT_DIR/gds" \
-  "$PROJECT_DIR/lib" \
-  "$PROJECT_DIR/openlane/$DESIGN"
-
-cp -v "$ASSET_DIR/verilog/rtl/double_wide_openframe_project_wrapper.v" "$PROJECT_DIR/verilog/rtl/"
-cp -v "$ASSET_DIR/verilog/rtl/spi_wb_x1_top.v" "$PROJECT_DIR/verilog/rtl/"
-cp -v "$ASSET_DIR/verilog/gl/Neuromorphic_X1_wb.v" "$PROJECT_DIR/verilog/gl/"
-cp -v "$ASSET_DIR/lef/Neuromorphic_X1_wb.lef" "$PROJECT_DIR/lef/"
-cp -v "$ASSET_DIR/gds/Neuromorphic_X1_wb.gds" "$PROJECT_DIR/gds/"
-cp -v "$ASSET_DIR/lib/Neuromorphic_X1_wb.lib" "$PROJECT_DIR/lib/"
-cp -v "$ASSET_DIR/openlane/$DESIGN/config.json" "$PROJECT_DIR/openlane/$DESIGN/"
-cp -v "$ASSET_DIR/openlane/$DESIGN/macro.cfg" "$PROJECT_DIR/openlane/$DESIGN/"
-cp -v "$ASSET_DIR/openlane/$DESIGN/pdn_used_rails.tcl" "$PROJECT_DIR/openlane/$DESIGN/"
-cp -v "$ASSET_DIR/openlane/$DESIGN/pin_template.def" "$PROJECT_DIR/openlane/$DESIGN/"
-cp -v "$ASSET_DIR/openlane/$DESIGN/pnr.sdc" "$PROJECT_DIR/openlane/$DESIGN/"
-cp -v "$ASSET_DIR/openlane/$DESIGN/signoff.sdc" "$PROJECT_DIR/openlane/$DESIGN/"
-
-echo "=== Use normal Magic extraction for fresh runs ==="
-# The source config captured after final debugging has MAGIC_NO_EXT_UNIQUE=true
-# from a native-fix experiment. For a fresh full extraction, keep the proven
-# successful route: allow Magic's default unique extraction, then patch the
-# small number of top-level _uq0 supply labels before LVS.
-python3 - "$CFG" <<'PY'
-import json, pathlib, sys
-p = pathlib.Path(sys.argv[1])
-data = json.loads(p.read_text())
-data["MAGIC_EXT_USE_GDS"] = True
-data["MAGIC_NO_EXT_UNIQUE"] = False
-p.write_text(json.dumps(data, indent=4) + "\n")
-print(f"wrote {p}")
-PY
-
-echo "=== Check LibreLane runner ==="
-LIBRELANE_PY="${LIBRELANE_PY:-$PROJECT_DIR/openlane/.venv/bin/python3}"
-if [ ! -x "$LIBRELANE_PY" ]; then
-  echo "ERROR: LibreLane python not found at $LIBRELANE_PY" >&2
-  echo "Set LIBRELANE_PY to the python executable that can run: python3 -m librelane" >&2
-  exit 2
-fi
-
-echo "=== Stage 1: run from start through Magic SPICE extraction + illegal-overlap checker ==="
-BASE_TAG="${TAG_PREFIX}_TO_ILLEGAL_OVERLAP"
-BASE_LOG="$LOG_DIR/${DESIGN}_${BASE_TAG}.log"
-"$LIBRELANE_PY" -m librelane \
-  -m "$PROJECT_DIR" -m "$PDK_ROOT" \
-  --docker-no-tty --dockerized \
-  --pdk-root "$PDK_ROOT" \
-  --pdk "$PDK" \
-  --run-tag "$BASE_TAG" \
-  --to Checker.IllegalOverlap \
-  "openlane/$DESIGN/config.json" 2>&1 | tee "$BASE_LOG"
-
-STATE_BEFORE_LVS="$(find "$RUNS_DIR/$BASE_TAG" -maxdepth 2 -type f -path '*/checker-illegaloverlap/state_out.json' | sort -V | tail -1)"
-if [ -z "$STATE_BEFORE_LVS" ] || [ ! -f "$STATE_BEFORE_LVS" ]; then
-  echo "ERROR: could not find Checker.IllegalOverlap state_out.json under $RUNS_DIR/$BASE_TAG" >&2
-  exit 3
-fi
-echo "STATE_BEFORE_LVS=$STATE_BEFORE_LVS"
-
-echo "=== Stage 2: canonicalize Magic GDS-extracted top-level supply pins for LVS ==="
-PATCH_DIR="$PROJECT_DIR/openlane/$DESIGN/lvs_patch_canonical_pins"
-mkdir -p "$PATCH_DIR"
-PATCHED_STATE="$PATCH_DIR/state_66_canonical_spice.json"
-PATCHED_SPICE="$PATCH_DIR/${DESIGN}.canonical_pins.spice"
-MANIFEST="$PATCH_DIR/canonical_spice_patch_manifest.json"
-
-python3 - "$STATE_BEFORE_LVS" "$PATCHED_STATE" "$PATCHED_SPICE" "$MANIFEST" <<'PY'
-import json, pathlib, sys
-
-state_in = pathlib.Path(sys.argv[1])
-state_out = pathlib.Path(sys.argv[2])
-spice_out = pathlib.Path(sys.argv[3])
-manifest_out = pathlib.Path(sys.argv[4])
-
-state = json.loads(state_in.read_text())
-spice_in = pathlib.Path(state["spice"])
-text = spice_in.read_text(errors="replace")
-
-replacements = {
-    "vccd_uq0": "vccd",
-    "vccd2_uq0": "vccd2",
-    "vdda_uq0": "vdda",
-    "vdda1_uq0": "vdda1",
-    "vdda2_uq0": "vdda2",
-    "vddio_uq0": "vddio",
-    "vssa_uq0": "vssa",
-    "vssa1_uq0": "vssa1",
-    "vssa2_uq0": "vssa2",
-    "vssd_uq0": "vssd",
-    "vssd2_uq0": "vssd2",
-    "vssio_uq0": "vssio",
+shift
+mode=${1:-harden}
+tag=${2:-X2_$(date -u +%Y%m%d_%H%M%S)}
+[[ "$tag" =~ ^[[:alnum:]][[:alnum:]_-]*$ ]] || { echo "Invalid tag" >&2; exit 2; }
+python3 -B verification/test_x2_plan.py
+python3 -B verification/test_x2_resistance.py
+python3 -B verification/test_x2_wells.py
+python3 -B verification/test_x2_wrapper.py verilog/beh_model/Neuromorphic_X2_wb_beh.v
+if [[ $mode == test ]]; then exit 0; fi
+gate_check() {
+    local run=$root/$cfg/runs/$tag
+    local netlist="$run/final/nl/$design.nl.v"
+    if [[ ! -s "$netlist" ]]; then
+        local candidates=("$run"/*-openroad-fillinsertion/"$design.nl.v")
+        [[ ${#candidates[@]} == 1 && -s ${candidates[0]} ]] || {
+            echo "Missing final or filled netlist for $tag" >&2
+            return 1
+        }
+        netlist=${candidates[0]}
+    fi
+    python3 -B "$root/verification/test_x2_gl.py" "$netlist" /pdk/sky130A
 }
-
-counts = {}
-for old, new in replacements.items():
-    counts[old] = text.count(old)
-    text = text.replace(old, new)
-
-spice_out.write_text(text)
-state["spice"] = str(spice_out)
-state_out.write_text(json.dumps(state, indent=2) + "\n")
-manifest_out.write_text(json.dumps({
-    "purpose": "Canonicalize Magic GDS-extracted disconnected top-level supply pin labels for Netgen LVS only.",
-    "source_spice": str(spice_in),
-    "patched_spice": str(spice_out),
-    "source_state": str(state_in),
-    "patched_state": str(state_out),
-    "replacements": replacements,
-    "replacement_counts": counts,
-}, indent=2) + "\n")
-
-print(f"source_spice={spice_in}")
-print(f"patched_spice={spice_out}")
-print(f"patched_state={state_out}")
-print("replacement_counts:")
-for k, v in counts.items():
-    print(f"  {k}: {v}")
-PY
-
-echo "=== Stage 3: resume from Netgen LVS and run to flow completion ==="
-FINAL_TAG="${TAG_PREFIX}_FINAL_CANONICAL_SPICE"
-FINAL_LOG="$LOG_DIR/${DESIGN}_${FINAL_TAG}.log"
-FINAL_EXIT="$LOG_DIR/${DESIGN}_${FINAL_TAG}.exit"
-rm -f "$FINAL_EXIT"
-
-set +e
-"$LIBRELANE_PY" -m librelane \
-  -m "$PROJECT_DIR" -m "$PDK_ROOT" \
-  --docker-no-tty --dockerized \
-  --pdk-root "$PDK_ROOT" \
-  --pdk "$PDK" \
-  --run-tag "$FINAL_TAG" \
-  --from Netgen.LVS \
-  --with-initial-state "$PATCHED_STATE" \
-  "openlane/$DESIGN/config.json" 2>&1 | tee "$FINAL_LOG"
-code=${PIPESTATUS[0]}
-set -e
-printf '%s\n' "$code" > "$FINAL_EXIT"
-if [ "$code" -ne 0 ]; then
-  echo "ERROR: final LibreLane run exited $code; see $FINAL_LOG" >&2
-  exit "$code"
+if [[ $mode == gl ]]; then
+    gate_check
+    exit 0
 fi
-
-echo "=== Stage 4: verify signoff metrics ==="
-FINAL_RUN="$RUNS_DIR/$FINAL_TAG"
-METRICS="$FINAL_RUN/final/metrics.json"
-LVS_RPT="$FINAL_RUN/01-netgen-lvs/reports/lvs.netgen.rpt"
-python3 - "$METRICS" <<'PY'
-import json, sys
-m = json.load(open(sys.argv[1]))
-required_zero = [
-    "design__lvs_error__count",
-    "design__lvs_unmatched_pin__count",
-    "design__lvs_unmatched_net__count",
-    "design__lvs_unmatched_device__count",
-    "design__lvs_device_difference__count",
-    "design__lvs_net_difference__count",
-    "design__lvs_property_fail__count",
-    "magic__illegal_overlap__count",
-    "magic__drc_error__count",
-    "klayout__drc_error__count",
-    "design__xor_difference__count",
-    "route__drc_errors",
-    "design__critical_disconnected_pin__count",
-    "design__max_slew_violation__count",
-    "design__max_cap_violation__count",
-    "timing__setup_vio__count",
-    "timing__hold_vio__count",
-    "design__power_grid_violation__count",
-]
-bad = [(k, m.get(k)) for k in required_zero if m.get(k) not in (0, 0.0)]
-for k in required_zero:
-    print(f"{k}={m.get(k)!r}")
-print(f"antenna__violating__pins={m.get('antenna__violating__pins')!r}")
-print(f"antenna__violating__nets={m.get('antenna__violating__nets')!r}")
-if bad:
-    raise SystemExit("non-zero required metrics: " + repr(bad))
-PY
-
-grep -E "Final result|Circuits match uniquely|Netlists match uniquely" "$LVS_RPT" | tail -10
-grep -A12 '^\* Antenna' "$FINAL_LOG" | tail -14 || true
-
-echo "=== Done ==="
-echo "FINAL_TAG=$FINAL_TAG"
-echo "FINAL_RUN=$FINAL_RUN"
-echo "FINAL_LOG=$FINAL_LOG"
-echo "FINAL_EXIT=$FINAL_EXIT"
+[[ $mode == harden ]] || { echo "Usage: bash run_double_openframe_flow.sh [test|gl TAG|harden [TAG]]" >&2; exit 2; }
+cd "$cfg"
+pre="${tag}_PDN"
+fixed="runs/${tag}_FIXED"
+tree="${tag}_CTS"
+global="${tag}_GRT"
+for path in "runs/$pre" "$fixed" "runs/$tree" "runs/$global" "runs/$tag"; do
+    [[ ! -e "$path" ]] || { echo "Choose a new run tag. $path already exists." >&2; exit 2; }
+done
+mkdir -p "$fixed"
+lane=(python3 -B "$root/verification/x2_librelane.py" --manual-pdk --pdk-root /pdk -p sky130A -j "${X2_JOBS:-4}" --condensed)
+"${lane[@]}" --run-tag "$pre" --to Odb.ApplyDEFTemplate config.json 2>&1 | tee "$fixed/pre.log"
+state=(runs/"$pre"/*-odb-applydeftemplate/state_out.json)
+[[ ${#state[@]} == 1 && -s ${state[0]} ]]
+openroad -exit -python x2_seed.py "${state[0]}" "$fixed" 2>&1 | tee "$fixed/seed.log"
+grep -qx X2_ROUTE_COMPLETE "$fixed/seed.log"
+python3 -B "$root/verification/estimate_x2_resistance.py" "$fixed/x2_routes.json" "$fixed/x2_resistance.json"
+python3 -B "$root/verification/compare_x2_taps.py" "$fixed/x2_routes.json" "$fixed/X2_tap_comparison.csv"
+if [[ ${X2_TILE_MCON:-0} == 1 || ${X2_COMPACT_DRC:-1} == 1 ]]; then
+    deck="$PWD/$fixed/sky130A_mcon_tiles.drc"
+    python3 -B "$root/verification/prepare_mcon_tiles.py" /pdk/sky130A/libs.tech/klayout/drc/sky130A_mr.drc "$deck"
+    lane+=(-c "KLAYOUT_DRC_RUNSET=$deck")
+fi
+"${lane[@]}" --from OpenROAD.GlobalPlacement --with-initial-state "$fixed/state.json" \
+    --to OpenROAD.CTS --run-tag "$tree" config.json 2>&1 | tee "$fixed/cts.log"
+cts=(runs/"$tree"/*-openroad-cts/state_out.json)
+[[ ${#cts[@]} == 1 && -s ${cts[0]} ]]
+openroad -exit -python x2_digital.py "${cts[0]}" "$fixed/digital" 2>&1 | tee "$fixed/digital.log"
+grep -qx X2_DIGITAL_COMPLETE "$fixed/digital.log"
+"${lane[@]}" --from OpenROAD.STAMidPNR-1 --with-initial-state "$fixed/digital/state.json" \
+    --to OpenROAD.STAMidPNR-3 --run-tag "$global" config.json 2>&1 | tee "$fixed/grt.log"
+grt=(runs/"$global"/*-openroad-stamidpnr-3/state_out.json)
+[[ ${#grt[@]} == 1 && -s ${grt[0]} ]]
+openroad -exit -python x2_protect.py "${grt[0]}" "$fixed/protect" 2>&1 | tee "$fixed/protect.log"
+grep -qx X2_PROTECT_COMPLETE "$fixed/protect.log"
+status=0
+"${lane[@]}" --from OpenROAD.DetailedRouting --with-initial-state "$fixed/protect/state.json" \
+    --run-tag "$tag" config.json 2>&1 | tee "$fixed/routing.log" || status=$?
+# Always check the actual stream-out if a deferred checker failed.
+gds=(runs/"$tag"/*-klayout-streamout/"$design.klayout.gds")
+if [[ ${#gds[@]} == 1 && -s ${gds[0]} ]]; then
+    python3 -B "$root/verification/verify_x2_analog.py" "${gds[0]}" pin_template.def \
+        "$root/lef/Neuromorphic_X2_wb.lef" "$fixed/x2_routes.json" \
+        --report "$fixed/analog.json" --power-report "$fixed/power.json" 2>&1 | tee "$fixed/geometry.log" || status=1
+    def=(runs/"$tag"/*-odb-cellfrequencytables/"$design.def")
+    if [[ ${#def[@]} == 1 && -s ${def[0]} ]]; then
+        python3 -B "$root/verification/verify_x2_connections.py" "${gds[0]}" "${def[0]}" \
+            "$root/lef/Neuromorphic_X2_wb.lef" --report "$fixed/x2_connections.json" \
+            2>&1 | tee "$fixed/connections.log" || status=1
+    else
+        echo "Missing or ambiguous routed DEF" >&2
+        status=1
+    fi
+else
+    echo "Missing or ambiguous KLayout stream-out" >&2
+    status=1
+fi
+spice=(runs/"$tag"/*-magic-spiceextraction/"$design.spice")
+if [[ ${#spice[@]} == 1 && -s ${spice[0]} ]]; then
+    python3 -B "$root/verification/verify_x2_spice.py" "${spice[0]}" \
+        2>&1 | tee "$fixed/spice_ports.log" || status=1
+else
+    echo "Missing or ambiguous extracted SPICE" >&2
+    status=1
+fi
+gate_check 2>&1 | tee "$fixed/gates.log" || status=1
+odb=(runs/"$tag"/*-odb-cellfrequencytables/"$design.odb")
+if [[ ${#odb[@]} == 1 && -s ${odb[0]} ]]; then
+    printf 'read_db {%s}\nwrite_abstract_lef -bloat_occupied_layers {%s}\n' "${odb[0]}" "$fixed/$design.lef" \
+        | openroad -exit /dev/stdin 2>&1 | tee "$fixed/abstract.log" || status=1
+    [[ -s "$fixed/$design.lef" ]] || status=1
+else
+    echo "Missing or ambiguous filled database" >&2
+    status=1
+fi
+python3 -B "$root/verification/check_x2_metrics.py" runs/"$tag"/*-openroad-stapostpnr/state_out.json \
+    2>&1 | tee "$fixed/metrics.log" || status=1
+printf '%s\n' "$status" > "$fixed/exit_code"
+echo "X2 run $tag returned $status. Check runs/$tag and $fixed."
+exit "$status"

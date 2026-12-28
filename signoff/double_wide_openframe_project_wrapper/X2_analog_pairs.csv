@@ -1,0 +1,12 @@
+signal,nominal_V,GPIO_A,GPIO_B,pad_rail,join,stripe_layer,stripes,taps_each,total_taps,via2_cuts,via3_cuts,via4_cuts,estimated_A_percent,estimated_B_percent,worst_drop_mV_per_mA,worst_stripe_spread_mV_per_mA
+Vcc_read,0.30,19,28,vdda1,met5,met4,6,6,36,6,24,204,52.54,47.46,14.518,3.154
+Vcc_set,3.30,30,34,vdda2,met5,met4,6,6,36,6,24,204,64.2,35.8,16.809,4.072
+VCC_SNEAK,2.00,18,29,vdda1,met5,met4,6,6,36,14,98,208,52.92,47.08,9.664,3.145
+Vcc_wl_read,0.70,20,27,vdda1,met5,met4,2,6,12,6,24,108,51.68,48.32,19.283,4.918
+Vcc_wl_set,1.80,24,26,vdda1,met5,met4,2,6,12,6,24,108,49.75,50.25,22.924,4.956
+Vcc_wl_reset,2.60,31,33,vdda2,met5,met4,2,6,12,6,24,108,58.51,41.49,21.684,5.069
+Vbias,1.60,37,39,vdda2,met4,met3,8,2,16,0,408,30,27.26,72.74,18.665,5.993
+Iref,1.00,40,41,vdda2,met4,met3,8,2,16,0,408,30,53.45,46.55,16.457,5.296
+Vcomp,0.90,42,43,vdda2,met4,met3,8,2,16,0,408,30,47.39,52.61,16.588,5.676
+Bias_comp2,0.60,44,45,vdda2,met4,met3,4,2,8,0,216,30,62.35,37.65,23.289,8.968
+dc_bias,1.50,46,47,vdda2,met4,met3,4,2,8,0,216,30,61.33,38.67,29.892,9.055

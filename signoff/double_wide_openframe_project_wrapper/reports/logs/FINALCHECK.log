@@ -1,0 +1,37 @@
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.092s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.433s
+
+OK
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module CF_gpio_config declared here: /design/verilog/rtl/CF_gpio_config.v:10
+       :   -- module double_wide_openframe_project_wrapper declared here: /design/verilog/rtl/double_wide_openframe_project_wrapper.v:33
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module CF_gpio_config declared here: /design/verilog/rtl/CF_gpio_config.v:10
+       :   -- module double_wide_openframe_project_wrapper declared here: /design/verilog/rtl/double_wide_openframe_project_wrapper.v:33
+PASS 11 pairs, 22 bidirectional alias checks, pad control, reset, scan, SPI at 1 MHz, WB at 10 MHz, READ(511,511), empty and drained FIFO
+/design/verification/x2_dual_pad_tb.sv:137: $finish called at 309749000 (1ps)
+Unpowered netlist SHA256 8c94160106d7c98d317a29657baa8d7d6104c6d675176a4d7d90a2566a4b48a2
+Kept standard cells 2017 omitted empty physical instances {'sky130_ef_sc_hd__decap_12': 937668, 'sky130_fd_sc_hd__decap_3': 8845, 'sky130_fd_sc_hd__decap_4': 1804, 'sky130_fd_sc_hd__decap_6': 229231, 'sky130_fd_sc_hd__decap_8': 2179, 'sky130_fd_sc_hd__fill_1': 232651, 'sky130_fd_sc_hd__fill_2': 3228, 'sky130_fd_sc_hd__tapvpwrvgnd_1': 234823}
+PASS GL 11 directed aliases, 22 pad controls, reset, scan, SPI at 1 MHz, WB at 10 MHz, READ(511,511), empty and drained FIFO
+/design/verification/x2_dual_pad_tb.sv:137: $finish called at 309727000 (1ps)
+design__critical_disconnected_pin__count 0
+design__power_grid_violation__count 0
+route__drc_errors 0
+antenna__violating__nets 0
+antenna__violating__pins 0
+timing__hold_vio__count 0
+timing__setup_vio__count 0
+timing__unannotated_net_filtered__count 0
+design__max_slew_violation__count 0
+design__max_cap_violation__count 0
+design__max_fanout_violation__count 0

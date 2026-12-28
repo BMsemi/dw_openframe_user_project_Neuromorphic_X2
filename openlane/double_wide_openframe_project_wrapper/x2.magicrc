@@ -1,0 +1,10 @@
+# Load the normal PDK startup file before adding the extraction-only import rule.
+source [file join $::env(PDK_ROOT) sky130A libs.tech magic sky130A.magicrc]
+if {[info exists ::env(_MAGIC_SCRIPT)] && [file tail $::env(_MAGIC_SCRIPT)] eq "extract_spice.tcl"} {
+    # Detect the connectivity of both pad ports within the parent cell.
+    # Keep the X2 and standard cell hierarchy intact.
+    puts "X2 LVS: reading VIA_* geometry into the parent for shorted pad ports"
+    gds flatglob VIA_*
+    gds flatglob dw_vccd1_connection
+    gds flatglob dw_vssd1_connection
+}

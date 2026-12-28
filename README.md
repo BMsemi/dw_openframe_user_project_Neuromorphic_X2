@@ -1,178 +1,54 @@
-# Commands to run the double-wide OpenFrame flow
+# Neuromorphic X2 on ChipFoundry Double-Wide OpenFrame
 
-This assumes you already made your own GitHub repo using the provided project
-files and then cloned it.
+This integration places one 512 × 512 GEN1 `Neuromorphic_X2_wb` in the standard `double_wide_openframe_project_wrapper`. A small SPI-to-Wishbone bridge, reset and scan wiring provide access to X2. There is no FPGA fabric, X1 instance or example counter.
 
-The base template is:
+**Review the [supply and bias constraints](docs/power.md) before powering hardware.** Each pair of analog GPIOs is permanently shorted in the layout. Connect both bonds to a common external source. The frame supply assignments and current limits require electrical review.
 
-```bash
-https://github.com/chipfoundry/dw_openframe_user_project.git
-```
+## Verified wrapper build
 
-Keep the original `Makefile` from that repository. The files in this bundle are
-the design collateral to overlay into that repo; they do not replace the repo
-Makefile.
+The [VM run report](signoff/README.md) covers this single-macro implementation. The wrapper passed Magic DRC, KLayout DRC, XOR and Netgen LVS. All nine extracted wrapper timing scenarios met the applied constraints. The paired pads and multiple taps reduce peak loss in the nominal model. Current capacity, pad-voltage compatibility and production macro signoff remain open.
 
-## 1. Clone your repo
+[Routing map](docs/X2_analog_map.html) · [GPIO pairs](signoff/double_wide_openframe_project_wrapper/X2_analog_pairs.csv) · [Tap comparison](signoff/double_wide_openframe_project_wrapper/X2_tap_comparison.csv) · [Timing](signoff/double_wide_openframe_project_wrapper/X2_timing.csv) · [LVS report](signoff/double_wide_openframe_project_wrapper/reports/X2LVS/03-netgen-lvs/reports/lvs.netgen.rpt)
+
+The routed GDS, DEF, Magic layout, netlists and SPEF files are losslessly compressed. The LEF and timing libraries are available directly. To restore the original filenames in a fresh checkout, use Python 3.9 or newer.
 
 ```bash
 git clone https://github.com/BMsemi/dw_openframe_user_project_Neuromorphic_X2.git
 cd dw_openframe_user_project_Neuromorphic_X2
+make check-views
+make views
 ```
 
-## 2. Install ChipFoundry CLI
+The restore command checks SHA-256 values before writing. It leaves existing matching files in place and stops if any destination differs. The assembly script in the [flow guide](docs/flow.md) uses the separate ChipFoundry padframe.
+
+## Routing
+
+[Open the interactive routing map](docs/X2_analog_map.html) in a local browser to isolate an input and inspect its two pads, common conductor and taps. The map renders the planned metal. The flow separately checks the streamed GDS.
+
+- Six north inputs use 12 protected GPIOs. Each pair joins outside X2 on met5. Two met4 side rails supply six met5 crossbars through clear windows in the macro LEF. Each of the 24 vertical stripes has six 2 × 2 via4 arrays.
+- Five west inputs use 10 protected GPIOs. Each pair joins on met4. Two met5 feeds serve both ends of each of 32 horizontal met3 stripes through 8 × 3 via3 arrays.
+- The standard pin template, fixed power cells and ChipFoundry PDN script remain in place. The flow adds X2 power feeds and checks connectivity for all 14 frame rails.
+
+## Build
+
+Use Docker, the LibreLane 2.4.6 image and an installed SKY130A PDK. The ChipFoundry project stores the configuration in `openlane/`. The custom stages are required for the analog connections. Read the [flow guide](docs/flow.md) for the PDK revision, storage requirements, acceptance checks and optional assembly.
 
 ```bash
-python3 -m pip install --upgrade 'chipfoundry-cli>=2'
-cf --help
+export PDK_ROOT="$HOME/.ciel"
+make verify
+make harden TAG=X2_run01
+make verify-gl TAG=X2_run01
 ```
 
-## 3. Initialize the project
+See the [frame and GPIO map](docs/double_wide.md), [SPI and scan protocol](docs/your_design.md) and [power guide](docs/power.md).
 
-Run this before any other `cf` command:
+## Inputs
 
-```bash
-cf init
-```
+| Source | Role |
+|---|---|
+| [ChipFoundry user project](https://github.com/chipfoundry/dw_openframe_user_project/tree/0e391a4e92e18fe1072d5cf8be33d04341287d36) | Base repository, dimensions, ports, pin template and primary power grid |
+| [Neuromorphic X2](https://github.com/Baavanes/Neuromorphic_X2/tree/d674a4ac561ba488565240e0f75c6c9d33094e07) | GEN1 GDS, LEF, Liberty and Wishbone behavioral model |
+| [December tapeout](https://github.com/Baavanes/sky130-reram-fpga/tree/a6075b73201a99774b70ba514738c18539344885) | Analog launch widths, via arrays and power connection reference |
+| [Double-Wide frame](https://github.com/chipfoundry/double_wide_openframe/tree/c7d2880c0abd5d2a2f52a8a071e61217ab30f884) | External harness for assembly verification |
 
-This creates/updates `.cf/project.json` for the project.
-
-## 4. Set up PDK, LibreLane/OpenLane, and harness
-
-```bash
-cf setup
-```
-
-Alternative from the GitHub README:
-
-```bash
-make setup
-```
-
-## 5. Confirm the hardenable configs
-
-```bash
-cf harden --list
-```
-
-You should see:
-
-```text
-double_wide_openframe_project_wrapper
-```
-
-## 6. Run the normal README hardening flow
-
-```bash
-cf harden double_wide_openframe_project_wrapper
-```
-
-Alternative from the GitHub README/Makefile:
-
-```bash
-nix develop --command make harden
-```
-
-or, if you are already inside a shell where `librelane` is available:
-
-```bash
-make harden
-```
-
-## 7. If LVS fails only because of Magic `_uq0` top supply pin labels
-
-For this Neuromorphic X1 migration, the flow was DRC-clean and topology-LVS-clean,
-but Magic GDS SPICE extraction gave disconnected top-level supply pin names such
-as:
-
-```text
-vccd_uq0
-vdda_uq0
-vddio_uq0
-vssa_uq0
-vssd_uq0
-vssio_uq0
-```
-
-The final successful run fixed that by:
-
-1. Running through Magic SPICE extraction and illegal-overlap checking.
-2. Canonicalizing those top supply pin labels in the extracted SPICE for LVS only.
-3. Resuming from Netgen LVS through final manufacturability.
-
-Use the included script for that exact proven flow:
-
-```bash
-bash run_double_openframe_flow.sh
-```
-
-Or run the two LibreLane commands manually:
-
-```bash
-proj=$PWD
-design=double_wide_openframe_project_wrapper
-tag_base=MANUAL_TO_ILLEGAL_OVERLAP
-
-$proj/openlane/.venv/bin/python3 -m librelane \
-  -m "$proj" -m "$HOME/.ciel" \
-  --docker-no-tty --dockerized \
-  --pdk-root "$HOME/.ciel" \
-  --pdk sky130A \
-  --run-tag "$tag_base" \
-  --to Checker.IllegalOverlap \
-  openlane/$design/config.json
-```
-
-Patch the SPICE/state using the patch block in `run_double_openframe_flow.sh`,
-then resume:
-
-```bash
-tag_final=MANUAL_FINAL_CANONICAL_SPICE
-patched_state=$proj/openlane/$design/lvs_patch_canonical_pins/state_66_canonical_spice.json
-
-$proj/openlane/.venv/bin/python3 -m librelane \
-  -m "$proj" -m "$HOME/.ciel" \
-  --docker-no-tty --dockerized \
-  --pdk-root "$HOME/.ciel" \
-  --pdk sky130A \
-  --run-tag "$tag_final" \
-  --from Netgen.LVS \
-  --with-initial-state "$patched_state" \
-  openlane/$design/config.json
-```
-
-## 8. Optional: integrate hardened wrapper into the double-wide harness
-
-After hardening, the GitHub README shows:
-
-```bash
-cd ../dw_openframe
-nix develop --command make integrate \
-  USER_GDS=../dw_openframe_user_project/gds/double_wide_openframe_project_wrapper.gds
-```
-
-If your repo folder has a different name, replace
-`../dw_openframe_user_project/...` with the path to your repo’s generated GDS.
-
-## 9. Optional: local precheck
-
-For double-wide, the GitHub README says to use:
-
-```bash
-make precheck
-```
-
-You can also run selected/skipped checks:
-
-```bash
-make precheck CHECKS="topcell_check xor"
-make precheck SKIP_CHECKS="lvs oeb"
-```
-
-## Notes
-
-- `cf harden double_wide_openframe_project_wrapper` is the normal README command.
-- `make harden` uses the repository Makefile.
-- The exact final successful Neuromorphic X1 closure used the included
-  `run_double_openframe_flow.sh` because it performs the LVS-only canonical SPICE
-  handoff that the simple one-shot `cf harden` command does not perform.
+X2 is a physical black box. This flow can verify wrapper connections to its pins. The macro's internal implementation, full corner characterization, pad current, package resistance and electromigration require separate data and review.
