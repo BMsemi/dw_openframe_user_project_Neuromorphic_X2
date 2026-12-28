@@ -1,4 +1,4 @@
-"""Repair long TM access and overloaded CTS leaves.
+"""Place reset and scan buffers, buffer TM and split overloaded CTS leaves.
 
 Run under OpenROAD Python on the post-CTS database, before global routing.
 Only digital inputs may be moved to equivalent buffer outputs.
@@ -73,6 +73,28 @@ def main():
     assert ok and y < 605000
     buffer(db.findMaster("sky130_fd_sc_hd__clkbuf_16"), "x2_tm_feed",
            (x + 400000, 482000), tm.getNet(), [tm])
+
+    # Post-extraction limits on the 512x512 wrapper: the reset driver needs
+    # a short output branch, and the scan inputs need shorter pad branches.
+    # Reuse existing buffers. Verify their connections before moving them.
+    macro = block.findInst("mprj.u_wb_slave")
+    reset = block.findInst("mprj.u_macro_rst_buf")
+    if (not reset or reset.findITerm("A").getNet().getName() != "gpio_in[54]"
+            or any(macro.findITerm(port).getNet().getName() != reset.findITerm("X").getNet().getName()
+                   for port in ("wb_rst_i", "user_rst"))):
+        raise RuntimeError("Unexpected X2 reset topology after CTS")
+    moves = [(reset, 2714000, 481440)]
+    for gpio, pin, x in ((49, "ScanInDR", 1640360), (58, "ScanInCC", 3916440)):
+        net = block.findNet(f"gpio_in[{gpio}]")
+        scan = [p.getInst() for p in net.getITerms()
+                if p.getMTerm().getName() == "A" and p.getInst().findITerm("X")
+                and p.getInst().findITerm("X").getNet().getName() == macro.findITerm(pin).getNet().getName()]
+        if len(scan) != 1:
+            raise RuntimeError(f"Expected one input buffer between GPIO {gpio} and {pin}")
+        moves.append((scan[0], x, 315520))
+    for cell, x, y in moves:
+        print("Placing", cell.getName(), "near", x, y, "nm before legalization")
+        cell.setLocation(x, y)
 
     for command in ("detailed_placement", "check_placement -verbose"):
         err = design.evalTclString("catch {" + command + "} msg")
