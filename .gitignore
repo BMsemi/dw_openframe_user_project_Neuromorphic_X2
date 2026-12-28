@@ -42,3 +42,9 @@ spef/*.spef
 spef/multicorner/*.spef
 signoff/*/nl/*.nl.v
 verilog/gl/double_wide_openframe_project_wrapper.v
+
+# Additional X2D views restored by make views
+/signoff/double_wide_openframe_project_wrapper/assembly/X2_only_assembled.gds
+/signoff/double_wide_openframe_project_wrapper/reports/X2D/final/spice/double_wide_openframe_project_wrapper.spice
+/signoff/double_wide_openframe_project_wrapper/reports/X2D/final/mag_gds/double_wide_openframe_project_wrapper.magic.gds
+/signoff/double_wide_openframe_project_wrapper/reports/X2D/final/odb/double_wide_openframe_project_wrapper.odb

@@ -71,6 +71,10 @@
   "signoff/double_wide_openframe_project_wrapper/assembled.json": {
     "sha256": "a807f73ac04bc6f741863d76c2be37d11724e706932f3aca475adf292aca35b1"
   },
+  "signoff/double_wide_openframe_project_wrapper/assembly/X2_only_assembled.gds.gz": {
+    "sha256": "2a778026c4c21df8d3151f12064ada40a7681ad936c4673c2af6551598c274da",
+    "unpacked_sha256": "31f311362fb2e58627d06266c31fd2aeca9e64351cf1f966f0dee5abda978ff5"
+  },
   "signoff/double_wide_openframe_project_wrapper/nets.json": {
     "sha256": "a14751ebe389ae702fc7d14df207d788fb28db423397cd2d7e699d627010e231"
   },
@@ -237,11 +241,26 @@
   "signoff/double_wide_openframe_project_wrapper/reports/X2D/29-misc-reportmanufacturability/manufacturability.rpt": {
     "sha256": "038bd8e28c459644f9838180d7a82ccd04cac768605e2348af10b43fa259cf29"
   },
+  "signoff/double_wide_openframe_project_wrapper/reports/X2D/final/mag_gds/double_wide_openframe_project_wrapper.magic.gds.gz": {
+    "sha256": "2b96e3ee82a4e6989edc01ad40ef8b3d0b8924ed26a22406dc1830e26742224e",
+    "unpacked_sha256": "e64a3b545c8aa30ced07997ea85dafcbb6b64a8aa7da28752786cda3d6703183"
+  },
   "signoff/double_wide_openframe_project_wrapper/reports/X2D/final/metrics.csv": {
     "sha256": "db9ec2356e9fb07dfc8eb2196b1241b1907a3211597d5d3d6675e0fa0412ee2a"
   },
   "signoff/double_wide_openframe_project_wrapper/reports/X2D/final/metrics.json": {
     "sha256": "b6efde59db023c1f4d21ef167cf7ea70ec250fbdcc89dbafbaa7fa4da31b9edc"
+  },
+  "signoff/double_wide_openframe_project_wrapper/reports/X2D/final/odb/double_wide_openframe_project_wrapper.odb.xz": {
+    "sha256": "e1b187a734d0598835c19043511a1a54ebb04a730a0c85ebb167a34e0b07c331",
+    "unpacked_sha256": "9a43adb88587a252fa2b9f27c102484512be02a638e1cdad634916357fa23b38"
+  },
+  "signoff/double_wide_openframe_project_wrapper/reports/X2D/final/spice/double_wide_openframe_project_wrapper.spice.gz": {
+    "sha256": "c96bd15c1d29e45dce18b75c6bdf98d7af6f0de0f13a684322b53ea19071394f",
+    "unpacked_sha256": "cf9d8304060e97a886a9e186c9eddee96e950fb7dc85868d074ad01d4e43ec90"
+  },
+  "signoff/double_wide_openframe_project_wrapper/reports/X2D/final/vh/double_wide_openframe_project_wrapper.vh": {
+    "sha256": "ed929a33862d8ec4d090e02bb2014dbc473a155cb6ff06b12e5d22951d969883"
   },
   "signoff/double_wide_openframe_project_wrapper/reports/X2D_GRT/05-openroad-checkantennas/state_out.json": {
     "sha256": "27ed08f2d315b8040807f45d1403de14a7f4035c5ab25b2b32b9b8ee7b8a4396"

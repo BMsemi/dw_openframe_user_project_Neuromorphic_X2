@@ -4,7 +4,7 @@ This project integrates one **512 × 512 GEN1 X2** macro into ChipFoundry’s 63
 
 **The current RTL has no SPI interface or Wishbone master.** You can test clock, reset, scan wiring and all 11 analog pad pairs. The X2 Wishbone slave stays idle until you [connect your own master](#connect-your-design). Without one, the wrapper cannot configure the array or issue commands.
 
-The [wrapper GDS](gds/double_wide_openframe_project_wrapper.gds.gz), DEF, netlists and [verification reports](signoff/README.md) use this single-X2 design. The macro GDS exposes pins only. The wrapper has no constrained setup or hold paths in this configuration. Review [timing coverage and electrical limits](signoff/README.md#issues-and-actions-before-release) before integrating your design.
+Use the [routed wrapper GDS](gds/double_wide_openframe_project_wrapper.gds.gz) for integration or open the [assembled Double-Wide GDS](signoff/double_wide_openframe_project_wrapper/assembly/X2_only_assembled.gds.gz) to inspect the wrapper inside the pad frame. Both layouts use the same single-X2 build. The [verification reports](signoff/README.md) cover the wrapper and include a separate frame connectivity check. The macro GDS exposes pins only. The wrapper has no constrained setup or hold paths in this configuration. Review [timing coverage and electrical limits](signoff/README.md#issues-and-actions-before-release) before integrating your design.
 
 [Run the RTL check](#run-the-rtl-check) · [Connect your design](#connect-your-design) · [GPIO assignments](#gpio-assignments) · [Build the wrapper](#build-the-wrapper)
 

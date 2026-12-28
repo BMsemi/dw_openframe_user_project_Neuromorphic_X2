@@ -4,6 +4,18 @@ The [routed wrapper GDS](../gds/double_wide_openframe_project_wrapper.gds.gz) an
 
 [Pad map](../docs/X2_analog_map.html) · [Analog connections](double_wide_openframe_project_wrapper/X2_analog_pairs.csv) · [Tap comparison](double_wide_openframe_project_wrapper/X2_tap_comparison.csv) · [Published file checksums](views.json)
 
+## Layouts and extracted files
+
+Use `make check-views` to verify the downloads and `make views` to unpack them. The [wrapper GDS](../gds/double_wide_openframe_project_wrapper.gds.gz) is the integration layout.
+
+| File | Contents |
+|---|---|
+| [Assembled Double-Wide GDS](double_wide_openframe_project_wrapper/assembly/X2_only_assembled.gds.gz) | The wrapper placed in the pinned ChipFoundry pad frame for inspection. [Assembly checks and hashes](double_wide_openframe_project_wrapper/assembled.json) cover frame connectivity. Full-chip foundry signoff remains separate. |
+| [Magic GDS](double_wide_openframe_project_wrapper/reports/X2D/final/mag_gds/double_wide_openframe_project_wrapper.magic.gds.gz) | Independent stream of the same wrapper used for the XOR check. |
+| [Extracted SPICE](double_wide_openframe_project_wrapper/reports/X2D/final/spice/double_wide_openframe_project_wrapper.spice.gz) | Magic extraction used for wrapper LVS and the pad-pair check. |
+| [OpenDB database](double_wide_openframe_project_wrapper/reports/X2D/final/odb/double_wide_openframe_project_wrapper.odb.xz) | Final routed and filled design for inspection in the OpenROAD version from this build. |
+| [Verilog header](double_wide_openframe_project_wrapper/reports/X2D/final/vh/double_wide_openframe_project_wrapper.vh) | Generated wrapper port declaration. |
+
 ## What the VM built
 
 The VM ran LibreLane 2.4.6 Classic using the [OpenLane configuration](../openlane/double_wide_openframe_project_wrapper/config.json) and SKY130A revision `0fe599b2afb6708d281543108caf8310912f54af`. The [source revision](https://github.com/BMsemi/dw_openframe_user_project_Neuromorphic_X2/commit/994d763e3c353de1896fe81aca74eeb03899ff67) includes the final buffer placement script. The [input manifest](../docs/inputs.json) identifies the ChipFoundry frame and pinned X2 files. The X2 GDS is an abstract pin view. These checks cover the wrapper up to those pins.
