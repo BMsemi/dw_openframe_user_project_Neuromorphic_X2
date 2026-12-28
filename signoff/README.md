@@ -1,6 +1,6 @@
 # Single 512 × 512 X2 on ChipFoundry Double-Wide
 
-**Engineering build for electrical review.** The wrapper contains one `mprj.u_wb_slave` X2, an SPI-to-Wishbone bridge and the two stock physical power bridges. The design excludes the customer FPGA, X1 macros and template counter. Each of the 11 analog inputs has a permanent pair of protected GPIO connections. Bond both pads to the same source.
+**Historical results for the build at 2813c45.** These checks predate removal of the bridge and do not validate the current RTL. The wrapper contains one `mprj.u_wb_slave` X2, an SPI-to-Wishbone bridge and the two stock physical power bridges. The design excludes the customer FPGA, X1 macros and template counter. Each of the 11 analog inputs has a permanent pair of protected GPIO connections. Bond both pads to the same source.
 
 [Interactive pad map](../docs/X2_analog_map.html) · [Connections and predicted current split](double_wide_openframe_project_wrapper/X2_analog_pairs.csv) · [Tap comparison](double_wide_openframe_project_wrapper/X2_tap_comparison.csv) · [Source revisions and SHA-256](../docs/inputs.json)
 

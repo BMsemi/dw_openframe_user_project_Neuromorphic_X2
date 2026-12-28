@@ -84,10 +84,8 @@ grep -qx X2_DIGITAL_COMPLETE "$fixed/digital.log"
     --to OpenROAD.STAMidPNR-3 --run-tag "$global" config.json 2>&1 | tee "$fixed/grt.log"
 grt=(runs/"$global"/*-openroad-stamidpnr-3/state_out.json)
 [[ ${#grt[@]} == 1 && -s ${grt[0]} ]]
-openroad -exit -python x2_protect.py "${grt[0]}" "$fixed/protect" 2>&1 | tee "$fixed/protect.log"
-grep -qx X2_PROTECT_COMPLETE "$fixed/protect.log"
 status=0
-"${lane[@]}" --from OpenROAD.DetailedRouting --with-initial-state "$fixed/protect/state.json" \
+"${lane[@]}" --from OpenROAD.DetailedRouting --with-initial-state "${grt[0]}" \
     --run-tag "$tag" config.json 2>&1 | tee "$fixed/routing.log" || status=$?
 # Always check the actual stream-out if a deferred checker failed.
 gds=(runs/"$tag"/*-klayout-streamout/"$design.klayout.gds")

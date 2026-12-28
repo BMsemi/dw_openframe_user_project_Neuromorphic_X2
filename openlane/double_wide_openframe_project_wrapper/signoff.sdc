@@ -1,9 +1,4 @@
 create_clock -name wb_clk -period 100.000 [get_ports {gpio_in[55]}]
-create_clock -name spi_clk -period 1000.000 [get_ports {gpio_in[56]}]
-
-set_clock_groups -asynchronous \
-    -group [get_clocks wb_clk] \
-    -group [get_clocks spi_clk]
 
 # Each pad pair forms a single analog net after X2 pad merging.
 # Protect both BTerms at all stages. A secondary net may no longer exist.

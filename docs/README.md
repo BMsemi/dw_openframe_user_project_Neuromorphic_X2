@@ -3,5 +3,5 @@
 - [Double-Wide floorplan and GPIOs](double_wide.md)
 - [Analog routing map](X2_analog_map.html)
 - [Power rails, paired bonds and bias order](power.md)
-- [SPI, Wishbone and scan](your_design.md)
+- [Clock, reset, scan and idle Wishbone pins](your_design.md)
 - [Harden and verify](flow.md)

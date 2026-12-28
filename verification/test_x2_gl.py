@@ -1,9 +1,9 @@
-"""Simulate an OpenROAD unpowered wrapper netlist against the GEN1 X2 model.
+"""Check the direct X2 connections in an unpowered OpenROAD .nl.v netlist.
 
-Pass the raw .nl.v file, not the powered netlist. Only unconnected physical
-fill, decap and tap instances are omitted from the temporary compile input.
-No timing annotation is applied. Gate-level pad aliases are directional
-Verilog assignments. The GDS extraction independently checks both pad paths.
+The shared testbench checks clock, reset, scan wiring, spare input modes
+and Wishbone tie-offs with the GEN1 model. Gate-level analog aliases are
+directional Verilog assignments. Only unconnected physical fill, decap and
+tap instances are omitted from the compile input. No timing is annotated.
 """
 import argparse
 from collections import Counter

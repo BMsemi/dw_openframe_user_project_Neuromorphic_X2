@@ -1,12 +1,14 @@
 # Neuromorphic X2 on ChipFoundry Double-Wide OpenFrame
 
-This integration places one 512 × 512 GEN1 `Neuromorphic_X2_wb` in the standard `double_wide_openframe_project_wrapper`. A small SPI-to-Wishbone bridge, reset and scan wiring provide access to X2. There is no FPGA fabric, X1 instance or example counter.
+This integration places one 512 × 512 GEN1 `Neuromorphic_X2_wb` in the standard `double_wide_openframe_project_wrapper`. The wrapper connects clock, reset, scan, test mode and the analog pins. The X2 Wishbone slave stays idle. No external command path is connected. There is no FPGA fabric, X1 instance or example counter.
 
 **Review the [supply and bias constraints](docs/power.md) before powering hardware.** Each pair of analog GPIOs is permanently shorted in the layout. Connect both bonds to a common external source. The frame supply assignments and current limits require electrical review.
 
-## Verified wrapper build
+## Previous physical build
 
-The [VM run report](signoff/README.md) covers this single-macro implementation. The wrapper passed Magic DRC, KLayout DRC, XOR and Netgen LVS. All nine extracted wrapper timing scenarios met the applied constraints. The paired pads and multiple taps reduce peak loss in the nominal model. Current capacity, pad-voltage compatibility and production macro signoff remain open.
+**The bundled wrapper GDS, gate netlist, timing views and signoff reports are from [2813c45](https://github.com/BMsemi/dw_openframe_user_project_Neuromorphic_X2/commit/2813c45d82973f5d62115ddd6d20a974389cf97c). They still contain the old bridge or describe that build. A new physical run is required for the current RTL.**
+
+The [VM run report](signoff/README.md) covers that previous implementation. The wrapper passed Magic DRC, KLayout DRC, XOR and Netgen LVS. All nine extracted wrapper timing scenarios met the applied constraints. The paired pads and multiple taps reduce peak loss in the nominal model. Current capacity, pad-voltage compatibility and production macro signoff remain open.
 
 [Routing map](docs/X2_analog_map.html) · [GPIO pairs](signoff/double_wide_openframe_project_wrapper/X2_analog_pairs.csv) · [Tap comparison](signoff/double_wide_openframe_project_wrapper/X2_tap_comparison.csv) · [Timing](signoff/double_wide_openframe_project_wrapper/X2_timing.csv) · [LVS report](signoff/double_wide_openframe_project_wrapper/reports/X2LVS/03-netgen-lvs/reports/lvs.netgen.rpt)
 
@@ -40,7 +42,7 @@ make harden TAG=X2_run01
 make verify-gl TAG=X2_run01
 ```
 
-See the [frame and GPIO map](docs/double_wide.md), [SPI and scan protocol](docs/your_design.md) and [power guide](docs/power.md).
+See the [frame and GPIO map](docs/double_wide.md), [clock, reset and scan wiring](docs/your_design.md) and [power guide](docs/power.md).
 
 ## Inputs
 

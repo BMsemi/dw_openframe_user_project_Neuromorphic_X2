@@ -21,13 +21,11 @@
  * Keep the harness interface and fixed pin locations in
  * openlane/double_wide_openframe_project_wrapper/pin_template.def.
  *
- * GPIOs 49 through 59 carry scan, SPI, active-high reset and the user clock.
- * The SPI bridge drives both macro clocks from GPIO 55 and both resets from
- * GPIO 54. The frame reset pins do not reset X2.
+ * GPIO 55 drives both X2 clocks. GPIO 54 drives both active-high resets.
+ * The frame reset pins do not reset X2. The Wishbone port stays idle.
  *
  * All 63 pads use CF_gpio_config. Eleven pairs share protected analog nets.
- * Unassigned pads are digital inputs without pulls. See docs/your_design.md
- * for the pad map, startup sequence and SPI transactions.
+ * Unassigned pads are digital inputs without pulls. See docs/your_design.md.
  */
 
 module double_wide_openframe_project_wrapper (
@@ -86,10 +84,6 @@ module double_wide_openframe_project_wrapper (
 
     // Drive GPIO 54 high for at least three full GPIO 55 cycles (300 ns).
     localparam integer GPIO_USER_RST   = 54;
-    localparam integer GPIO_SPI_MISO   = 53;
-    localparam integer GPIO_SPI_MOSI   = 52;
-    localparam integer GPIO_SPI_CS_N   = 51;
-    localparam integer GPIO_SPI_SCLK   = 56;
     localparam integer GPIO_SCAN_IN_DR = 49;
     localparam integer GPIO_SCAN_IN_DL = 50;
     localparam integer GPIO_SCAN_OUT   = 57;
@@ -127,10 +121,9 @@ module double_wide_openframe_project_wrapper (
     tran (analog_io[46], analog_io[47]); // dc_bias
 `endif
 
-    wire spi_miso;
     wire scanout_cc;
 
-    x2_spi_access mprj (
+    x2_macro_wrapper mprj (
 `ifdef USE_POWER_PINS
         .VDDC1(vccd1),
         .VDDC2(vccd2),
@@ -140,10 +133,6 @@ module double_wide_openframe_project_wrapper (
 `endif
         .clk(gpio_in[GPIO_USER_CLK]),
         .rst(gpio_in[GPIO_USER_RST]),
-        .spi_sclk(gpio_in[GPIO_SPI_SCLK]),
-        .spi_cs_n(gpio_in[GPIO_SPI_CS_N]),
-        .spi_mosi(gpio_in[GPIO_SPI_MOSI]),
-        .spi_miso(spi_miso),
         .ScanInCC(gpio_in[GPIO_SCAN_IN_CC]),
         .ScanInDL(gpio_in[GPIO_SCAN_IN_DL]),
         .ScanInDR(gpio_in[GPIO_SCAN_IN_DR]),
@@ -166,21 +155,19 @@ module double_wide_openframe_project_wrapper (
     genvar i;
     generate for (i = 0; i < 63; i = i + 1) begin : pad
         localparam [2:0] MODE = GPIO_ANALOG_PADS[i] ? 3'd0 :
-                                (i == GPIO_SPI_MISO || i == GPIO_SCAN_OUT) ? 3'd4 : 3'd1;
-        wire fixed_oeb;
+                                (i == GPIO_SCAN_OUT) ? 3'd4 : 3'd1;
         CF_gpio_config #(.MODE(MODE)) cfg (
             .gpio_in(gpio_in[i]), .io_in(),
-            .io_out(i == GPIO_SPI_MISO ? spi_miso : scanout_cc),
+            .io_out(scanout_cc),
             .io_oeb(gpio_loopback_one[i]),
             .gpio_zero(gpio_loopback_zero[i]), .gpio_one(gpio_loopback_one[i]),
             .gpio_dm({gpio_dm2[i], gpio_dm1[i], gpio_dm0[i]}),
-            .gpio_inp_dis(gpio_inp_dis[i]), .gpio_oeb_out(fixed_oeb),
+            .gpio_inp_dis(gpio_inp_dis[i]), .gpio_oeb_out(gpio_oeb[i]),
             .gpio_out_val(gpio_out[i]), .gpio_analog_en(gpio_analog_en[i]),
             .gpio_analog_sel(gpio_analog_sel[i]), .gpio_analog_pol(gpio_analog_pol[i]),
             .gpio_ib_mode_sel(gpio_ib_mode_sel[i]), .gpio_vtrip_sel(gpio_vtrip_sel[i]),
             .gpio_slow_sel(gpio_slow_sel[i]), .gpio_holdover(gpio_holdover[i])
         );
-        assign gpio_oeb[i] = i == GPIO_SPI_MISO ? gpio_in[GPIO_SPI_CS_N] : fixed_oeb;
     end endgenerate
 endmodule
 `default_nettype wire

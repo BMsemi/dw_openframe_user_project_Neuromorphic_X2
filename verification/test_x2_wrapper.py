@@ -1,4 +1,4 @@
-"""Run a behavioral SPI and dual-pad smoke test against the matched GEN1 model."""
+"""Check the direct X2 wrapper, idle Wishbone pins and dual-pad connections."""
 
 import argparse
 from pathlib import Path
@@ -25,11 +25,11 @@ def main():
         if sorted(int(n) for n in re.findall(r"analog_io\[(\d+)\]", s)) != sorted(pads * 2):
             raise ValueError(f"Analog map does not match {sdc}")
     top = root / "verilog/rtl/double_wide_openframe_project_wrapper.v"
-    spi = root / "verilog/rtl/x2_spi_access.v"
+    wrapper = root / "verilog/rtl/x2_macro_wrapper.v"
     bb = root / "verilog/gl/Neuromorphic_X2_wb.v"
     subprocess.run(["iverilog", "-g2012", "-Wall", "-tnull", "-s",
                     "double_wide_openframe_project_wrapper", "-DUSE_POWER_PINS",
-                    top, root / "verilog/rtl/CF_gpio_config.v", spi, bb], check=True)
+                    top, root / "verilog/rtl/CF_gpio_config.v", wrapper, bb], check=True)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         calls = []
@@ -45,7 +45,8 @@ def main():
         subprocess.run(["iverilog", "-g2012", "-Wall", "-s", "x2_dual_pad_tb",
                         "-DUSE_POWER_PINS", "-DX2_SIM_PAD_SHORTS",
                         "-DNEUROMORPHIC_X2_WB_BEH_AS_RTL", "-I", tmp, "-o", sim,
-                        top, root / "verilog/rtl/CF_gpio_config.v", spi, args.model, root / "verification/x2_dual_pad_tb.sv"],
+                        top, root / "verilog/rtl/CF_gpio_config.v", wrapper,
+                        args.model, root / "verification/x2_dual_pad_tb.sv"],
                        check=True)
         subprocess.run(["vvp", sim], check=True)
 

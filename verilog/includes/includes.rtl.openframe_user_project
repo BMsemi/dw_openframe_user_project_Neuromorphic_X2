@@ -2,6 +2,6 @@
 +define+X2_SIM_PAD_SHORTS
 # Double-wide openframe user project RTL includes
 -v $(USER_PROJECT_VERILOG)/rtl/CF_gpio_config.v
--v $(USER_PROJECT_VERILOG)/rtl/x2_spi_access.v
+-v $(USER_PROJECT_VERILOG)/rtl/x2_macro_wrapper.v
 -v $(USER_PROJECT_VERILOG)/beh_model/Neuromorphic_X2_wb_beh.v
 -v $(USER_PROJECT_VERILOG)/rtl/double_wide_openframe_project_wrapper.v

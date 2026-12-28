@@ -66,78 +66,84 @@ module x2_dual_pad_tb;
         end
     endtask
 
-    integer accepted = 0;
-    always @(posedge gpio_in[55]) begin
-        if (gpio_in[54] && `X2_INST .wbs_cyc_i === 1'b1)
-            $fatal(1,"write/read during reset");
-        if (`X2_INST .wbs_ack_o && !gpio_in[54]) begin
-            if ({`X2_INST .wbs_cyc_i,`X2_INST .wbs_stb_i,`X2_INST .wbs_sel_i} !== 6'b111111 ||
-                `X2_INST .wbs_adr_i !== 32'h3000_0004)
-                $fatal(1,"bad WB transfer");
-            accepted = accepted + 1;
-        end
-    end
-
-    task automatic spi(input [39:0] frame, output reg [31:0] result);
-        integer i;
+    task automatic check_input_pad(input integer i);
         begin
-            gpio_in[51] = 0;
-            #100;
-            if (gpio_oeb[53] !== 0) $fatal(1,"MISO not enabled");
-            for (i = 39; i >= 0; i = i-1) begin
-                gpio_in[52] = frame[i];
-                #500;
-                gpio_in[56] = 1;
-                if (i < 32) result[i] = gpio_out[53];
-                #500;
-                gpio_in[56] = 0;
-            end
-            #200;
-            gpio_in[51] = 1;
-            #1000;
-            if (gpio_oeb[53] !== 1) $fatal(1,"MISO not released");
+            if ({gpio_dm2[i],gpio_dm1[i],gpio_dm0[i],gpio_inp_dis[i],gpio_oeb[i],
+                 gpio_analog_en[i],gpio_analog_sel[i],gpio_analog_pol[i]} !== 8'b00101000)
+                $fatal(1,"GPIO %0d must be a digital input without pulls",i);
         end
     endtask
 
-    reg [31:0] result;
+    task automatic check_connections;
+        begin
+            #1;
+            if ({`X2_INST .wb_clk_i, `X2_INST .user_clk} !== {2{gpio_in[55]}})
+                $fatal(1,"macro clock map");
+            if ({`X2_INST .wb_rst_i, `X2_INST .user_rst} !== {2{gpio_in[54]}})
+                $fatal(1,"macro reset map");
+            if ({`X2_INST .wbs_cyc_i, `X2_INST .wbs_stb_i, `X2_INST .wbs_we_i,
+                 `X2_INST .wbs_sel_i, `X2_INST .wbs_adr_i, `X2_INST .wbs_dat_i} !== 71'b0)
+                $fatal(1,"unused Wishbone inputs must be tied low");
+            if ({`X2_INST .ScanInDR, `X2_INST .ScanInDL,
+                 `X2_INST .ScanInCC, `X2_INST .TM} !==
+                {gpio_in[49], gpio_in[50], gpio_in[58], gpio_in[59]})
+                $fatal(1,"scan input or test mode map");
+            if (gpio_oeb !== ~(63'b1 << 57) ||
+                {gpio_dm2[57],gpio_dm1[57],gpio_dm0[57],gpio_inp_dis[57]} !== 4'b1101 ||
+                gpio_out[57] !== `X2_INST .ScanOutCC)
+                $fatal(1,"only GPIO 57 should drive the scan output");
+            check_input_pad(51);
+            check_input_pad(52);
+            check_input_pad(53);
+            check_input_pad(56);
+        end
+    endtask
+
+    integer i;
     initial begin
-        gpio_in[51] = 1;
         #4;
         gpio_in[54] = 1;
-        #400;
-        if (`X2_INST .wb_rst_i !== 1'b1) $fatal(1,"macro reset");
+        repeat (4) begin
+            @(posedge gpio_in[55]);
+            check_connections();
+            @(negedge gpio_in[55]);
+            check_connections();
+        end
         gpio_in[54] = 0;
-        #200;
+        check_connections();
         check_all_pairs();
-        gpio_in[49] = 1;
-        gpio_in[58] = 1;
-        #1;
-        if ({`X2_INST .ScanInDR, `X2_INST .ScanInDL,
-             `X2_INST .ScanInCC, `X2_INST .TM} !== 4'b1010 ||
-             gpio_oeb[57] !== 1'b0) $fatal(1,"scan map");
-        gpio_in[49] = 0;
-        gpio_in[58] = 0;
-        spi({8'h60,32'h0800_0800},result);
-        spi({8'h60,32'h0E23_0E23},result);
-        spi({8'h60,32'h4200_0401},result);
-        spi({8'h40,32'b0},result);
-        if (result !== 32'hA000_0000) $fatal(1,"empty FIFO read %h",result);
-        spi({8'h60,2'b01,9'd511,9'd511,4'b0,8'h1A},result);
-        #20000;
-        spi({8'h40,32'b0},result);
-        if (result !== {7'b0,2'b01,9'd511,14'h0E3D}) $fatal(1,"READ(511,511) %h",result);
-        spi({8'h40,32'b0},result);
-        if (result !== 32'hA000_0000 || accepted != 7)
-            $fatal(1,"FIFO drain %h, WB transfer count %0d",result,accepted);
+
+        // Exercise the four spare inputs independently of scan and test mode.
+        for (i = 0; i < 16; i = i + 1) begin
+            {gpio_in[51],gpio_in[52],gpio_in[53],gpio_in[56]} = i[3:0];
+            @(posedge gpio_in[55]);
+            check_connections();
+            @(negedge gpio_in[55]);
+            check_connections();
+        end
+        {gpio_in[51],gpio_in[52],gpio_in[53],gpio_in[56]} = 4'b0;
+        for (i = 0; i < 4; i = i + 1) begin
+            {gpio_in[49],gpio_in[50],gpio_in[58],gpio_in[59]} = 4'b1 << i;
+            check_connections();
+        end
+        {gpio_in[49],gpio_in[50],gpio_in[58],gpio_in[59]} = 4'b0;
+
+        // The model ties ScanOutCC low. Exercise the pad path at both levels.
+        force `X2_INST .ScanOutCC = 1'b1;
+        check_connections();
+        if (gpio_out[57] !== 1'b1) $fatal(1,"scan output high");
+        release `X2_INST .ScanOutCC;
+        check_connections();
+        if (gpio_out[57] !== 1'b0) $fatal(1,"scan output low");
 `ifdef X2_GATE
-        $display("PASS GL 11 directed aliases, 22 pad controls, reset, scan, SPI at 1 MHz, WB at 10 MHz, READ(511,511), empty and drained FIFO");
+        $display("PASS GL 11 directed aliases, 22 analog pad controls, spare inputs, 10 MHz clocks, reset, scan wiring, idle Wishbone");
 `else
-        $display("PASS 11 pairs, 22 bidirectional alias checks, pad control, reset, scan, SPI at 1 MHz, WB at 10 MHz, READ(511,511), empty and drained FIFO");
+        $display("PASS 11 pairs, 22 bidirectional alias checks, spare inputs, 10 MHz clocks, reset, scan wiring, idle Wishbone");
 `endif
         $finish;
     end
 
-    initial #500000 $fatal(1,"timeout");
+    initial #5000 $fatal(1,"timeout");
 endmodule
 `undef X2_INST
 

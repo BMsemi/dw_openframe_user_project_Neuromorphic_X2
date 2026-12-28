@@ -13,7 +13,7 @@
     "VERILOG_FILES": [
         "dir::../../verilog/rtl/CF_gpio_config.v",
         "dir::../../verilog/rtl/double_wide_openframe_project_wrapper.v",
-        "dir::../../verilog/rtl/x2_spi_access.v"
+        "dir::../../verilog/rtl/x2_macro_wrapper.v"
     ],
     "MACROS": {
         "dw_vccd1_connection": {

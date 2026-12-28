@@ -21,6 +21,8 @@ SECTIONS = ("COMPONENTS", "PINS", "SPECIALNETS", "NETS")
 SECTION = re.compile(r"(COMPONENTS|PINS|SPECIALNETS|NETS)\s+(\d+)\s*;")
 PLACED = re.compile(r"\+\s+(?:FIXED|PLACED)\s+\(\s*(-?\d+)\s+(-?\d+)\s*\)\s+(\w+)")
 ENDPOINT = re.compile(r"\(\s+(\S+)\s+(\S+)\s+\)")
+# Without a Wishbone master, only these macro outputs are intentionally open.
+OPEN_OUTPUTS = {"wbs_ack_o"} | {f"wbs_dat_o[{bit}]" for bit in range(32)}
 
 
 def records(path, counts):
@@ -194,8 +196,12 @@ def verify(args):
               "DEF and GDS macro transforms differ")
     pins, _ = v.read_lef(args.macro_lef, trans)
     macro_pins = {p for ports in nets.values() for c, p in ports if c == macro}
-    v.require(len(macro_pins) == 129 and macro_pins == set(pins),
-              f"expected 129 matching X2 terminals, differences: {sorted(macro_pins ^ set(pins))}")
+    # DEF may omit a floating output or retain it on a one-terminal net.
+    diff = (macro_pins | OPEN_OUTPUTS) ^ set(pins)
+    v.require(not diff, f"X2 terminal mismatch: {sorted(diff)}")
+    for name, ports in nets.items():
+        if any(c == macro and p in OPEN_OUTPUTS for c, p in ports):
+            v.require(len(ports) == 1, f"Unused Wishbone output connected on {name}: {ports}")
     std = {(c, p) for a in nets.values() for c, p in a if c not in ("PIN", macro)}
     placed, labels = label_points(layout, top, {c: cells[c] for c, p in std})
     print(f"Matched {len(placed)} DEF standard-cell placements against GDS", flush=True)
@@ -207,7 +213,13 @@ def verify(args):
         metal = v.collect(layout, top, layer, obs_window=window)
         for pin, shapes in pins.items():
             for k, b in shapes:
-                if k == layer and metal.interacting(db.Region(b)).is_empty():
+                if k != layer:
+                    continue
+                touches = not metal.interacting(db.Region(b)).is_empty()
+                if pin in OPEN_OUTPUTS:
+                    if touches:
+                        errors.append(f"Wrapper metal contacts unused X2 output {pin} on {k}")
+                elif not touches:
                     missing.append([pin, k, v.box_coords(b)])
     if missing:
         errors.append(f"Wrapper metal misses {len(missing)} X2 contact(s): {missing[:4]}")
@@ -254,8 +266,9 @@ def verify(args):
         errors.append(f"Short at GDS cluster {i}: {names}")
     digital = set(pins) - set(v.PINS) - set(v.POWER)
     special_only = sorted(set(nets) - regular)
-    checked = sum(map(len, pins.values()))
-    print(f"X2: {len(pins)} terminals ({len(digital)} digital), {checked-len(missing)}/{checked} "
+    checked = sum(len(shapes) for pin, shapes in pins.items() if pin not in OPEN_OUTPUTS)
+    print(f"X2: {len(pins)} terminals ({len(digital)} digital, {len(OPEN_OUTPUTS)} intentionally open), "
+          f"{checked-len(missing)}/{checked} "
           f"wrapper contacts, {len(detail)} logical nets")
     print(f"DEF: {len(std)} standard-cell terminals, {len(pads)} frame pins, "
           f"{len(nets)} logical nets, {len(by_cluster)} extracted clusters")
@@ -272,7 +285,8 @@ def verify(args):
         "std_cell_metal_terminals": len(std - bodies), "std_cell_well_terminals": len(bodies),
         "frame_pins": len(pads), "frame_rectangles": sum(map(len, pads.values())),
         "macro_terminals": len(pins), "digital_terminals": len(digital),
-        "macro_rectangles": checked, "missed_macro_rectangles_nm": missing,
+        "macro_rectangles": sum(map(len, pins.values())), "required_macro_rectangles": checked,
+        "intentionally_open_macro_outputs": sorted(OPEN_OUTPUTS), "missed_macro_rectangles_nm": missing,
         "macro_net_count": len(detail), "macro_net_endpoints": dict(totals),
         "split_or_missing_nets": broken, "shorted_clusters": bridges, "macro_nets": detail,
     }

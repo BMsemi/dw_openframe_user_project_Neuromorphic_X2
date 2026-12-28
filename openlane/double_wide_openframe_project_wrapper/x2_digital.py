@@ -1,4 +1,4 @@
-"""Repair long TM access, overloaded CTS leaves and specific digital antenna sinks.
+"""Repair long TM access and overloaded CTS leaves.
 
 Run under OpenROAD Python on the post-CTS database, before global routing.
 Only digital inputs may be moved to equivalent buffer outputs.
@@ -74,16 +74,6 @@ def main():
     buffer(db.findMaster("sky130_fd_sc_hd__clkbuf_16"), "x2_tm_feed",
            (x + 400000, 482000), tm.getNet(), [tm])
 
-    # The failing mux input is on the write-frame bit 7 net.
-    for i, (name, term) in enumerate([("_0801_", "A1")]):
-        cell = block.findInst(name)
-        net = cell.findITerm(term).getNet()
-        assert "wr_frame_data_spi" in net.getName()
-        x, y = cell.getLocation()
-        diode = add(db.findMaster("sky130_fd_sc_hd__diode_2"),
-                    "x2_protection_" + str(i), (x - 2000, y))
-        diode.findITerm("DIODE").connect(net)
-        print("Added diode to", net.getName())
     for command in ("detailed_placement", "check_placement -verbose"):
         err = design.evalTclString("catch {" + command + "} msg")
         print(command, err, design.evalTclString("set msg"))

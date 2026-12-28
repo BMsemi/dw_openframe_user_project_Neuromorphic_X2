@@ -1,6 +1,6 @@
 # One X2 on Double-Wide OpenFrame
 
-The wrapper contains a single GEN1 `Neuromorphic_X2_wb` 512 × 512 array at `mprj.u_wb_slave`. The [SPI bridge](../verilog/rtl/x2_spi_access.v) exposes the macro's Wishbone interface. Two pinless cells connect the primary power rings to the frame.
+The wrapper contains a single GEN1 `Neuromorphic_X2_wb` 512 × 512 array at `mprj.u_wb_slave`. The [macro wrapper](../verilog/rtl/x2_macro_wrapper.v) holds Wishbone requests inactive. Two pinless cells connect the primary power rings to the frame.
 
 | Physical item | Location or dimensions |
 |---|---|
@@ -20,7 +20,7 @@ The [frame pinout](https://github.com/chipfoundry/double_wide_openframe/blob/c7d
 | North | 15–29 | Right to left | `vdda1` | Four bias pairs |
 | North | 30–34 | Right to left | `vdda2` | Two bias pairs |
 | West | 35–48 | Top to bottom | `vdda2` | Five bias pairs |
-| South | 49–62 | Left to right | `vdda` | SPI, reset, clock and scan |
+| South | 49–62 | Left to right | `vdda` | Reset, clock and scan |
 
 ## Analog connections
 
@@ -39,24 +39,22 @@ The six north crossbars use three open met5 bands in the [macro LEF](../lef/Neur
 
 ## Digital GPIOs
 
-Directions are relative to the wrapper. The [wrapper RTL](../verilog/rtl/double_wide_openframe_project_wrapper.v) assigns 11 digital signals. The other 30 GPIOs outside the analog pairs and these digital signals are spare inputs with no internal pull.
+Directions are relative to the wrapper. The [wrapper RTL](../verilog/rtl/double_wide_openframe_project_wrapper.v) assigns seven digital signals. The other 34 GPIOs outside the analog pairs and these digital signals are spare inputs with no internal pull.
 
 | GPIO | Direction | Function |
 |---:|---|---|
 | 49 | Input | `ScanInDR` |
 | 50 | Input | `ScanInDL` |
-| 51 | Input | SPI `CS_N`, active low |
-| 52 | Input | SPI MOSI |
-| 53 | Output | SPI MISO, output disabled when `CS_N` is high |
-| 54 | Input | Active-high X2 and bridge reset |
+| 51–53 | Input | Spare, no pull |
+| 54 | Input | Active-high X2 reset |
 | 55 | Input | Wishbone clock, 10 MHz |
-| 56 | Input | SPI clock, mode 0 |
+| 56 | Input | Spare, no pull |
 | 57 | Output | `ScanOutCC` |
 | 58 | Input | `ScanInCC` |
 | 59 | Input | `TM` |
 
-## Reset and bring-up
+## Clock and reset
 
-Hold GPIO 54 high for at least three complete GPIO 55 clock cycles, 300 ns at 10 MHz. Keep `CS_N` high, SCLK idle low and Wishbone requests inactive during reset. The dedicated frame `resetb` pad and the frame power-on reset signals are separate from this GPIO reset. The wrapper uses GPIO 54 to reset the bridge and macro.
+GPIO 55 drives both `wb_clk_i` and `user_clk`. GPIO 54 drives both `wb_rst_i` and `user_rst` through the existing reset buffer. Assert reset for at least three complete GPIO 55 cycles (300 ns at 10 MHz). The frame reset and power-on reset signals are separate.
 
-The physical connections tie `user_clk` to the Wishbone clock and `user_rst` to the macro reset. Confirm those ties, deassertion timing and the SPI-to-Wishbone clock crossing with the IP owner. The [X2 behavioral model and register specification](https://github.com/Baavanes/Neuromorphic_X2/blob/d674a4ac561ba488565240e0f75c6c9d33094e07/README.md#wishbone-access-and-startup) describes the three configuration writes required after reset.
+The [X2 behavioral model](../verilog/beh_model/Neuromorphic_X2_wb_beh.v) requires three configuration writes after reset. This wrapper has no bus master to issue those writes.

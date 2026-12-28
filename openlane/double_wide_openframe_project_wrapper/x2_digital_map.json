@@ -1,9 +1,5 @@
 {
   "RESET": 54,
-  "MISO": 53,
-  "MOSI": 52,
-  "CS_N": 51,
-  "SPI_SCLK": 56,
   "SCAN_IN_DR": 49,
   "SCAN_IN_DL": 50,
   "SCAN_OUT_CC": 57,
