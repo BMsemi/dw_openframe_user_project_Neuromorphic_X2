@@ -2,6 +2,8 @@
 
 The [wrapper](../verilog/rtl/double_wide_openframe_project_wrapper.v) connects the 63-GPIO frame to one `Neuromorphic_X2_wb` macro. The host supplies a shared clock and an active-high reset. Each of the 11 analog inputs connects to two frame pads on the same net.
 
+See the [customer integration steps](../README.md#connect-your-design) and [physical implementation checklist](flow.md#customer-implementation-checklist) before adding a master or changing GPIO modes.
+
 ## Digital GPIOs
 
 Numbers in the [digital map](../openlane/double_wide_openframe_project_wrapper/x2_digital_map.json) are frame GPIO indices. Directions are relative to the chip.

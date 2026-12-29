@@ -1,0 +1,24 @@
+{
+  "run": "X2NF3",
+  "description": "Clean single-command rebuild of the wrapper using the published no-fill flow inputs. The archived GDS remains the original routed output.",
+  "exit_code": 0,
+  "original_gds_sha256": "97b0044f9aa87d225401ad9977f55a893929560a62930652212e49ce010c32a0",
+  "rebuild_gds_sha256": "682343822d93de2afb520447c3fa9c9a4c28a47c856987190abf6ff7a58db2fe",
+  "comparison": "The complete GDS bytes match when only the 24-byte timestamp payload of each BGNLIB and BGNSTR record is zeroed.",
+  "both_without_gds_dates_sha256": "5a18eede68ae59dc9b13fce8c5cb3f9ca8d3ec847926a791fd7a110286b37667",
+  "identical_files_sha256": {
+    "double_wide_openframe_project_wrapper.nl.v": "230302d4a92fe5abe0a0b0f3d401cd13efb22142f16f5074a98452acbe97f92a",
+    "double_wide_openframe_project_wrapper.pnl.v": "f27432738f2cc0c1cbf5fff57c5aca710b51e7706edb5c80e44ec80dc99e7f4a",
+    "double_wide_openframe_project_wrapper.def": "a3b420eb059fc0d6c1d861d31251b6c1ab760b5663e45b696c3e01bcdd99a410",
+    "x2_routes.json": "9615468a5b604011a87f8659e4410fd24dcf3063a7c6390e515891e2b939f51b",
+    "analog.json": "3c5b29e39351e63695b49437b3758b67a610d121cda8eb838269c902f536f01b",
+    "power.json": "69beeac0757d939dab6b6c3793831e9e446a15500522c0d15d32cef5e5b3ae90",
+    "x2_connections.json": "1a42ae67e16ff57360b040ff7f8131a09b3d67cf7577873fc37a27a7c9c85a13"
+  },
+  "runner_inputs_sha256": {
+    "run_double_openframe_flow.sh": "32f568b4df8cbceedd9254dafbb0020ae9d46c184b7fe0abc2a79201297fe346",
+    "openlane/double_wide_openframe_project_wrapper/x2_local_taps.py": "ecdb4f63d6891cf4d83b78580b07ba0dd208df0aa80806e4af0818e86b90976d",
+    "openlane/double_wide_openframe_project_wrapper/config.json": "0569fce7b480c71863f50324be1fb6a004f5f167eef9dd6c3aaabc3a460894f7",
+    "verification/verify_x2_spice.py": "be72305c6142c7d745f3ca8678a28bb2cacd83b41878eb1798fce892325a0c8d"
+  }
+}

@@ -3,48 +3,48 @@
   "rails": {
     "vddio": {
       "clusters": [
-        514,
-        514,
-        514,
-        514
+        143,
+        143,
+        143,
+        143
       ],
       "shorted_rails": []
     },
     "vssio": {
       "clusters": [
-        33,
-        33,
-        33,
-        33,
-        33,
-        33,
-        33,
-        33
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
       ],
       "shorted_rails": []
     },
     "vccd": {
       "clusters": [
-        486,
-        486
+        124,
+        124
       ],
       "shorted_rails": []
     },
     "vssd": {
       "clusters": [
-        6,
-        6,
-        6,
-        6
+        3,
+        3,
+        3,
+        3
       ],
       "shorted_rails": []
     },
     "vdda": {
       "clusters": [
-        34,
-        34,
-        34,
-        34
+        11,
+        11,
+        11,
+        11
       ],
       "shorted_rails": []
     },
@@ -59,67 +59,67 @@
     },
     "vdda1": {
       "clusters": [
-        485,
-        485,
-        485,
-        485
+        123,
+        123,
+        123,
+        123
       ],
       "shorted_rails": []
     },
     "vssa1": {
       "clusters": [
-        1117,
-        1117,
-        1117,
-        1117,
-        1117,
-        1117
+        416,
+        416,
+        416,
+        416,
+        416,
+        416
       ],
       "shorted_rails": []
     },
     "vccd1": {
       "clusters": [
-        197,
-        197,
-        197
+        122,
+        122,
+        122
       ],
       "shorted_rails": []
     },
     "vssd1": {
       "clusters": [
-        72,
-        72,
-        72
+        22,
+        22,
+        22
       ],
       "shorted_rails": []
     },
     "vdda2": {
       "clusters": [
-        1119,
-        1119
+        418,
+        418
       ],
       "shorted_rails": []
     },
     "vssa2": {
       "clusters": [
-        1531,
-        1531
+        492,
+        492
       ],
       "shorted_rails": []
     },
     "vccd2": {
       "clusters": [
-        1076,
-        1076,
-        1076
+        403,
+        403,
+        403
       ],
       "shorted_rails": []
     },
     "vssd2": {
       "clusters": [
-        1118,
-        1118,
-        1118
+        417,
+        417,
+        417
       ],
       "shorted_rails": []
     }

@@ -1,16 +1,17 @@
+bash run_double_openframe_flow.sh test
 ....
 ----------------------------------------------------------------------
-Ran 4 tests in 0.083s
+Ran 4 tests in 0.098s
 
 OK
 ......
 ----------------------------------------------------------------------
-Ran 6 tests in 0.338s
+Ran 6 tests in 0.421s
 
 OK
 ....
 ----------------------------------------------------------------------
-Ran 4 tests in 0.001s
+Ran 4 tests in 0.002s
 
 OK
 warning: Some design elements have no explicit time unit and/or

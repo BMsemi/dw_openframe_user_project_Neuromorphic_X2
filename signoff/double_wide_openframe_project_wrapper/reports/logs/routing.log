@@ -1,0 +1,578 @@
+[06:33:36] [I] Loading the design configuration file has generated config.py:724
+               the following warnings:                                          
+[06:33:36] [W] The configuration variable 'VERILOG_FILES_BLACKBOX' config.py:728
+               is deprecated. Please check the docs for the usage               
+               on the replacement variable 'EXTRA_VERILOG_MODELS'.              
+[06:33:36] [I] Starting a new run of the 'Classic'' flow with the    flow.py:655
+               tag 'X2NF3'.                                                     
+[06:33:36] [I] Starting…                                       sequential.py:294
+[06:33:36] [I] Gating variable for step 'Verilator.Lint' set   sequential.py:317
+               to 'False'- the step will be skipped.                            
+[06:33:36] [I] Skipping step 'Verilator Lint'…                 sequential.py:325
+[06:33:36] [I] Gating variable for step                        sequential.py:317
+               'Checker.LintTimingConstructs' set to 'False'-                   
+               the step will be skipped.                                        
+[06:33:36] [I] Skipping step 'Lint Timing Error Checker'…      sequential.py:325
+[06:33:36] [I] Gating variable for step 'Checker.LintErrors'   sequential.py:317
+               set to 'False'- the step will be skipped.                        
+[06:33:36] [I] Skipping step 'Lint Errors Checker'…            sequential.py:325
+[06:33:36] [I] Gating variable for step 'Checker.LintWarnings' sequential.py:317
+               set to 'False'- the step will be skipped.                        
+[06:33:36] [I] Skipping step 'Lint Warnings Checker'…          sequential.py:325
+[06:33:36] [I] Skipping step 'Generate JSON Header'…           sequential.py:325
+[06:33:36] [I] Skipping step 'Synthesis'…                      sequential.py:325
+[06:33:36] [I] Skipping step 'Unmapped Cells Checker'…         sequential.py:325
+[06:33:36] [I] Skipping step 'Yosys Synth Checks'…             sequential.py:325
+[06:33:36] [I] Skipping step 'Netlist Assign Statement         sequential.py:325
+               Checker'…                                                        
+[06:33:36] [I] Skipping step 'Check SDC Files'…                sequential.py:325
+[06:33:36] [I] Skipping step 'Check Macro Instances'…          sequential.py:325
+[06:33:36] [I] Skipping step 'STA (Pre-PnR)'…                  sequential.py:325
+[06:33:36] [I] Skipping step 'Floorplan Init'…                 sequential.py:325
+[06:33:36] [I] Skipping step 'Check Antenna Properties of      sequential.py:325
+               Macros Pins in Their LEF Views'…                                 
+[06:33:36] [I] Skipping step 'Set Power Connections'…          sequential.py:325
+[06:33:36] [I] Skipping step 'Manual Macro Placement'…         sequential.py:325
+[06:33:36] [I] Skipping step 'Cut Rows'…                       sequential.py:325
+[06:33:36] [I] Gating variable for step                        sequential.py:317
+               'OpenROAD.TapEndcapInsertion' set to 'False'-                    
+               the step will be skipped.                                        
+[06:33:36] [I] Skipping step 'Tap/Decap Insertion'…            sequential.py:325
+[06:33:36] [I] Skipping step 'Add PDN obstructions'…           sequential.py:325
+[06:33:36] [I] Skipping step 'Generate PDN'…                   sequential.py:325
+[06:33:36] [I] Skipping step 'Remove PDN obstructions'…        sequential.py:325
+[06:33:36] [I] Skipping step 'Add Obstructions'…               sequential.py:325
+[06:33:36] [I] Skipping step 'Global Placement Skip IO'…       sequential.py:325
+[06:33:36] [I] Skipping step 'I/O Placement'…                  sequential.py:325
+[06:33:36] [I] Skipping step 'Custom I/O Placement'…           sequential.py:325
+[06:33:36] [I] Skipping step 'Apply DEF Template'…             sequential.py:325
+[06:33:36] [I] Skipping step 'Global Placement'…               sequential.py:325
+[06:33:36] [I] Skipping step 'Write Verilog Header'…           sequential.py:325
+[06:33:36] [I] Skipping step 'Power Grid Violation Checker'…   sequential.py:325
+[06:33:36] [I] Skipping step 'STA (Mid-PnR)'…                  sequential.py:325
+[06:33:36] [I] Skipping step 'Repair Design (Post-Global       sequential.py:325
+               Placement)'…                                                     
+[06:33:36] [I] Skipping step 'Manual Global Placement'…        sequential.py:325
+[06:33:36] [I] Skipping step 'Detailed Placement'…             sequential.py:325
+[06:33:36] [I] Skipping step 'Clock Tree Synthesis'…           sequential.py:325
+[06:33:36] [I] Skipping step 'STA (Mid-PnR)'…                  sequential.py:325
+[06:33:36] [I] Skipping step 'Resizer Timing Optimizations     sequential.py:325
+               (Post-Clock Tree Synthesis)'…                                    
+[06:33:36] [I] Skipping step 'STA (Mid-PnR)'…                  sequential.py:325
+[06:33:36] [I] Skipping step 'Global Routing'…                 sequential.py:325
+[06:33:36] [I] Skipping step 'Check Antennas'…                 sequential.py:325
+[06:33:36] [I] Skipping step 'Repair Design (Post-Global       sequential.py:325
+               Routing)'…                                                       
+[06:33:36] [I] Skipping step 'Diodes on Ports'…                sequential.py:325
+[06:33:36] [I] Gating variable for step                        sequential.py:317
+               'Odb.HeuristicDiodeInsertion' set to 'False'-                    
+               the step will be skipped.                                        
+[06:33:36] [I] Skipping step 'Heuristic Diode Insertion'…      sequential.py:325
+[06:33:36] [I] Skipping step 'Antenna Repair'…                 sequential.py:325
+[06:33:36] [I] Skipping step 'Resizer Timing Optimizations     sequential.py:325
+               (Post-Global Routing)'…                                          
+[06:33:36] [I] Skipping step 'STA (Mid-PnR)'…                  sequential.py:325
+[06:33:36] [V] Running 'OpenROAD.DetailedRouting' at                step.py:1146
+               'runs/X2NF3/01-openroad-detailedrouting'…                        
+[06:33:36] [I] Running TritonRoute with 4 threads…              openroad.py:1624
+[06:33:36] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/01-openroad-detailedrouting/openroad-det             
+               ailedrouting.log'…                                               
+[06:33:37] [W] [STA-1140] /design/lib/Neuromorphic_X2_wb.lib     openroad.py:239
+               line 1, library Neuromorphic_X2_wb already                       
+               exists.                                                          
+[06:33:37] [W] [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is    openroad.py:239
+               not supported. Skipping for layer mcon                           
+[06:33:37] [W] [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is    openroad.py:239
+               not supported. Skipping for layer mcon                           
+[06:33:37] [W] [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is    openroad.py:239
+               not supported. Skipping for layer via                            
+[06:33:37] [W] [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is    openroad.py:239
+               not supported. Skipping for layer via                            
+[06:33:37] [W] [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is    openroad.py:239
+               not supported. Skipping for layer via2                           
+[06:33:37] [W] [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is    openroad.py:239
+               not supported. Skipping for layer via2                           
+[06:33:37] [W] [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is    openroad.py:239
+               not supported. Skipping for layer via3                           
+[06:33:37] [W] [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is    openroad.py:239
+               not supported. Skipping for layer via3                           
+[06:33:37] [W] [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is    openroad.py:239
+               not supported. Skipping for layer via4                           
+[06:33:37] [W] [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is    openroad.py:239
+               not supported. Skipping for layer via4                           
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_one[35].                            
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_one[36].                            
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_one[37].                            
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_one[38].                            
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_one[39].                            
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_one[40].                            
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_one[41].                            
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_one[42].                            
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_one[43].                            
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_one[44].                            
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_one[45].                            
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_one[46].                            
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_one[47].                            
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_one[48].                            
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_zero[35].                           
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_zero[36].                           
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_zero[37].                           
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_zero[38].                           
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_zero[39].                           
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_zero[40].                           
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_zero[41].                           
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_zero[42].                           
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_zero[43].                           
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_zero[44].                           
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_zero[45].                           
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_zero[46].                           
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_zero[47].                           
+[06:33:37] [W] [DRT-0422] No routing tracks pass through the     openroad.py:239
+               center of Term gpio_loopback_zero[48].                           
+[06:33:47] [V] Running 'Odb.RemoveRoutingObstructions' at           step.py:1146
+               'runs/X2NF3/02-odb-removeroutingobstructions'…                   
+[06:33:47] [I] 'ROUTING_OBSTRUCTIONS' is not defined. Skipping        odb.py:568
+               'Odb.RemoveRoutingObstructions'…                                 
+[06:33:47] [V] Running 'OpenROAD.CheckAntennas-1' at                step.py:1146
+               'runs/X2NF3/03-openroad-checkantennas-1'…                        
+[06:33:47] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/03-openroad-checkantennas-1/openroad-che             
+               ckantennas-1.log'…                                               
+[06:33:48] [W] [STA-1140] /design/lib/Neuromorphic_X2_wb.lib     openroad.py:239
+               line 1, library Neuromorphic_X2_wb already                       
+               exists.                                                          
+[06:33:50] [V] Running 'Checker.TrDRC' at                           step.py:1146
+               'runs/X2NF3/04-checker-trdrc'…                                   
+[06:33:50] [I] Check for Routing DRC errors clear.                checker.py:131
+[06:33:50] [V] Running 'Odb.ReportDisconnectedPins' at              step.py:1146
+               'runs/X2NF3/05-odb-reportdisconnectedpins'…                      
+[06:33:50] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/05-odb-reportdisconnectedpins/odb-report             
+               disconnectedpins.log'…                                           
+[06:33:51] [V] Running 'Checker.DisconnectedPins' at                step.py:1146
+               'runs/X2NF3/06-checker-disconnectedpins'…                        
+[06:33:51] [I] Check for critical disconnected pins clear.        checker.py:131
+[06:33:51] [V] Running 'Odb.ReportWireLength' at                    step.py:1146
+               'runs/X2NF3/07-odb-reportwirelength'…                            
+[06:33:51] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/07-odb-reportwirelength/odb-reportwirele             
+               ngth.log'…                                                       
+[06:33:52] [V] Running 'Checker.WireLength' at                      step.py:1146
+               'runs/X2NF3/08-checker-wirelength'…                              
+[06:33:52] [W] Threshold for Threshold-surpassing long wires is   checker.py:108
+               not set. The checker will be skipped.                            
+[06:33:52] [I] Gating variable for step                        sequential.py:317
+               'OpenROAD.FillInsertion' set to 'False'- the                     
+               step will be skipped.                                            
+[06:33:52] [I] Skipping step 'Fill Insertion'…                 sequential.py:325
+[06:33:52] [V] Running 'Odb.CellFrequencyTables' at                 step.py:1146
+               'runs/X2NF3/09-odb-cellfrequencytables'…                         
+[06:33:52] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/09-odb-cellfrequencytables/buffer_list.t             
+               xt'…                                                             
+[06:33:53] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/09-odb-cellfrequencytables/odb-cellfrequ             
+               encytables.log'…                                                 
+[06:33:54] [V] Running 'OpenROAD.RCX' at                            step.py:1146
+               'runs/X2NF3/10-openroad-rcx'…                                    
+[06:33:54] [I] Running RCX for corners matching nom_*           openroad.py:1753
+               (/design/openlane/double_wide_openframe_project_                 
+               wrapper/runs/X2NF3/10-openroad-rcx/nom/rcx.log)…                 
+[06:33:54] [I] Running RCX for corners matching min_*           openroad.py:1753
+               (/design/openlane/double_wide_openframe_project_                 
+               wrapper/runs/X2NF3/10-openroad-rcx/min/rcx.log)…                 
+[06:33:54] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/10-openroad-rcx/nom/rcx.log'…                        
+[06:33:54] [I] Running RCX for corners matching max_*           openroad.py:1753
+               (/design/openlane/double_wide_openframe_project_                 
+               wrapper/runs/X2NF3/10-openroad-rcx/max/rcx.log)…                 
+[06:33:54] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/10-openroad-rcx/min/rcx.log'…                        
+[06:33:54] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/10-openroad-rcx/max/rcx.log'…                        
+[06:33:56] [I] Finished RCX for corners matching min_*.         openroad.py:1762
+[06:33:56] [I] Finished RCX for corners matching nom_*.         openroad.py:1762
+[06:33:56] [I] Finished RCX for corners matching max_*.         openroad.py:1762
+[06:33:56] [V] Running 'OpenROAD.STAPostPNR' at                     step.py:1146
+               'runs/X2NF3/11-openroad-stapostpnr'…                             
+[06:33:56] [W] No libs found for macro dw_vccd1_connection at     toolbox.py:283
+               corner nom_tt_025C_1v80. The module will be                      
+               black-boxed.                                                     
+[06:33:56] [W] No libs found for macro dw_vssd1_connection at     toolbox.py:283
+               corner nom_tt_025C_1v80. The module will be                      
+               black-boxed.                                                     
+[06:33:56] [W] Netlists found for macro Neuromorphic_X2_wb, but   toolbox.py:262
+               no parasitics extraction found at corner                         
+               nom_tt_025C_1v80. The netlist cannot be used for                 
+               timing on this module.                                           
+[06:33:56] [I] Starting STA for the nom_tt_025C_1v80 timing      openroad.py:568
+               corner…                                                          
+[06:33:56] [W] No libs found for macro dw_vccd1_connection at     toolbox.py:283
+               corner nom_ss_100C_1v60. The module will be                      
+               black-boxed.                                                     
+[06:33:56] [W] No libs found for macro dw_vssd1_connection at     toolbox.py:283
+               corner nom_ss_100C_1v60. The module will be                      
+               black-boxed.                                                     
+[06:33:56] [W] Netlists found for macro Neuromorphic_X2_wb, but   toolbox.py:262
+               no parasitics extraction found at corner                         
+               nom_ss_100C_1v60. The netlist cannot be used for                 
+               timing on this module.                                           
+[06:33:56] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/11-openroad-stapostpnr/nom_tt_025C_1v80/             
+               sta.log'…                                                        
+[06:33:56] [I] Starting STA for the nom_ss_100C_1v60 timing      openroad.py:568
+               corner…                                                          
+[06:33:56] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/11-openroad-stapostpnr/nom_ss_100C_1v60/             
+               sta.log'…                                                        
+[06:33:56] [W] No libs found for macro dw_vccd1_connection at     toolbox.py:283
+               corner nom_ff_n40C_1v95. The module will be                      
+               black-boxed.                                                     
+[06:33:56] [W] No libs found for macro dw_vssd1_connection at     toolbox.py:283
+               corner nom_ff_n40C_1v95. The module will be                      
+               black-boxed.                                                     
+[06:33:56] [W] Netlists found for macro Neuromorphic_X2_wb, but   toolbox.py:262
+               no parasitics extraction found at corner                         
+               nom_ff_n40C_1v95. The netlist cannot be used for                 
+               timing on this module.                                           
+[06:33:56] [I] Starting STA for the nom_ff_n40C_1v95 timing      openroad.py:568
+               corner…                                                          
+[06:33:56] [W] No libs found for macro dw_vccd1_connection at     toolbox.py:283
+               corner min_tt_025C_1v80. The module will be                      
+               black-boxed.                                                     
+[06:33:56] [W] No libs found for macro dw_vssd1_connection at     toolbox.py:283
+               corner min_tt_025C_1v80. The module will be                      
+               black-boxed.                                                     
+[06:33:56] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/11-openroad-stapostpnr/nom_ff_n40C_1v95/             
+               sta.log'…                                                        
+[06:33:56] [W] Netlists found for macro Neuromorphic_X2_wb, but   toolbox.py:262
+               no parasitics extraction found at corner                         
+               min_tt_025C_1v80. The netlist cannot be used for                 
+               timing on this module.                                           
+[06:33:56] [I] Starting STA for the min_tt_025C_1v80 timing      openroad.py:568
+               corner…                                                          
+[06:33:56] [W] No libs found for macro dw_vccd1_connection at     toolbox.py:283
+               corner min_ss_100C_1v60. The module will be                      
+               black-boxed.                                                     
+[06:33:56] [W] No libs found for macro dw_vssd1_connection at     toolbox.py:283
+               corner min_ss_100C_1v60. The module will be                      
+               black-boxed.                                                     
+[06:33:56] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/11-openroad-stapostpnr/min_tt_025C_1v80/             
+               sta.log'…                                                        
+[06:33:56] [W] Netlists found for macro Neuromorphic_X2_wb, but   toolbox.py:262
+               no parasitics extraction found at corner                         
+               min_ss_100C_1v60. The netlist cannot be used for                 
+               timing on this module.                                           
+[06:33:56] [W] No libs found for macro dw_vccd1_connection at     toolbox.py:283
+               corner min_ff_n40C_1v95. The module will be                      
+               black-boxed.                                                     
+[06:33:56] [W] No libs found for macro dw_vssd1_connection at     toolbox.py:283
+               corner min_ff_n40C_1v95. The module will be                      
+               black-boxed.                                                     
+[06:33:56] [W] Netlists found for macro Neuromorphic_X2_wb, but   toolbox.py:262
+               no parasitics extraction found at corner                         
+               min_ff_n40C_1v95. The netlist cannot be used for                 
+               timing on this module.                                           
+[06:33:56] [W] No libs found for macro dw_vccd1_connection at     toolbox.py:283
+               corner max_tt_025C_1v80. The module will be                      
+               black-boxed.                                                     
+[06:33:56] [W] No libs found for macro dw_vssd1_connection at     toolbox.py:283
+               corner max_tt_025C_1v80. The module will be                      
+               black-boxed.                                                     
+[06:33:56] [W] Netlists found for macro Neuromorphic_X2_wb, but   toolbox.py:262
+               no parasitics extraction found at corner                         
+               max_tt_025C_1v80. The netlist cannot be used for                 
+               timing on this module.                                           
+[06:33:56] [W] No libs found for macro dw_vccd1_connection at     toolbox.py:283
+               corner max_ss_100C_1v60. The module will be                      
+               black-boxed.                                                     
+[06:33:56] [W] No libs found for macro dw_vssd1_connection at     toolbox.py:283
+               corner max_ss_100C_1v60. The module will be                      
+               black-boxed.                                                     
+[06:33:56] [W] Netlists found for macro Neuromorphic_X2_wb, but   toolbox.py:262
+               no parasitics extraction found at corner                         
+               max_ss_100C_1v60. The netlist cannot be used for                 
+               timing on this module.                                           
+[06:33:56] [W] No libs found for macro dw_vccd1_connection at     toolbox.py:283
+               corner max_ff_n40C_1v95. The module will be                      
+               black-boxed.                                                     
+[06:33:56] [W] No libs found for macro dw_vssd1_connection at     toolbox.py:283
+               corner max_ff_n40C_1v95. The module will be                      
+               black-boxed.                                                     
+[06:33:56] [W] Netlists found for macro Neuromorphic_X2_wb, but   toolbox.py:262
+               no parasitics extraction found at corner                         
+               max_ff_n40C_1v95. The netlist cannot be used for                 
+               timing on this module.                                           
+[06:33:56] [I] Finished STA for the min_tt_025C_1v80 timing      openroad.py:583
+               corner.                                                          
+[06:33:56] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/11-openroad-stapostpnr/min_tt_025C_1v80/             
+               filter_unannotated.log'…                                         
+[06:33:57] [I] Finished STA for the nom_tt_025C_1v80 timing      openroad.py:583
+               corner.                                                          
+[06:33:57] [I] Finished STA for the nom_ss_100C_1v60 timing      openroad.py:583
+               corner.                                                          
+[06:33:57] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/11-openroad-stapostpnr/nom_tt_025C_1v80/             
+               filter_unannotated.log'…                                         
+[06:33:57] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/11-openroad-stapostpnr/nom_ss_100C_1v60/             
+               filter_unannotated.log'…                                         
+[06:33:57] [I] Finished STA for the nom_ff_n40C_1v95 timing      openroad.py:583
+               corner.                                                          
+[06:33:57] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/11-openroad-stapostpnr/nom_ff_n40C_1v95/             
+               filter_unannotated.log'…                                         
+[06:33:57] [I] Starting STA for the min_ss_100C_1v60 timing      openroad.py:568
+               corner…                                                          
+[06:33:57] [I] Starting STA for the min_ff_n40C_1v95 timing      openroad.py:568
+               corner…                                                          
+[06:33:57] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/11-openroad-stapostpnr/min_ff_n40C_1v95/             
+               sta.log'…                                                        
+[06:33:57] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/11-openroad-stapostpnr/min_ss_100C_1v60/             
+               sta.log'…                                                        
+[06:33:57] [I] Starting STA for the max_tt_025C_1v80 timing      openroad.py:568
+               corner…                                                          
+[06:33:57] [I] Starting STA for the max_ss_100C_1v60 timing      openroad.py:568
+               corner…                                                          
+[06:33:57] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/11-openroad-stapostpnr/max_tt_025C_1v80/             
+               sta.log'…                                                        
+[06:33:57] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/11-openroad-stapostpnr/max_ss_100C_1v60/             
+               sta.log'…                                                        
+[06:33:58] [I] Finished STA for the max_ss_100C_1v60 timing      openroad.py:583
+               corner.                                                          
+[06:33:58] [I] Finished STA for the max_tt_025C_1v80 timing      openroad.py:583
+               corner.                                                          
+[06:33:58] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/11-openroad-stapostpnr/max_ss_100C_1v60/             
+               filter_unannotated.log'…                                         
+[06:33:58] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/11-openroad-stapostpnr/max_tt_025C_1v80/             
+               filter_unannotated.log'…                                         
+[06:33:58] [I] Finished STA for the min_ss_100C_1v60 timing      openroad.py:583
+               corner.                                                          
+[06:33:58] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/11-openroad-stapostpnr/min_ss_100C_1v60/             
+               filter_unannotated.log'…                                         
+[06:33:59] [I] Finished STA for the min_ff_n40C_1v95 timing      openroad.py:583
+               corner.                                                          
+[06:33:59] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/11-openroad-stapostpnr/min_ff_n40C_1v95/             
+               filter_unannotated.log'…                                         
+[06:33:59] [I] Starting STA for the max_ff_n40C_1v95 timing      openroad.py:568
+               corner…                                                          
+[06:33:59] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/11-openroad-stapostpnr/max_ff_n40C_1v95/             
+               sta.log'…                                                        
+[06:34:00] [I] Finished STA for the max_ff_n40C_1v95 timing      openroad.py:583
+               corner.                                                          
+[06:34:00] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/11-openroad-stapostpnr/max_ff_n40C_1v95/             
+               filter_unannotated.log'…                                         
+[06:34:01] [I] Gating variable for step                        sequential.py:317
+               'OpenROAD.IRDropReport' set to 'False'- the                      
+               step will be skipped.                                            
+[06:34:01] [I] Skipping step 'IR Drop Report'…                 sequential.py:325
+[06:34:01] [V] Running 'Magic.StreamOut' at                         step.py:1146
+               'runs/X2NF3/12-magic-streamout'…                                 
+[06:34:01] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/12-magic-streamout/dw_vccd1_connection.g             
+               et_bbox.log'…                                                    
+[06:34:01] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/12-magic-streamout/dw_vssd1_connection.g             
+               et_bbox.log'…                                                    
+[06:34:01] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/12-magic-streamout/Neuromorphic_X2_wb.ge             
+               t_bbox.log'…                                                     
+[06:34:02] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/12-magic-streamout/magic-streamout.log'…             
+[06:34:27] [V] Running 'KLayout.StreamOut' at                       step.py:1146
+               'runs/X2NF3/13-klayout-streamout'…                               
+[06:34:27] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/13-klayout-streamout/klayout-streamout.l             
+               og'…                                                             
+[06:34:28] [I] Gating variable for step 'Magic.WriteLEF' set   sequential.py:317
+               to 'False'- the step will be skipped.                            
+[06:34:28] [I] Skipping step 'Write LEF (Magic)'…              sequential.py:325
+[06:34:28] [V] Running 'KLayout.XOR' at                             step.py:1146
+               'runs/X2NF3/14-klayout-xor'…                                     
+[06:34:28] [I] Running XOR with 1 threads…                        klayout.py:300
+[06:34:28] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/14-klayout-xor/klayout-xor.log'…                     
+[06:34:41] [V] Running 'Checker.XOR' at                             step.py:1146
+               'runs/X2NF3/15-checker-xor'…                                     
+[06:34:41] [I] Check for XOR differences clear.                   checker.py:131
+[06:34:41] [V] Running 'Magic.DRC' at 'runs/X2NF3/16-magic-drc'…    step.py:1146
+[06:34:41] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/16-magic-drc/magic-drc.log'…                         
+[06:35:05] [V] Running 'KLayout.DRC' at                             step.py:1146
+               'runs/X2NF3/17-klayout-drc'…                                     
+[06:35:05] [I] Running KLayout DRC with 4 threads…                klayout.py:384
+[06:35:05] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/17-klayout-drc/klayout-drc.log'…                     
+[06:36:02] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/17-klayout-drc/xml_drc_report_to_json.lo             
+               g'…                                                              
+[06:36:03] [V] Running 'Checker.MagicDRC' at                        step.py:1146
+               'runs/X2NF3/18-checker-magicdrc'…                                
+[06:36:03] [I] Check for Magic DRC errors clear.                  checker.py:131
+[06:36:03] [V] Running 'Checker.KLayoutDRC' at                      step.py:1146
+               'runs/X2NF3/19-checker-klayoutdrc'…                              
+[06:36:03] [I] Check for KLayout DRC errors clear.                checker.py:131
+[06:36:03] [V] Running 'Magic.SpiceExtraction' at                   step.py:1146
+               'runs/X2NF3/20-magic-spiceextraction'…                           
+[06:36:03] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/20-magic-spiceextraction/magic-spiceextr             
+               action.log'…                                                     
+[06:36:46] [V] Running 'Checker.IllegalOverlap' at                  step.py:1146
+               'runs/X2NF3/21-checker-illegaloverlap'…                          
+[06:36:46] [I] Check for Magic Illegal Overlap errors clear.      checker.py:131
+[06:36:46] [V] Running 'Netgen.LVS' at 'runs/X2NF3/22-netgen-lvs'…  step.py:1146
+[06:36:46] [V] Logging subprocess to                                step.py:1342
+               'runs/X2NF3/22-netgen-lvs/netgen-lvs.log'…                       
+[06:36:48] [V] Running 'Checker.LVS' at                             step.py:1146
+               'runs/X2NF3/23-checker-lvs'…                                     
+[06:36:48] [I] Check for LVS errors clear.                        checker.py:131
+[06:36:48] [I] Gating variable for step 'Yosys.EQY' set to     sequential.py:317
+               'False'- the step will be skipped.                               
+[06:36:48] [I] Skipping step 'Equivalence Check'…              sequential.py:325
+[06:36:48] [V] Running 'Checker.SetupViolations' at                 step.py:1146
+               'runs/X2NF3/24-checker-setupviolations'…                         
+[06:36:48] [V] No setup violations found                          checker.py:582
+[06:36:48] [V] Running 'Checker.HoldViolations' at                  step.py:1146
+               'runs/X2NF3/25-checker-holdviolations'…                          
+[06:36:48] [V] No hold violations found                           checker.py:582
+[06:36:48] [V] Running 'Checker.MaxSlewViolations' at               step.py:1146
+               'runs/X2NF3/26-checker-maxslewviolations'…                       
+[06:36:48] [V] No max slew violations found                       checker.py:582
+[06:36:48] [V] Running 'Checker.MaxCapViolations' at                step.py:1146
+               'runs/X2NF3/27-checker-maxcapviolations'…                        
+[06:36:48] [V] No max cap violations found                        checker.py:582
+[06:36:48] [V] Running 'Misc.ReportManufacturability' at            step.py:1146
+               'runs/X2NF3/28-misc-reportmanufacturability'…                    
+[06:36:48] [I] Saving views to                                      state.py:214
+               '/design/openlane/double_wide_openframe_project_wrap             
+               per/runs/X2NF3/final'…                                           
+[06:36:48] [I] Flow complete.                                  sequential.py:366
+
+
+[06:36:48] [W] The following warnings were generated by the flow:    flow.py:700
+[06:36:48] [W] [OpenROAD.DetailedRouting] [STA-1140]                 flow.py:702
+               /design/lib/Neuromorphic_X2_wb.lib line 1, library               
+               Neuromorphic_X2_wb already exists. (and 1 similar                
+               warnings)                                                        
+[06:36:48] [W] [OpenROAD.DetailedRouting] [DRT-0349] LEF58_ENCLOSURE flow.py:702
+               with no CUTCLASS is not supported. Skipping for layer            
+               mcon (and 9 similar warnings)                                    
+[06:36:48] [W] [OpenROAD.DetailedRouting] [DRT-0422] No routing      flow.py:702
+               tracks pass through the center of Term                           
+               gpio_loopback_one[35]. (and 27 similar warnings)                 
+[06:36:48] [W] [Checker.WireLength] Threshold for                    flow.py:702
+               Threshold-surpassing long wires is not set. The                  
+               checker will be skipped.                                         
+[06:36:48] [W] No libs found for macro dw_vccd1_connection at corner flow.py:702
+               nom_tt_025C_1v80. The module will be black-boxed.                
+[06:36:48] [W] No libs found for macro dw_vssd1_connection at corner flow.py:702
+               nom_tt_025C_1v80. The module will be black-boxed.                
+[06:36:48] [W] Netlists found for macro Neuromorphic_X2_wb, but no   flow.py:702
+               parasitics extraction found at corner                            
+               nom_tt_025C_1v80. The netlist cannot be used for                 
+               timing on this module.                                           
+[06:36:48] [W] No libs found for macro dw_vccd1_connection at corner flow.py:702
+               nom_ss_100C_1v60. The module will be black-boxed.                
+[06:36:48] [W] No libs found for macro dw_vssd1_connection at corner flow.py:702
+               nom_ss_100C_1v60. The module will be black-boxed.                
+[06:36:48] [W] Netlists found for macro Neuromorphic_X2_wb, but no   flow.py:702
+               parasitics extraction found at corner                            
+               nom_ss_100C_1v60. The netlist cannot be used for                 
+               timing on this module.                                           
+[06:36:48] [W] No libs found for macro dw_vccd1_connection at corner flow.py:702
+               nom_ff_n40C_1v95. The module will be black-boxed.                
+[06:36:48] [W] No libs found for macro dw_vssd1_connection at corner flow.py:702
+               nom_ff_n40C_1v95. The module will be black-boxed.                
+[06:36:48] [W] Netlists found for macro Neuromorphic_X2_wb, but no   flow.py:702
+               parasitics extraction found at corner                            
+               nom_ff_n40C_1v95. The netlist cannot be used for                 
+               timing on this module.                                           
+[06:36:48] [W] No libs found for macro dw_vccd1_connection at corner flow.py:702
+               min_tt_025C_1v80. The module will be black-boxed.                
+[06:36:48] [W] No libs found for macro dw_vssd1_connection at corner flow.py:702
+               min_tt_025C_1v80. The module will be black-boxed.                
+[06:36:48] [W] Netlists found for macro Neuromorphic_X2_wb, but no   flow.py:702
+               parasitics extraction found at corner                            
+               min_tt_025C_1v80. The netlist cannot be used for                 
+               timing on this module.                                           
+[06:36:48] [W] No libs found for macro dw_vccd1_connection at corner flow.py:702
+               min_ss_100C_1v60. The module will be black-boxed.                
+[06:36:48] [W] No libs found for macro dw_vssd1_connection at corner flow.py:702
+               min_ss_100C_1v60. The module will be black-boxed.                
+[06:36:48] [W] Netlists found for macro Neuromorphic_X2_wb, but no   flow.py:702
+               parasitics extraction found at corner                            
+               min_ss_100C_1v60. The netlist cannot be used for                 
+               timing on this module.                                           
+[06:36:48] [W] No libs found for macro dw_vccd1_connection at corner flow.py:702
+               min_ff_n40C_1v95. The module will be black-boxed.                
+[06:36:48] [W] No libs found for macro dw_vssd1_connection at corner flow.py:702
+               min_ff_n40C_1v95. The module will be black-boxed.                
+[06:36:48] [W] Netlists found for macro Neuromorphic_X2_wb, but no   flow.py:702
+               parasitics extraction found at corner                            
+               min_ff_n40C_1v95. The netlist cannot be used for                 
+               timing on this module.                                           
+[06:36:48] [W] No libs found for macro dw_vccd1_connection at corner flow.py:702
+               max_tt_025C_1v80. The module will be black-boxed.                
+[06:36:48] [W] No libs found for macro dw_vssd1_connection at corner flow.py:702
+               max_tt_025C_1v80. The module will be black-boxed.                
+[06:36:48] [W] Netlists found for macro Neuromorphic_X2_wb, but no   flow.py:702
+               parasitics extraction found at corner                            
+               max_tt_025C_1v80. The netlist cannot be used for                 
+               timing on this module.                                           
+[06:36:48] [W] No libs found for macro dw_vccd1_connection at corner flow.py:702
+               max_ss_100C_1v60. The module will be black-boxed.                
+[06:36:48] [W] No libs found for macro dw_vssd1_connection at corner flow.py:702
+               max_ss_100C_1v60. The module will be black-boxed.                
+[06:36:48] [W] Netlists found for macro Neuromorphic_X2_wb, but no   flow.py:702
+               parasitics extraction found at corner                            
+               max_ss_100C_1v60. The netlist cannot be used for                 
+               timing on this module.                                           
+[06:36:48] [W] No libs found for macro dw_vccd1_connection at corner flow.py:702
+               max_ff_n40C_1v95. The module will be black-boxed.                
+[06:36:48] [W] No libs found for macro dw_vssd1_connection at corner flow.py:702
+               max_ff_n40C_1v95. The module will be black-boxed.                
+[06:36:48] [W] Netlists found for macro Neuromorphic_X2_wb, but no   flow.py:702
+               parasitics extraction found at corner                            
+               max_ff_n40C_1v95. The netlist cannot be used for                 
+               timing on this module.                                           

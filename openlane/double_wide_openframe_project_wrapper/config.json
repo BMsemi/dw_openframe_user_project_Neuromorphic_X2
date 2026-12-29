@@ -70,7 +70,7 @@
     "RUN_CTS": true,
     "FP_PDN_ENABLE_RAILS": true,
     "RUN_HEURISTIC_DIODE_INSERTION": false,
-    "RUN_FILL_INSERTION": true,
+    "RUN_FILL_INSERTION": false,
     "FP_PDN_VPITCH": 180,
     "FP_PDN_HPITCH": 180,
     "FP_PDN_VOFFSET": 65,
@@ -137,7 +137,7 @@
     "FP_PDN_VERTICAL_LAYER": "met4",
     "FP_PDN_HORIZONTAL_LAYER": "met5",
     "ERROR_ON_PDN_VIOLATIONS": true,
-    "RUN_TAP_ENDCAP_INSERTION": true,
+    "RUN_TAP_ENDCAP_INSERTION": false,
     "PL_TARGET_DENSITY_PCT": 5,
     "RUN_POST_GPL_DESIGN_REPAIR": true,
     "RUN_POST_GRT_DESIGN_REPAIR": true,
@@ -202,5 +202,6 @@
     "LVS_FLATTEN_CELLS": [
         "dw_vccd1_connection",
         "dw_vssd1_connection"
-    ]
+    ],
+    "SYNTH_DIRECT_WIRE_BUFFERING": false
 }

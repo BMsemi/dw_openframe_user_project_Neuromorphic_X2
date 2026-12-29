@@ -23,8 +23,8 @@
   "well_scope": "DEF rail assignments and GDS well labels. Substrate and well connectivity are checked by Magic and Netgen separately.",
   "sections": {
     "COMPONENTS": {
-      "declared": 1652073,
-      "read": 1652073
+      "declared": 156,
+      "read": 156
     },
     "PINS": {
       "declared": 1248,
@@ -35,12 +35,12 @@
       "read": 25
     },
     "NETS": {
-      "declared": 1311,
-      "read": 1311
+      "declared": 494,
+      "read": 494
     }
   },
-  "logical_nets": 1320,
-  "ordinary_nets": 1311,
+  "logical_nets": 503,
+  "ordinary_nets": 494,
   "special_only_nets": [
     "vccd",
     "vdda2",
@@ -52,10 +52,10 @@
     "vssd2",
     "vssio"
   ],
-  "physical_clusters": 1320,
-  "std_cell_transforms_checked": 907,
-  "std_cell_terminals": 1741,
-  "std_cell_metal_terminals": 1739,
+  "physical_clusters": 503,
+  "std_cell_transforms_checked": 87,
+  "std_cell_terminals": 103,
+  "std_cell_metal_terminals": 101,
   "std_cell_well_terminals": 2,
   "frame_pins": 1248,
   "frame_rectangles": 1286,
@@ -99,41 +99,55 @@
     "wbs_dat_o[9]"
   ],
   "missed_macro_rectangles_nm": [],
-  "macro_net_count": 95,
+  "macro_net_count": 96,
   "macro_net_endpoints": {
+    "macro": 97,
     "frame": 27,
-    "macro": 96,
-    "stdcell": 85
+    "stdcell": 83
   },
   "split_or_missing_nets": {},
   "shorted_clusters": {},
   "macro_nets": {
+    "X2_unloaded_ack": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_ack_o",
+          [
+            310
+          ]
+        ]
+      ],
+      "clusters": [
+        310
+      ]
+    },
     "analog_io[18]": {
       "endpoints": [
         [
           "PIN",
           "analog_io[29]",
           [
-            1087
+            408
           ]
         ],
         [
           "PIN",
           "analog_io[18]",
           [
-            1087
+            408
           ]
         ],
         [
           "mprj.u_wb_slave",
           "VCC_SNEAK",
           [
-            1087
+            408
           ]
         ]
       ],
       "clusters": [
-        1087
+        408
       ]
     },
     "analog_io[19]": {
@@ -142,26 +156,26 @@
           "PIN",
           "analog_io[28]",
           [
-            1092
+            409
           ]
         ],
         [
           "PIN",
           "analog_io[19]",
           [
-            1092
+            409
           ]
         ],
         [
           "mprj.u_wb_slave",
           "Vcc_read",
           [
-            1092
+            409
           ]
         ]
       ],
       "clusters": [
-        1092
+        409
       ]
     },
     "analog_io[20]": {
@@ -170,26 +184,26 @@
           "PIN",
           "analog_io[27]",
           [
-            1100
+            411
           ]
         ],
         [
           "PIN",
           "analog_io[20]",
           [
-            1100
+            411
           ]
         ],
         [
           "mprj.u_wb_slave",
           "Vcc_wl_read",
           [
-            1100
+            411
           ]
         ]
       ],
       "clusters": [
-        1100
+        411
       ]
     },
     "analog_io[24]": {
@@ -198,26 +212,26 @@
           "PIN",
           "analog_io[26]",
           [
-            1103
+            412
           ]
         ],
         [
           "PIN",
           "analog_io[24]",
           [
-            1103
+            412
           ]
         ],
         [
           "mprj.u_wb_slave",
           "Vcc_wl_set",
           [
-            1103
+            412
           ]
         ]
       ],
       "clusters": [
-        1103
+        412
       ]
     },
     "analog_io[30]": {
@@ -226,26 +240,26 @@
           "PIN",
           "analog_io[34]",
           [
-            1095
+            410
           ]
         ],
         [
           "PIN",
           "analog_io[30]",
           [
-            1095
+            410
           ]
         ],
         [
           "mprj.u_wb_slave",
           "Vcc_set",
           [
-            1095
+            410
           ]
         ]
       ],
       "clusters": [
-        1095
+        410
       ]
     },
     "analog_io[31]": {
@@ -254,26 +268,26 @@
           "PIN",
           "analog_io[33]",
           [
-            1104
+            413
           ]
         ],
         [
           "PIN",
           "analog_io[31]",
           [
-            1104
+            413
           ]
         ],
         [
           "mprj.u_wb_slave",
           "Vcc_wl_reset",
           [
-            1104
+            413
           ]
         ]
       ],
       "clusters": [
-        1104
+        413
       ]
     },
     "analog_io[37]": {
@@ -282,26 +296,26 @@
           "PIN",
           "analog_io[39]",
           [
-            1065
+            400
           ]
         ],
         [
           "PIN",
           "analog_io[37]",
           [
-            1065
+            400
           ]
         ],
         [
           "mprj.u_wb_slave",
           "Vbias",
           [
-            1065
+            400
           ]
         ]
       ],
       "clusters": [
-        1065
+        400
       ]
     },
     "analog_io[40]": {
@@ -310,26 +324,26 @@
           "PIN",
           "analog_io[41]",
           [
-            1070
+            401
           ]
         ],
         [
           "PIN",
           "analog_io[40]",
           [
-            1070
+            401
           ]
         ],
         [
           "mprj.u_wb_slave",
           "Iref",
           [
-            1070
+            401
           ]
         ]
       ],
       "clusters": [
-        1070
+        401
       ]
     },
     "analog_io[42]": {
@@ -338,26 +352,26 @@
           "PIN",
           "analog_io[43]",
           [
-            1075
+            402
           ]
         ],
         [
           "PIN",
           "analog_io[42]",
           [
-            1075
+            402
           ]
         ],
         [
           "mprj.u_wb_slave",
           "Vcomp",
           [
-            1075
+            402
           ]
         ]
       ],
       "clusters": [
-        1075
+        402
       ]
     },
     "analog_io[44]": {
@@ -366,26 +380,26 @@
           "PIN",
           "analog_io[45]",
           [
-            979
+            382
           ]
         ],
         [
           "PIN",
           "analog_io[44]",
           [
-            979
+            382
           ]
         ],
         [
           "mprj.u_wb_slave",
           "Bias_comp2",
           [
-            979
+            382
           ]
         ]
       ],
       "clusters": [
-        979
+        382
       ]
     },
     "analog_io[46]": {
@@ -394,26 +408,26 @@
           "PIN",
           "analog_io[47]",
           [
-            853
+            360
           ]
         ],
         [
           "PIN",
           "analog_io[46]",
           [
-            853
+            360
           ]
         ],
         [
           "mprj.u_wb_slave",
           "dc_bias",
           [
-            853
+            360
           ]
         ]
       ],
       "clusters": [
-        853
+        360
       ]
     },
     "clknet_1_0__leaf_gpio_in[55]": {
@@ -422,75 +436,40 @@
           "mprj.u_wb_slave",
           "wb_clk_i",
           [
-            613
+            200
           ]
         ],
         [
           "clkbuf_1_0__f_gpio_in[55]",
           "X",
           [
-            613
+            200
           ]
         ]
       ],
       "clusters": [
-        613
+        200
       ]
     },
     "clknet_1_1__leaf_gpio_in[55]": {
       "endpoints": [
         [
-          "clkload0",
-          "A",
-          [
-            618
-          ]
-        ],
-        [
           "mprj.u_wb_slave",
           "user_clk",
           [
-            618
+            205
           ]
         ],
         [
           "clkbuf_1_1__f_gpio_in[55]",
           "X",
           [
-            618
+            205
           ]
         ]
       ],
       "clusters": [
-        618
-      ]
-    },
-    "mprj.ScanOutCC": {
-      "endpoints": [
-        [
-          "ANTENNA_5",
-          "DIODE",
-          [
-            490
-          ]
-        ],
-        [
-          "mprj.u_wb_slave",
-          "ScanOutCC",
-          [
-            490
-          ]
-        ],
-        [
-          "_935_",
-          "A",
-          [
-            490
-          ]
-        ]
-      ],
-      "clusters": [
-        490
+        205
       ]
     },
     "mprj.macro_rst": {
@@ -499,1601 +478,670 @@
           "mprj.u_wb_slave",
           "wb_rst_i",
           [
-            537
+            149
           ]
         ],
         [
           "mprj.u_wb_slave",
           "user_rst",
           [
-            537
+            149
           ]
         ],
         [
           "mprj.u_macro_rst_buf",
           "X",
           [
-            537
+            149
           ]
         ]
       ],
       "clusters": [
-        537
+        149
+      ]
+    },
+    "net1": {
+      "endpoints": [
+        [
+          "wire1",
+          "A",
+          [
+            127
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "ScanOutCC",
+          [
+            127
+          ]
+        ]
+      ],
+      "clusters": [
+        127
       ]
     },
     "net10": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[4]",
+          "wbs_adr_i[3]",
           [
-            578
+            164
           ]
         ],
         [
           "mprj.u_wb_slave_10",
           "LO",
           [
-            578
+            164
           ]
         ]
       ],
       "clusters": [
-        578
+        164
       ]
     },
     "net11": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[5]",
+          "wbs_adr_i[4]",
           [
-            579
+            165
           ]
         ],
         [
           "mprj.u_wb_slave_11",
           "LO",
           [
-            579
+            165
           ]
         ]
       ],
       "clusters": [
-        579
+        165
       ]
     },
     "net12": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[6]",
+          "wbs_adr_i[5]",
           [
-            580
+            166
           ]
         ],
         [
           "mprj.u_wb_slave_12",
           "LO",
           [
-            580
+            166
           ]
         ]
       ],
       "clusters": [
-        580
+        166
       ]
     },
     "net13": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[7]",
+          "wbs_adr_i[6]",
           [
-            581
+            167
           ]
         ],
         [
           "mprj.u_wb_slave_13",
           "LO",
           [
-            581
+            167
           ]
         ]
       ],
       "clusters": [
-        581
+        167
       ]
     },
     "net14": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[8]",
+          "wbs_adr_i[7]",
           [
-            582
+            168
           ]
         ],
         [
           "mprj.u_wb_slave_14",
           "LO",
           [
-            582
+            168
           ]
         ]
       ],
       "clusters": [
-        582
+        168
       ]
     },
     "net15": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[9]",
+          "wbs_adr_i[8]",
           [
-            583
+            169
           ]
         ],
         [
           "mprj.u_wb_slave_15",
           "LO",
           [
-            583
+            169
           ]
         ]
       ],
       "clusters": [
-        583
+        169
       ]
     },
     "net16": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[10]",
+          "wbs_adr_i[9]",
           [
-            584
+            170
           ]
         ],
         [
           "mprj.u_wb_slave_16",
           "LO",
           [
-            584
+            170
           ]
         ]
       ],
       "clusters": [
-        584
+        170
       ]
     },
     "net17": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[11]",
+          "wbs_adr_i[10]",
           [
-            585
+            171
           ]
         ],
         [
           "mprj.u_wb_slave_17",
           "LO",
           [
-            585
+            171
           ]
         ]
       ],
       "clusters": [
-        585
+        171
       ]
     },
     "net18": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[12]",
+          "wbs_adr_i[11]",
           [
-            586
+            172
           ]
         ],
         [
           "mprj.u_wb_slave_18",
           "LO",
           [
-            586
+            172
           ]
         ]
       ],
       "clusters": [
-        586
+        172
       ]
     },
     "net19": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[13]",
+          "wbs_adr_i[12]",
           [
-            587
+            173
           ]
         ],
         [
           "mprj.u_wb_slave_19",
           "LO",
           [
-            587
+            173
           ]
         ]
       ],
       "clusters": [
-        587
+        173
       ]
     },
     "net20": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[14]",
+          "wbs_adr_i[13]",
           [
-            588
+            174
           ]
         ],
         [
           "mprj.u_wb_slave_20",
           "LO",
           [
-            588
+            174
           ]
         ]
       ],
       "clusters": [
-        588
+        174
       ]
     },
     "net21": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[15]",
+          "wbs_adr_i[14]",
           [
-            589
+            175
           ]
         ],
         [
           "mprj.u_wb_slave_21",
           "LO",
           [
-            589
+            175
           ]
         ]
       ],
       "clusters": [
-        589
+        175
       ]
     },
     "net22": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[16]",
+          "wbs_adr_i[15]",
           [
-            590
+            176
           ]
         ],
         [
           "mprj.u_wb_slave_22",
           "LO",
           [
-            590
+            176
           ]
         ]
       ],
       "clusters": [
-        590
+        176
       ]
     },
     "net23": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[17]",
+          "wbs_adr_i[16]",
           [
-            591
+            177
           ]
         ],
         [
           "mprj.u_wb_slave_23",
           "LO",
           [
-            591
+            177
           ]
         ]
       ],
       "clusters": [
-        591
+        177
       ]
     },
     "net24": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[18]",
+          "wbs_adr_i[17]",
           [
-            592
+            178
           ]
         ],
         [
           "mprj.u_wb_slave_24",
           "LO",
           [
-            592
+            178
           ]
         ]
       ],
       "clusters": [
-        592
+        178
       ]
     },
     "net25": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[19]",
+          "wbs_adr_i[18]",
           [
-            593
+            179
           ]
         ],
         [
           "mprj.u_wb_slave_25",
           "LO",
           [
-            593
+            179
           ]
         ]
       ],
       "clusters": [
-        593
+        179
       ]
     },
     "net26": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[20]",
+          "wbs_adr_i[19]",
           [
-            594
+            180
           ]
         ],
         [
           "mprj.u_wb_slave_26",
           "LO",
           [
-            594
+            180
           ]
         ]
       ],
       "clusters": [
-        594
+        180
       ]
     },
     "net27": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[21]",
+          "wbs_adr_i[20]",
           [
-            595
+            181
           ]
         ],
         [
           "mprj.u_wb_slave_27",
           "LO",
           [
-            595
+            181
           ]
         ]
       ],
       "clusters": [
-        595
+        181
       ]
     },
     "net28": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[22]",
+          "wbs_adr_i[21]",
           [
-            596
+            182
           ]
         ],
         [
           "mprj.u_wb_slave_28",
           "LO",
           [
-            596
+            182
           ]
         ]
       ],
       "clusters": [
-        596
+        182
       ]
     },
     "net29": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[23]",
+          "wbs_adr_i[22]",
           [
-            597
+            183
           ]
         ],
         [
           "mprj.u_wb_slave_29",
           "LO",
           [
-            597
+            183
           ]
         ]
       ],
       "clusters": [
-        597
+        183
       ]
     },
     "net30": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[24]",
+          "wbs_adr_i[23]",
           [
-            598
+            184
           ]
         ],
         [
           "mprj.u_wb_slave_30",
           "LO",
           [
-            598
+            184
           ]
         ]
       ],
       "clusters": [
-        598
+        184
       ]
     },
     "net31": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[25]",
+          "wbs_adr_i[24]",
           [
-            599
+            185
           ]
         ],
         [
           "mprj.u_wb_slave_31",
           "LO",
           [
-            599
+            185
           ]
         ]
       ],
       "clusters": [
-        599
+        185
       ]
     },
     "net32": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[26]",
+          "wbs_adr_i[25]",
           [
-            600
+            186
           ]
         ],
         [
           "mprj.u_wb_slave_32",
           "LO",
           [
-            600
+            186
           ]
         ]
       ],
       "clusters": [
-        600
+        186
       ]
     },
     "net33": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[27]",
+          "wbs_adr_i[26]",
           [
-            601
+            187
           ]
         ],
         [
           "mprj.u_wb_slave_33",
           "LO",
           [
-            601
+            187
           ]
         ]
       ],
       "clusters": [
-        601
+        187
       ]
     },
     "net34": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[28]",
+          "wbs_adr_i[27]",
           [
-            602
+            188
           ]
         ],
         [
           "mprj.u_wb_slave_34",
           "LO",
           [
-            602
+            188
           ]
         ]
       ],
       "clusters": [
-        602
+        188
       ]
     },
     "net35": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[29]",
+          "wbs_adr_i[28]",
           [
-            603
+            189
           ]
         ],
         [
           "mprj.u_wb_slave_35",
           "LO",
           [
-            603
+            189
           ]
         ]
       ],
       "clusters": [
-        603
+        189
       ]
     },
     "net36": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[30]",
+          "wbs_adr_i[29]",
           [
-            604
+            190
           ]
         ],
         [
           "mprj.u_wb_slave_36",
           "LO",
           [
-            604
+            190
           ]
         ]
       ],
       "clusters": [
-        604
+        190
       ]
     },
     "net37": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_adr_i[31]",
+          "wbs_adr_i[30]",
           [
-            605
+            191
           ]
         ],
         [
           "mprj.u_wb_slave_37",
           "LO",
           [
-            605
+            191
           ]
         ]
       ],
       "clusters": [
-        605
+        191
       ]
     },
     "net38": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_cyc_i",
+          "wbs_adr_i[31]",
           [
-            610
+            192
           ]
         ],
         [
           "mprj.u_wb_slave_38",
           "LO",
           [
-            610
+            192
           ]
         ]
       ],
       "clusters": [
-        610
+        192
       ]
     },
     "net39": {
       "endpoints": [
         [
           "mprj.u_wb_slave",
-          "wbs_dat_i[0]",
+          "wbs_cyc_i",
           [
-            619
+            197
           ]
         ],
         [
           "mprj.u_wb_slave_39",
           "LO",
-          [
-            619
-          ]
-        ]
-      ],
-      "clusters": [
-        619
-      ]
-    },
-    "net4": {
-      "endpoints": [
-        [
-          "wire4",
-          "X",
-          [
-            500
-          ]
-        ],
-        [
-          "mprj.u_wb_slave",
-          "ScanInDL",
-          [
-            500
-          ]
-        ]
-      ],
-      "clusters": [
-        500
-      ]
-    },
-    "net40": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[1]",
-          [
-            620
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_40",
-          "LO",
-          [
-            620
-          ]
-        ]
-      ],
-      "clusters": [
-        620
-      ]
-    },
-    "net41": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[2]",
-          [
-            621
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_41",
-          "LO",
-          [
-            621
-          ]
-        ]
-      ],
-      "clusters": [
-        621
-      ]
-    },
-    "net42": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[3]",
-          [
-            622
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_42",
-          "LO",
-          [
-            622
-          ]
-        ]
-      ],
-      "clusters": [
-        622
-      ]
-    },
-    "net43": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[4]",
-          [
-            623
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_43",
-          "LO",
-          [
-            623
-          ]
-        ]
-      ],
-      "clusters": [
-        623
-      ]
-    },
-    "net44": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[5]",
-          [
-            624
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_44",
-          "LO",
-          [
-            624
-          ]
-        ]
-      ],
-      "clusters": [
-        624
-      ]
-    },
-    "net45": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[6]",
-          [
-            625
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_45",
-          "LO",
-          [
-            625
-          ]
-        ]
-      ],
-      "clusters": [
-        625
-      ]
-    },
-    "net46": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[7]",
-          [
-            626
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_46",
-          "LO",
-          [
-            626
-          ]
-        ]
-      ],
-      "clusters": [
-        626
-      ]
-    },
-    "net47": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[8]",
-          [
-            627
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_47",
-          "LO",
-          [
-            627
-          ]
-        ]
-      ],
-      "clusters": [
-        627
-      ]
-    },
-    "net48": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[9]",
-          [
-            628
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_48",
-          "LO",
-          [
-            628
-          ]
-        ]
-      ],
-      "clusters": [
-        628
-      ]
-    },
-    "net49": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[10]",
-          [
-            629
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_49",
-          "LO",
-          [
-            629
-          ]
-        ]
-      ],
-      "clusters": [
-        629
-      ]
-    },
-    "net5": {
-      "endpoints": [
-        [
-          "wire5",
-          "X",
-          [
-            498
-          ]
-        ],
-        [
-          "mprj.u_wb_slave",
-          "ScanInDR",
-          [
-            498
-          ]
-        ]
-      ],
-      "clusters": [
-        498
-      ]
-    },
-    "net50": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[11]",
-          [
-            630
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_50",
-          "LO",
-          [
-            630
-          ]
-        ]
-      ],
-      "clusters": [
-        630
-      ]
-    },
-    "net51": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[12]",
-          [
-            631
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_51",
-          "LO",
-          [
-            631
-          ]
-        ]
-      ],
-      "clusters": [
-        631
-      ]
-    },
-    "net52": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[13]",
-          [
-            632
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_52",
-          "LO",
-          [
-            632
-          ]
-        ]
-      ],
-      "clusters": [
-        632
-      ]
-    },
-    "net53": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[14]",
-          [
-            633
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_53",
-          "LO",
-          [
-            633
-          ]
-        ]
-      ],
-      "clusters": [
-        633
-      ]
-    },
-    "net54": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[15]",
-          [
-            634
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_54",
-          "LO",
-          [
-            634
-          ]
-        ]
-      ],
-      "clusters": [
-        634
-      ]
-    },
-    "net55": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[16]",
-          [
-            635
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_55",
-          "LO",
-          [
-            635
-          ]
-        ]
-      ],
-      "clusters": [
-        635
-      ]
-    },
-    "net56": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[17]",
-          [
-            636
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_56",
-          "LO",
-          [
-            636
-          ]
-        ]
-      ],
-      "clusters": [
-        636
-      ]
-    },
-    "net57": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[18]",
-          [
-            637
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_57",
-          "LO",
-          [
-            637
-          ]
-        ]
-      ],
-      "clusters": [
-        637
-      ]
-    },
-    "net58": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[19]",
-          [
-            638
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_58",
-          "LO",
-          [
-            638
-          ]
-        ]
-      ],
-      "clusters": [
-        638
-      ]
-    },
-    "net59": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[20]",
-          [
-            639
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_59",
-          "LO",
-          [
-            639
-          ]
-        ]
-      ],
-      "clusters": [
-        639
-      ]
-    },
-    "net6": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_adr_i[0]",
-          [
-            574
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_6",
-          "LO",
-          [
-            574
-          ]
-        ]
-      ],
-      "clusters": [
-        574
-      ]
-    },
-    "net60": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[21]",
-          [
-            640
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_60",
-          "LO",
-          [
-            640
-          ]
-        ]
-      ],
-      "clusters": [
-        640
-      ]
-    },
-    "net61": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[22]",
-          [
-            641
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_61",
-          "LO",
-          [
-            641
-          ]
-        ]
-      ],
-      "clusters": [
-        641
-      ]
-    },
-    "net62": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[23]",
-          [
-            642
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_62",
-          "LO",
-          [
-            642
-          ]
-        ]
-      ],
-      "clusters": [
-        642
-      ]
-    },
-    "net63": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[24]",
-          [
-            643
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_63",
-          "LO",
-          [
-            643
-          ]
-        ]
-      ],
-      "clusters": [
-        643
-      ]
-    },
-    "net64": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[25]",
-          [
-            644
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_64",
-          "LO",
-          [
-            644
-          ]
-        ]
-      ],
-      "clusters": [
-        644
-      ]
-    },
-    "net65": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[26]",
-          [
-            645
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_65",
-          "LO",
-          [
-            645
-          ]
-        ]
-      ],
-      "clusters": [
-        645
-      ]
-    },
-    "net66": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[27]",
-          [
-            646
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_66",
-          "LO",
-          [
-            646
-          ]
-        ]
-      ],
-      "clusters": [
-        646
-      ]
-    },
-    "net67": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[28]",
-          [
-            647
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_67",
-          "LO",
-          [
-            647
-          ]
-        ]
-      ],
-      "clusters": [
-        647
-      ]
-    },
-    "net68": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[29]",
-          [
-            648
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_68",
-          "LO",
-          [
-            648
-          ]
-        ]
-      ],
-      "clusters": [
-        648
-      ]
-    },
-    "net69": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[30]",
-          [
-            649
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_69",
-          "LO",
-          [
-            649
-          ]
-        ]
-      ],
-      "clusters": [
-        649
-      ]
-    },
-    "net7": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_adr_i[1]",
-          [
-            575
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_7",
-          "LO",
-          [
-            575
-          ]
-        ]
-      ],
-      "clusters": [
-        575
-      ]
-    },
-    "net70": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_dat_i[31]",
-          [
-            650
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_70",
-          "LO",
-          [
-            650
-          ]
-        ]
-      ],
-      "clusters": [
-        650
-      ]
-    },
-    "net71": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_sel_i[0]",
-          [
-            609
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_71",
-          "LO",
-          [
-            609
-          ]
-        ]
-      ],
-      "clusters": [
-        609
-      ]
-    },
-    "net72": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_sel_i[1]",
-          [
-            608
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_72",
-          "LO",
-          [
-            608
-          ]
-        ]
-      ],
-      "clusters": [
-        608
-      ]
-    },
-    "net73": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_sel_i[2]",
-          [
-            607
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_73",
-          "LO",
-          [
-            607
-          ]
-        ]
-      ],
-      "clusters": [
-        607
-      ]
-    },
-    "net74": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_sel_i[3]",
-          [
-            606
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_74",
-          "LO",
-          [
-            606
-          ]
-        ]
-      ],
-      "clusters": [
-        606
-      ]
-    },
-    "net75": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_stb_i",
-          [
-            611
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_75",
-          "LO",
-          [
-            611
-          ]
-        ]
-      ],
-      "clusters": [
-        611
-      ]
-    },
-    "net76": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_we_i",
-          [
-            612
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_76",
-          "LO",
-          [
-            612
-          ]
-        ]
-      ],
-      "clusters": [
-        612
-      ]
-    },
-    "net77": {
-      "endpoints": [
-        [
-          "wire6",
-          "X",
-          [
-            533
-          ]
-        ],
-        [
-          "mprj.u_wb_slave",
-          "ScanInCC",
-          [
-            533
-          ]
-        ]
-      ],
-      "clusters": [
-        533
-      ]
-    },
-    "net8": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_adr_i[2]",
-          [
-            576
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_8",
-          "LO",
-          [
-            576
-          ]
-        ]
-      ],
-      "clusters": [
-        576
-      ]
-    },
-    "net9": {
-      "endpoints": [
-        [
-          "mprj.u_wb_slave",
-          "wbs_adr_i[3]",
-          [
-            577
-          ]
-        ],
-        [
-          "mprj.u_wb_slave_9",
-          "LO",
-          [
-            577
-          ]
-        ]
-      ],
-      "clusters": [
-        577
-      ]
-    },
-    "vccd1": {
-      "endpoints": [
-        [
-          "PIN",
-          "vccd1",
-          [
-            197
-          ]
-        ],
-        [
-          "x2_tm_feed",
-          "VPWR",
-          [
-            197
-          ]
-        ],
-        [
-          "mprj.u_wb_slave",
-          "VDDC1",
           [
             197
           ]
@@ -2103,25 +1151,977 @@
         197
       ]
     },
+    "net40": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[0]",
+          [
+            206
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_40",
+          "LO",
+          [
+            206
+          ]
+        ]
+      ],
+      "clusters": [
+        206
+      ]
+    },
+    "net41": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[1]",
+          [
+            207
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_41",
+          "LO",
+          [
+            207
+          ]
+        ]
+      ],
+      "clusters": [
+        207
+      ]
+    },
+    "net42": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[2]",
+          [
+            208
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_42",
+          "LO",
+          [
+            208
+          ]
+        ]
+      ],
+      "clusters": [
+        208
+      ]
+    },
+    "net43": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[3]",
+          [
+            209
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_43",
+          "LO",
+          [
+            209
+          ]
+        ]
+      ],
+      "clusters": [
+        209
+      ]
+    },
+    "net44": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[4]",
+          [
+            210
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_44",
+          "LO",
+          [
+            210
+          ]
+        ]
+      ],
+      "clusters": [
+        210
+      ]
+    },
+    "net45": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[5]",
+          [
+            211
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_45",
+          "LO",
+          [
+            211
+          ]
+        ]
+      ],
+      "clusters": [
+        211
+      ]
+    },
+    "net46": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[6]",
+          [
+            212
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_46",
+          "LO",
+          [
+            212
+          ]
+        ]
+      ],
+      "clusters": [
+        212
+      ]
+    },
+    "net47": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[7]",
+          [
+            213
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_47",
+          "LO",
+          [
+            213
+          ]
+        ]
+      ],
+      "clusters": [
+        213
+      ]
+    },
+    "net48": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[8]",
+          [
+            214
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_48",
+          "LO",
+          [
+            214
+          ]
+        ]
+      ],
+      "clusters": [
+        214
+      ]
+    },
+    "net49": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[9]",
+          [
+            215
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_49",
+          "LO",
+          [
+            215
+          ]
+        ]
+      ],
+      "clusters": [
+        215
+      ]
+    },
+    "net5": {
+      "endpoints": [
+        [
+          "wire5",
+          "X",
+          [
+            136
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "ScanInDL",
+          [
+            136
+          ]
+        ]
+      ],
+      "clusters": [
+        136
+      ]
+    },
+    "net50": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[10]",
+          [
+            216
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_50",
+          "LO",
+          [
+            216
+          ]
+        ]
+      ],
+      "clusters": [
+        216
+      ]
+    },
+    "net51": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[11]",
+          [
+            217
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_51",
+          "LO",
+          [
+            217
+          ]
+        ]
+      ],
+      "clusters": [
+        217
+      ]
+    },
+    "net52": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[12]",
+          [
+            218
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_52",
+          "LO",
+          [
+            218
+          ]
+        ]
+      ],
+      "clusters": [
+        218
+      ]
+    },
+    "net53": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[13]",
+          [
+            219
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_53",
+          "LO",
+          [
+            219
+          ]
+        ]
+      ],
+      "clusters": [
+        219
+      ]
+    },
+    "net54": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[14]",
+          [
+            220
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_54",
+          "LO",
+          [
+            220
+          ]
+        ]
+      ],
+      "clusters": [
+        220
+      ]
+    },
+    "net55": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[15]",
+          [
+            221
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_55",
+          "LO",
+          [
+            221
+          ]
+        ]
+      ],
+      "clusters": [
+        221
+      ]
+    },
+    "net56": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[16]",
+          [
+            222
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_56",
+          "LO",
+          [
+            222
+          ]
+        ]
+      ],
+      "clusters": [
+        222
+      ]
+    },
+    "net57": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[17]",
+          [
+            223
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_57",
+          "LO",
+          [
+            223
+          ]
+        ]
+      ],
+      "clusters": [
+        223
+      ]
+    },
+    "net58": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[18]",
+          [
+            224
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_58",
+          "LO",
+          [
+            224
+          ]
+        ]
+      ],
+      "clusters": [
+        224
+      ]
+    },
+    "net59": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[19]",
+          [
+            225
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_59",
+          "LO",
+          [
+            225
+          ]
+        ]
+      ],
+      "clusters": [
+        225
+      ]
+    },
+    "net6": {
+      "endpoints": [
+        [
+          "wire6",
+          "X",
+          [
+            134
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "ScanInDR",
+          [
+            134
+          ]
+        ]
+      ],
+      "clusters": [
+        134
+      ]
+    },
+    "net60": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[20]",
+          [
+            226
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_60",
+          "LO",
+          [
+            226
+          ]
+        ]
+      ],
+      "clusters": [
+        226
+      ]
+    },
+    "net61": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[21]",
+          [
+            227
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_61",
+          "LO",
+          [
+            227
+          ]
+        ]
+      ],
+      "clusters": [
+        227
+      ]
+    },
+    "net62": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[22]",
+          [
+            228
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_62",
+          "LO",
+          [
+            228
+          ]
+        ]
+      ],
+      "clusters": [
+        228
+      ]
+    },
+    "net63": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[23]",
+          [
+            229
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_63",
+          "LO",
+          [
+            229
+          ]
+        ]
+      ],
+      "clusters": [
+        229
+      ]
+    },
+    "net64": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[24]",
+          [
+            230
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_64",
+          "LO",
+          [
+            230
+          ]
+        ]
+      ],
+      "clusters": [
+        230
+      ]
+    },
+    "net65": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[25]",
+          [
+            231
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_65",
+          "LO",
+          [
+            231
+          ]
+        ]
+      ],
+      "clusters": [
+        231
+      ]
+    },
+    "net66": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[26]",
+          [
+            232
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_66",
+          "LO",
+          [
+            232
+          ]
+        ]
+      ],
+      "clusters": [
+        232
+      ]
+    },
+    "net67": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[27]",
+          [
+            233
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_67",
+          "LO",
+          [
+            233
+          ]
+        ]
+      ],
+      "clusters": [
+        233
+      ]
+    },
+    "net68": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[28]",
+          [
+            234
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_68",
+          "LO",
+          [
+            234
+          ]
+        ]
+      ],
+      "clusters": [
+        234
+      ]
+    },
+    "net69": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[29]",
+          [
+            235
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_69",
+          "LO",
+          [
+            235
+          ]
+        ]
+      ],
+      "clusters": [
+        235
+      ]
+    },
+    "net7": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[0]",
+          [
+            161
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_7",
+          "LO",
+          [
+            161
+          ]
+        ]
+      ],
+      "clusters": [
+        161
+      ]
+    },
+    "net70": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[30]",
+          [
+            236
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_70",
+          "LO",
+          [
+            236
+          ]
+        ]
+      ],
+      "clusters": [
+        236
+      ]
+    },
+    "net71": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_dat_i[31]",
+          [
+            237
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_71",
+          "LO",
+          [
+            237
+          ]
+        ]
+      ],
+      "clusters": [
+        237
+      ]
+    },
+    "net72": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_sel_i[0]",
+          [
+            196
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_72",
+          "LO",
+          [
+            196
+          ]
+        ]
+      ],
+      "clusters": [
+        196
+      ]
+    },
+    "net73": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_sel_i[1]",
+          [
+            195
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_73",
+          "LO",
+          [
+            195
+          ]
+        ]
+      ],
+      "clusters": [
+        195
+      ]
+    },
+    "net74": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_sel_i[2]",
+          [
+            194
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_74",
+          "LO",
+          [
+            194
+          ]
+        ]
+      ],
+      "clusters": [
+        194
+      ]
+    },
+    "net75": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_sel_i[3]",
+          [
+            193
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_75",
+          "LO",
+          [
+            193
+          ]
+        ]
+      ],
+      "clusters": [
+        193
+      ]
+    },
+    "net76": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_stb_i",
+          [
+            198
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_76",
+          "LO",
+          [
+            198
+          ]
+        ]
+      ],
+      "clusters": [
+        198
+      ]
+    },
+    "net77": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_we_i",
+          [
+            199
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_77",
+          "LO",
+          [
+            199
+          ]
+        ]
+      ],
+      "clusters": [
+        199
+      ]
+    },
+    "net78": {
+      "endpoints": [
+        [
+          "wire7",
+          "X",
+          [
+            145
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "ScanInCC",
+          [
+            145
+          ]
+        ]
+      ],
+      "clusters": [
+        145
+      ]
+    },
+    "net8": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[1]",
+          [
+            162
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_8",
+          "LO",
+          [
+            162
+          ]
+        ]
+      ],
+      "clusters": [
+        162
+      ]
+    },
+    "net9": {
+      "endpoints": [
+        [
+          "mprj.u_wb_slave",
+          "wbs_adr_i[2]",
+          [
+            163
+          ]
+        ],
+        [
+          "mprj.u_wb_slave_9",
+          "LO",
+          [
+            163
+          ]
+        ]
+      ],
+      "clusters": [
+        163
+      ]
+    },
+    "vccd1": {
+      "endpoints": [
+        [
+          "PIN",
+          "vccd1",
+          [
+            122
+          ]
+        ],
+        [
+          "x2_tm_feed",
+          "VPWR",
+          [
+            122
+          ]
+        ],
+        [
+          "mprj.u_wb_slave",
+          "VDDC1",
+          [
+            122
+          ]
+        ]
+      ],
+      "clusters": [
+        122
+      ]
+    },
     "vccd2": {
       "endpoints": [
         [
           "PIN",
           "vccd2",
           [
-            1076
+            403
           ]
         ],
         [
           "mprj.u_wb_slave",
           "VDDC2",
           [
-            1076
+            403
           ]
         ]
       ],
       "clusters": [
-        1076
+        403
       ]
     },
     "vdda": {
@@ -2130,19 +2130,19 @@
           "PIN",
           "vdda",
           [
-            34
+            11
           ]
         ],
         [
           "mprj.u_wb_slave",
           "VDDA1",
           [
-            34
+            11
           ]
         ]
       ],
       "clusters": [
-        34
+        11
       ]
     },
     "vdda1": {
@@ -2151,19 +2151,19 @@
           "PIN",
           "vdda1",
           [
-            485
+            123
           ]
         ],
         [
           "mprj.u_wb_slave",
           "VDDA2",
           [
-            485
+            123
           ]
         ]
       ],
       "clusters": [
-        485
+        123
       ]
     },
     "vssd1": {
@@ -2172,26 +2172,26 @@
           "PIN",
           "vssd1",
           [
-            72
+            22
           ]
         ],
         [
           "x2_tm_feed",
           "VGND",
           [
-            72
+            22
           ]
         ],
         [
           "mprj.u_wb_slave",
           "VSS",
           [
-            72
+            22
           ]
         ]
       ],
       "clusters": [
-        72
+        22
       ]
     },
     "x2_tm_feed_out": {
@@ -2200,19 +2200,19 @@
           "mprj.u_wb_slave",
           "TM",
           [
-            538
+            150
           ]
         ],
         [
           "x2_tm_feed",
           "X",
           [
-            538
+            150
           ]
         ]
       ],
       "clusters": [
-        538
+        150
       ]
     }
   }

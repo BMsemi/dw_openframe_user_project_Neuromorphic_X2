@@ -1,0 +1,166 @@
+
+Magic 8.3 revision 489 - Compiled on Thu Aug 22 13:45:15 UTC 2024.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Loading "/nix/store/iah2c26wzpgdvqc1jv2xxg55xq5km74d-python3-3.11.9-env/lib/python3.11/site-packages/librelane/scripts/magic/wrapper.tcl" from command line.
+Warning: Calma reading is not undoable!  I hope that's OK.
+Library written using GDS-II Release 6.0
+Library name: LIB
+Reading "VIA_M1M2_PR".
+Reading "VIA_L1M1_PR_MR".
+Reading "VIA_via2_3_3200_480_1_10_320_320".
+Reading "VIA_via3_4_3200_480_1_8_400_400".
+Reading "VIA_via4_5_3200_480_1_8_400_400".
+Reading "VIA_via2_3_4000_480_1_12_320_320".
+Reading "VIA_via3_4_4000_480_1_10_400_400".
+Reading "VIA_via4_5_4000_480_1_10_400_400".
+Reading "VIA_via2_3_20000_480_1_62_320_320".
+Reading "VIA_via3_4_20000_480_1_50_400_400".
+Reading "VIA_via4_5_20000_480_1_50_400_400".
+Reading "VIA_via5_6_3200_3200_2_2_1600_1600".
+Reading "VIA_via5_6_3200_20000_12_2_1600_1600".
+Reading "VIA_via5_6_20000_3200_2_12_1600_1600".
+Reading "VIA_via5_6_20000_20000_12_12_1600_1600".
+Reading "VIA_via5_6_3100_3200_2_2_1600_1600".
+Reading "VIA_M2M3_PR".
+Reading "VIA_M3M4_PR".
+Reading "VIA_M4M5_PR".
+Reading "sky130_fd_sc_hd__buf_8".
+Reading "sky130_fd_sc_hd__conb_1".
+Reading "Neuromorphic_X2_wb".
+Reading "sky130_fd_sc_hd__buf_12".
+Reading "dw_vssd1_connection".
+Reading "dw_vccd1_connection".
+Reading "sky130_fd_sc_hd__clkbuf_16".
+Reading "sky130_fd_sc_hd__tapvpwrvgnd_1".
+Reading "sky130_fd_sc_hd__diode_2".
+Reading "double_wide_openframe_project_wrapper".
+    5000 uses
+    10000 uses
+    15000 uses
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1814392): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1814666): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1814832): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1814904): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1815488): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1815596): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1815762): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1815834): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1816202): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1816332): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1816404): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1816476): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1816664): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1816700): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1816772): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1816844): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1816880): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1816916): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1816952): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1817024): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1817060): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1817132): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1817168): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1817204): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1817976): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1818012): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1818048): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1818812): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1819396): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1819684): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1819720): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1819828): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1826502): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1826776): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1826920): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1826956): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1826992): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1827028): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1827100): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1827136): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1827172): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1827208): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1827244): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1827280): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1827316): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1827352): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1827496): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1827698): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1827734): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1827842): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1827994): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1828030): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1828066): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1828210): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1828246): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 1828282): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+    20000 uses
+    25000 uses
+    30000 uses
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 2705568): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 2706276): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 2706406): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 2706442): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 2706572): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 2706608): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 2706644): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 2707004): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+    35000 uses
+    40000 uses
+    45000 uses
+    50000 uses
+    55000 uses
+    60000 uses
+    65000 uses
+    70000 uses
+    75000 uses
+    80000 uses
+    85000 uses
+    90000 uses
+    95000 uses
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6143704): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6144670): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6144980): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6145124): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6145232): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6145268): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6145304): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6145506): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6145650): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6145722): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6145758): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6145794): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6146270): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6146342): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6146414): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6146522): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6146810): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6147026): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6147098): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6147170): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6147206): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6147242): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6147278): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+Error while reading cell "double_wide_openframe_project_wrapper" (byte position 6147314): Warning: cell "VIA_M4M5_PR" placed on top of itself.  Ignoring the extra one.
+    100000 uses
+    105000 uses
+    110000 uses
+[INFO] Loading double_wide_openframe_project_wrapper
+
+DRC style is now "drc(full)"
+Loading DRC CIF style.
+No errors found.
+[INFO] COUNT: 0
+[INFO] Should be divided by 3 or 4
+[INFO] DRC Checking DONE (/design/openlane/double_wide_openframe_project_wrapper/runs/X2NF3/16-magic-drc/reports/drc_violations.magic.rpt)
+[INFO] Saving mag view with DRC errors (/design/openlane/double_wide_openframe_project_wrapper/runs/X2NF3/16-magic-drc/views/double_wide_openframe_project_wrapper.drc.mag)
+[INFO] Saved

@@ -22,8 +22,8 @@ if [[ ${1:-} != --inside ]]; then
     exec docker run --rm -u "$(id -u):$(id -g)" \
         -v "$root:/design" -v "$runs:/design/$cfg/runs" -v "$pdk:/pdk:ro" \
         -e HOME=/tmp -e PDK_ROOT=/pdk -e PDK=sky130A -e PYTHONUNBUFFERED=1 \
-        -e X2_COMPACT_DRC="${X2_COMPACT_DRC:-1}" \
-        -e X2_TILE_MCON="${X2_TILE_MCON:-0}" -e X2_JOBS="${X2_JOBS:-4}" -w /design "$image" bash run_double_openframe_flow.sh --inside "$@"
+        -e X2_COMPACT_DRC="${X2_COMPACT_DRC:-0}" \
+        -e X2_TILE_MCON="${X2_TILE_MCON:-0}" -e X2_JOBS="${X2_JOBS:-1}" -w /design "$image" bash run_double_openframe_flow.sh --inside "$@"
 fi
 shift
 mode=${1:-harden}
@@ -38,9 +38,9 @@ gate_check() {
     local run=$root/$cfg/runs/$tag
     local netlist="$run/final/nl/$design.nl.v"
     if [[ ! -s "$netlist" ]]; then
-        local candidates=("$run"/*-openroad-fillinsertion/"$design.nl.v")
+        local candidates=("$run"/*-openroad-detailedrouting/"$design.nl.v")
         [[ ${#candidates[@]} == 1 && -s ${candidates[0]} ]] || {
-            echo "Missing final or filled netlist for $tag" >&2
+            echo "Missing final or routed netlist for $tag" >&2
             return 1
         }
         netlist=${candidates[0]}
@@ -61,7 +61,7 @@ for path in "runs/$pre" "$fixed" "runs/$tree" "runs/$global" "runs/$tag"; do
     [[ ! -e "$path" ]] || { echo "Choose a new run tag. $path already exists." >&2; exit 2; }
 done
 mkdir -p "$fixed"
-lane=(python3 -B "$root/verification/x2_librelane.py" --manual-pdk --pdk-root /pdk -p sky130A -j "${X2_JOBS:-4}" --condensed)
+lane=(python3 -B "$root/verification/x2_librelane.py" --manual-pdk --pdk-root /pdk -p sky130A -j "${X2_JOBS:-1}" --condensed)
 "${lane[@]}" --run-tag "$pre" --to Odb.ApplyDEFTemplate config.json 2>&1 | tee "$fixed/pre.log"
 state=(runs/"$pre"/*-odb-applydeftemplate/state_out.json)
 [[ ${#state[@]} == 1 && -s ${state[0]} ]]
@@ -69,7 +69,7 @@ openroad -exit -python x2_seed.py "${state[0]}" "$fixed" 2>&1 | tee "$fixed/seed
 grep -qx X2_ROUTE_COMPLETE "$fixed/seed.log"
 python3 -B "$root/verification/estimate_x2_resistance.py" "$fixed/x2_routes.json" "$fixed/x2_resistance.json"
 python3 -B "$root/verification/compare_x2_taps.py" "$fixed/x2_routes.json" "$fixed/X2_tap_comparison.csv"
-if [[ ${X2_TILE_MCON:-0} == 1 || ${X2_COMPACT_DRC:-1} == 1 ]]; then
+if [[ ${X2_TILE_MCON:-0} == 1 || ${X2_COMPACT_DRC:-0} == 1 ]]; then
     deck="$PWD/$fixed/sky130A_mcon_tiles.drc"
     python3 -B "$root/verification/prepare_mcon_tiles.py" /pdk/sky130A/libs.tech/klayout/drc/sky130A_mr.drc "$deck"
     lane+=(-c "KLAYOUT_DRC_RUNSET=$deck")
@@ -84,6 +84,9 @@ grep -qx X2_DIGITAL_COMPLETE "$fixed/digital.log"
     --to OpenROAD.STAMidPNR-3 --run-tag "$global" config.json 2>&1 | tee "$fixed/grt.log"
 grt=(runs/"$global"/*-openroad-stamidpnr-3/state_out.json)
 [[ ${#grt[@]} == 1 && -s ${grt[0]} ]]
+openroad -exit -python x2_local_taps.py "${grt[0]}" "$fixed/wellties" 2>&1 | tee "$fixed/wellties.log"
+grep -qx X2_TAPS_COMPLETE "$fixed/wellties.log"
+grt=("$fixed/wellties/state.json")
 status=0
 "${lane[@]}" --from OpenROAD.DetailedRouting --with-initial-state "${grt[0]}" \
     --run-tag "$tag" config.json 2>&1 | tee "$fixed/routing.log" || status=$?
@@ -121,7 +124,7 @@ if [[ ${#odb[@]} == 1 && -s ${odb[0]} ]]; then
         | openroad -exit /dev/stdin 2>&1 | tee "$fixed/abstract.log" || status=1
     [[ -s "$fixed/$design.lef" ]] || status=1
 else
-    echo "Missing or ambiguous filled database" >&2
+    echo "Missing or ambiguous routed database" >&2
     status=1
 fi
 python3 -B "$root/verification/check_x2_metrics.py" runs/"$tag"/*-openroad-stapostpnr/state_out.json \

@@ -4,17 +4,17 @@ This program is licensed under the BSD-3 license. See the LICENSE file for detai
 Components of this program may be licensed under more restrictive licenses which must be honored.
 [WARNING ORD-0039] .openroad ignored with -python
 Split 0 overloaded clock leaves
-Buffered 1 loads on net1 at (3158405, 482000)
+Buffered 1 loads on net2 at (3158405, 482000)
 Placing mprj.u_macro_rst_buf near 2714000 481440 nm before legalization
-Placing wire5 near 1640360 315520 nm before legalization
-Placing wire3 near 3916440 315520 nm before legalization
+Placing wire6 near 1640360 315520 nm before legalization
+Placing wire4 near 3916440 315520 nm before legalization
 Placement Analysis
 ---------------------------------
 total displacement          0.6 u
 average displacement        0.0 u
 max displacement            0.6 u
-original HPWL          121065.7 u
-legalized HPWL         121601.4 u
+original HPWL           73323.7 u
+legalized HPWL          73415.5 u
 delta HPWL                    0 %
 
 detailed_placement 0 

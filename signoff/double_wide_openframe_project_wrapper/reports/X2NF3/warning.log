@@ -1,0 +1,68 @@
+[STA-1140] /design/lib/Neuromorphic_X2_wb.lib line 1, library Neuromorphic_X2_wb already exists.
+[DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+[DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_one[35].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_one[36].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_one[37].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_one[38].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_one[39].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_one[40].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_one[41].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_one[42].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_one[43].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_one[44].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_one[45].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_one[46].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_one[47].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_one[48].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_zero[35].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_zero[36].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_zero[37].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_zero[38].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_zero[39].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_zero[40].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_zero[41].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_zero[42].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_zero[43].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_zero[44].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_zero[45].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_zero[46].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_zero[47].
+[DRT-0422] No routing tracks pass through the center of Term gpio_loopback_zero[48].
+[STA-1140] /design/lib/Neuromorphic_X2_wb.lib line 1, library Neuromorphic_X2_wb already exists.
+Threshold for Threshold-surpassing long wires is not set. The checker will be skipped.
+No libs found for macro dw_vccd1_connection at corner nom_tt_025C_1v80. The module will be black-boxed.
+No libs found for macro dw_vssd1_connection at corner nom_tt_025C_1v80. The module will be black-boxed.
+Netlists found for macro Neuromorphic_X2_wb, but no parasitics extraction found at corner nom_tt_025C_1v80. The netlist cannot be used for timing on this module.
+No libs found for macro dw_vccd1_connection at corner nom_ss_100C_1v60. The module will be black-boxed.
+No libs found for macro dw_vssd1_connection at corner nom_ss_100C_1v60. The module will be black-boxed.
+Netlists found for macro Neuromorphic_X2_wb, but no parasitics extraction found at corner nom_ss_100C_1v60. The netlist cannot be used for timing on this module.
+No libs found for macro dw_vccd1_connection at corner nom_ff_n40C_1v95. The module will be black-boxed.
+No libs found for macro dw_vssd1_connection at corner nom_ff_n40C_1v95. The module will be black-boxed.
+Netlists found for macro Neuromorphic_X2_wb, but no parasitics extraction found at corner nom_ff_n40C_1v95. The netlist cannot be used for timing on this module.
+No libs found for macro dw_vccd1_connection at corner min_tt_025C_1v80. The module will be black-boxed.
+No libs found for macro dw_vssd1_connection at corner min_tt_025C_1v80. The module will be black-boxed.
+Netlists found for macro Neuromorphic_X2_wb, but no parasitics extraction found at corner min_tt_025C_1v80. The netlist cannot be used for timing on this module.
+No libs found for macro dw_vccd1_connection at corner min_ss_100C_1v60. The module will be black-boxed.
+No libs found for macro dw_vssd1_connection at corner min_ss_100C_1v60. The module will be black-boxed.
+Netlists found for macro Neuromorphic_X2_wb, but no parasitics extraction found at corner min_ss_100C_1v60. The netlist cannot be used for timing on this module.
+No libs found for macro dw_vccd1_connection at corner min_ff_n40C_1v95. The module will be black-boxed.
+No libs found for macro dw_vssd1_connection at corner min_ff_n40C_1v95. The module will be black-boxed.
+Netlists found for macro Neuromorphic_X2_wb, but no parasitics extraction found at corner min_ff_n40C_1v95. The netlist cannot be used for timing on this module.
+No libs found for macro dw_vccd1_connection at corner max_tt_025C_1v80. The module will be black-boxed.
+No libs found for macro dw_vssd1_connection at corner max_tt_025C_1v80. The module will be black-boxed.
+Netlists found for macro Neuromorphic_X2_wb, but no parasitics extraction found at corner max_tt_025C_1v80. The netlist cannot be used for timing on this module.
+No libs found for macro dw_vccd1_connection at corner max_ss_100C_1v60. The module will be black-boxed.
+No libs found for macro dw_vssd1_connection at corner max_ss_100C_1v60. The module will be black-boxed.
+Netlists found for macro Neuromorphic_X2_wb, but no parasitics extraction found at corner max_ss_100C_1v60. The netlist cannot be used for timing on this module.
+No libs found for macro dw_vccd1_connection at corner max_ff_n40C_1v95. The module will be black-boxed.
+No libs found for macro dw_vssd1_connection at corner max_ff_n40C_1v95. The module will be black-boxed.
+Netlists found for macro Neuromorphic_X2_wb, but no parasitics extraction found at corner max_ff_n40C_1v95. The netlist cannot be used for timing on this module.

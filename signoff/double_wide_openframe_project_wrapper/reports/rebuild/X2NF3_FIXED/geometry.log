@@ -1,0 +1,18 @@
+OBS checked across whole wrapper. Omitting only filler, tap and decap interiors below via1 during connectivity extraction.
+PASS Iref           pads [40, 41]  8/8 macro shapes  cuts {'via3': 408, 'via4': 30}
+PASS Vcomp          pads [42, 43]  8/8 macro shapes  cuts {'via3': 408, 'via4': 30}
+PASS Vbias          pads [37, 39]  8/8 macro shapes  cuts {'via3': 408, 'via4': 30}
+PASS Bias_comp2     pads [44, 45]  4/4 macro shapes  cuts {'via3': 216, 'via4': 30}
+PASS dc_bias        pads [46, 47]  4/4 macro shapes  cuts {'via3': 216, 'via4': 30}
+PASS Vcc_read       pads [19, 28]  6/6 macro shapes  cuts {'via2': 6, 'via3': 24, 'via4': 204}
+PASS Vcc_set        pads [30, 34]  6/6 macro shapes  cuts {'via2': 6, 'via3': 24, 'via4': 204}
+PASS Vcc_wl_read    pads [20, 27]  2/2 macro shapes  cuts {'via2': 6, 'via3': 24, 'via4': 108}
+PASS Vcc_wl_reset   pads [31, 33]  2/2 macro shapes  cuts {'via2': 6, 'via3': 24, 'via4': 108}
+PASS Vcc_wl_set     pads [24, 26]  2/2 macro shapes  cuts {'via2': 6, 'via3': 24, 'via4': 108}
+PASS VCC_SNEAK      pads [18, 29]  6/6 macro shapes  cuts {'via2': 14, 'via3': 98, 'via4': 208}
+VDDC1 to vccd1: 122/122 supply shapes
+VDDC2 to vccd2: 40/40 supply shapes
+VDDA1 to vdda: 61/61 supply shapes
+VDDA2 to vdda1: 6/6 supply shapes
+VSS to vssd1: 241/241 supply shapes
+PASS wrapper GDS, 56/56 analog shapes connected, 0 issue(s)

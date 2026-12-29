@@ -5,7 +5,7 @@ Components of this program may be licensed under more restrictive licenses which
 [WARNING ORD-0039] .openroad ignored with -python
 GEN1 placement (1350000, 600000)
 Inward access 1234
-Moved 67 peripheral endcap/tap cells 10 sites west
+Moved 0 peripheral endcap/tap cells 10 sites west
 X2 pad pair Vcc_read analog_io[19] + analog_io[28] on analog_io[19]
 X2 pad pair Vcc_set analog_io[30] + analog_io[34] on analog_io[30]
 X2 pad pair VCC_SNEAK analog_io[18] + analog_io[29] on analog_io[18]
