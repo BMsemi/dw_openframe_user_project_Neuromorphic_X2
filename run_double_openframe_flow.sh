@@ -6,6 +6,7 @@ design=double_wide_openframe_project_wrapper
 cfg="openlane/$design"
 cd "$root"
 if [[ ${1:-} != --inside ]]; then
+    python3 -B scripts/fetch_x2.py --ensure
     image=${X2_IMAGE:-ghcr.io/librelane/librelane:2.4.6}
     revision=${PDK_COMMIT:-0fe599b2afb6708d281543108caf8310912f54af}
     pdk=${PDK_ROOT:-$HOME/.ciel}

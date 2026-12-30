@@ -14,7 +14,7 @@ The [wrapper RTL](../verilog/rtl/double_wide_openframe_project_wrapper.v) and [m
 | `VDDC1` | `vccd1` | 1.80 V | Also powers the wrapper logic. |
 | `VDDC2` | `vccd2` | 1.80 V | Separate digital rail. The IP also calls this terminal `VCCD2`. |
 
-The [GEN1 specification](https://github.com/Baavanes/Neuromorphic_X2/blob/d674a4ac561ba488565240e0f75c6c9d33094e07/README.md#clock-reset-and-bias-connections) gives a ±50 mV tolerance relative to nominal, referenced to `VSS`. Budget source error, pad and wire drops, and return-path voltage together. Absolute maximum ratings and powered-off limits need separate confirmation.
+The [GEN1 specification](https://github.com/BMsemi/Neuromorphic_X2/blob/ef0584ed14407d0f6971defa0ff5fd92004d1a8a/README.md#clock-reset-and-bias-connections) gives a ±50 mV tolerance relative to nominal, referenced to `VSS`. Budget source error, pad and wire drops, and return-path voltage together. Absolute maximum ratings and powered-off limits need separate confirmation.
 
 ## Bias sequence and bond plan
 

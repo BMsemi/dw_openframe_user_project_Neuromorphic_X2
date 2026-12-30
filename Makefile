@@ -1,7 +1,13 @@
-.PHONY: harden verify verify-gl
+.PHONY: harden verify verify-gl fetch-ip check-ip
 TAG ?= X2_$(shell date -u +%Y%m%d_%H%M%S)
 harden:
 	bash run_double_openframe_flow.sh harden "$(TAG)"
+
+fetch-ip:
+	python3 -B scripts/fetch_x2.py
+
+check-ip:
+	python3 -B scripts/fetch_x2.py --check
 
 verify:
 	bash run_double_openframe_flow.sh test

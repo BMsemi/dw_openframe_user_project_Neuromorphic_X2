@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Use a Linux host with Bash, Docker and the SKY130A installation under `PDK_ROOT`. The tested setup uses `ghcr.io/librelane/librelane:2.4.6` and the Ciel revision `0fe599b2afb6708d281543108caf8310912f54af`. The runner accepts a PDK parent containing `sky130A/libs.tech` or a Ciel cache containing `ciel/sky130/versions/<revision>`. Allow several GB for run directories and enough RAM or swap for global routing, extraction and DRC. The standalone build has 87 signal, tie and diode instances plus 66 local well contacts.
+Use a Linux host with Bash, Make, Python 3, Git, Docker and the SKY130A installation under `PDK_ROOT`. The tested setup uses `ghcr.io/librelane/librelane:2.4.6` and the Ciel revision `0fe599b2afb6708d281543108caf8310912f54af`. The runner accepts a PDK parent containing `sky130A/libs.tech` or a Ciel cache containing `ciel/sky130/versions/<revision>`. Allow several GB for run directories and enough RAM or swap for global routing, extraction and DRC. The standalone build has 87 signal, tie and diode instances plus 66 local well contacts.
 
 ```bash
 export PDK_ROOT="$HOME/.ciel"
@@ -14,7 +14,7 @@ make verify-gl TAG=X2_run01
 
 Choose a new tag for each build. To place the runs outside the checkout, export `X2_RUNS_DIR` to an absolute path writable by your user. Running `bash run_double_openframe_flow.sh harden X2_run01` is equivalent to the hardening target.
 
-The [configuration](../openlane/double_wide_openframe_project_wrapper/config.json) uses ChipFoundry's LibreLane Classic flow. Calling the configuration on its own omits the custom physical stages needed by this design. The build uses [these pinned inputs](inputs.json). Check the SHA-256 values before substituting views. The behavioral file supplies simulation only. The Verilog stub defines the macro for synthesis.
+The [configuration](../openlane/double_wide_openframe_project_wrapper/config.json) uses ChipFoundry's LibreLane Classic flow. Calling the configuration on its own omits the custom physical stages needed by this design. The build sources X2 from [BMsemi/Neuromorphic_X2](https://github.com/BMsemi/Neuromorphic_X2) at the commit in [inputs.json](inputs.json). The runner verifies all five SHA-256 checksums and retrieves missing files before starting Docker. Use `make check-ip` for an offline check or `make fetch-ip` to replace the five local copies from GitHub. The fetch reads `hdl/NEUROMORPHIC_X2_stub.v` into `verilog/gl/Neuromorphic_X2_wb.v` and maps `hdl/beh_model/` to `verilog/beh_model/`. The three physical views keep their upstream paths. The behavioral file supplies simulation only. The Verilog stub defines the macro for synthesis.
 
 ## Implementation stages
 

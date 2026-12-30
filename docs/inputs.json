@@ -1,6 +1,6 @@
 {
   "template": "chipfoundry/dw_openframe_user_project@0e391a4e92e18fe1072d5cf8be33d04341287d36",
-  "ip": "Baavanes/Neuromorphic_X2@d674a4ac561ba488565240e0f75c6c9d33094e07",
+  "ip": "BMsemi/Neuromorphic_X2@ef0584ed14407d0f6971defa0ff5fd92004d1a8a",
   "views": {
     "gds/Neuromorphic_X2_wb.gds": {
       "upstream": "gds/Neuromorphic_X2_wb.gds",
@@ -17,6 +17,10 @@
     "verilog/beh_model/Neuromorphic_X2_wb_beh.v": {
       "upstream": "hdl/beh_model/Neuromorphic_X2_wb_beh.v",
       "sha256": "8d438b7fd7cbe4b2c61174763e88f1c6f0fda94e6232c8d5b6821f568ae047c4"
+    },
+    "verilog/gl/Neuromorphic_X2_wb.v": {
+      "upstream": "hdl/NEUROMORPHIC_X2_stub.v",
+      "sha256": "96f788168b6b428cf24c6a197d8d34066c9561f52c40b3d0eb1cbc2f65c47cac"
     }
   },
   "wrapping_reference": "Baavanes/sky130-reram-fpga@a6075b73201a99774b70ba514738c18539344885",

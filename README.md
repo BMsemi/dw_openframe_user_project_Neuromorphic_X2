@@ -23,6 +23,7 @@ Use Git, Python 3 and Icarus Verilog (`iverilog` and `vvp`). This check runs wit
 ```bash
 git clone https://github.com/BMsemi/dw_openframe_user_project_Neuromorphic_X2.git
 cd dw_openframe_user_project_Neuromorphic_X2
+python3 -B scripts/fetch_x2.py --check
 python3 -B verification/test_x2_wrapper.py verilog/beh_model/Neuromorphic_X2_wb_beh.v
 ```
 
@@ -55,7 +56,7 @@ First reproduce the standalone build on a clean branch. Use the [wrapper RTL](ve
 
 Use address `0x30000004` and enable all four byte lanes (`wbs_sel_i = 4'hF`). Set `wbs_we_i` for writes and clear it for reads. Hold `wbs_cyc_i` and `wbs_stb_i` high with the request stable until `wbs_ack_o`, then release both before the next transfer. Sample read data on acknowledgment. A wrong address or partial byte select receives no ACK in the GEN1 model. A write ACK indicates FIFO acceptance. Command completion can come later.
 
-The [behavioral model](verilog/beh_model/Neuromorphic_X2_wb_beh.v) accepts the first three writes after reset as configuration words. See the [GEN1 register and startup guide](https://github.com/Baavanes/Neuromorphic_X2/blob/d674a4ac561ba488565240e0f75c6c9d33094e07/README.md#wishbone-access-and-startup) for the configuration words and command format.
+The [behavioral model](verilog/beh_model/Neuromorphic_X2_wb_beh.v) accepts the first three writes after reset as configuration words. See BMsemi's [configuration words](https://github.com/BMsemi/Neuromorphic_X2/blob/ef0584ed14407d0f6971defa0ff5fd92004d1a8a/hdl/beh_model/README.md#configuration) and [command format](https://github.com/BMsemi/Neuromorphic_X2/blob/ef0584ed14407d0f6971defa0ff5fd92004d1a8a/hdl/beh_model/README.md#command-format).
 
 ## GPIO assignments
 
@@ -100,13 +101,13 @@ Open [docs/X2_analog_map.html](docs/X2_analog_map.html) locally in a browser to 
 | Item | Required before hardware release |
 |---|---|
 | Analog rail voltages | The [frame specification](https://github.com/chipfoundry/dw_openframe_user_project/blob/0e391a4e92e18fe1072d5cf8be33d04341287d36/docs/double_wide.md#power) describes `vdda` and `vdda1` as 3.3 V domains. They feed X2 `VDDA1` and `VDDA2`, specified at 3.00 V and 1.80 V respectively. Obtain approval for the pad supplies and logic thresholds at the required levels, or revise the mapping and rerun verification. |
-| Pad and ESD limits | Verify the 2.00 V `VCC_SNEAK` input on GPIOs 18/29 against the proposed 1.80 V `vdda1` domain. Confirm clamp behavior, powered-off limits, sequencing, reference grounds and allowable pin voltages for every bias. Follow the [GEN1 requirements](https://github.com/Baavanes/Neuromorphic_X2/blob/d674a4ac561ba488565240e0f75c6c9d33094e07/README.md#clock-reset-and-bias-connections). |
+| Pad and ESD limits | Verify the 2.00 V `VCC_SNEAK` input on GPIOs 18/29 against the proposed 1.80 V `vdda1` domain. Confirm clamp behavior, powered-off limits, sequencing, reference grounds and allowable pin voltages for every bias. Follow the [GEN1 requirements](https://github.com/BMsemi/Neuromorphic_X2/blob/ef0584ed14407d0f6971defa0ff5fd92004d1a8a/README.md#clock-reset-and-bias-connections). |
 | Current and reliability | Supply DC and pulse loads, allowed voltage drop, package and bond models, pad ratings and thermal corners. Check current sharing, IR drop and electromigration through both bonds, the narrow pad exits, shared buses, vias and return paths. The [resistance estimates](signoff/double_wide_openframe_project_wrapper/X2_analog_pairs.csv) assume equal source voltages and a 1 mA load. They establish neither a current rating nor equal sharing. |
 | Timing and implementation | Add actual clock and I/O constraints and characterized X2 corners. Check setup, hold, reset release, clock crossings, antenna, tap spacing, decap needs and density after placement. Use production macro views for device-level verification and repeat full-frame DRC, LVS, extraction and the applicable ChipFoundry precheck. |
 
 ## Build the wrapper
 
-Use Linux, Bash, Make, Docker and an installed SKY130A PDK. The [flow guide](docs/flow.md) lists the pinned PDK revision and resource requirements. Use the Make targets below to run LibreLane 2.4.6. Running `config.json` alone skips the custom analog and power routing steps.
+Use Linux, Bash, Make, Python 3, Git, Docker and an installed SKY130A PDK. The [flow guide](docs/flow.md) lists the pinned PDK revision and resource requirements. Use the Make targets below to run LibreLane 2.4.6. Running `config.json` alone skips the custom analog and power routing steps.
 
 From the repository root, set `PDK_ROOT` to your Ciel cache or the directory containing `sky130A/`. Even `make verify` checks for the PDK. Running `make` without a target starts hardening.
 
@@ -138,12 +139,20 @@ Run `make check-views` to verify the [checksums](signoff/views.json). Run `make 
 
 ## Design inputs and sources
 
-The [input manifest](docs/inputs.json) records revisions and checksums. Use the [X2 GDS](gds/Neuromorphic_X2_wb.gds), [LEF](lef/Neuromorphic_X2_wb.lef), [Liberty file](lib/Neuromorphic_X2_wb.lib) and [Verilog stub](verilog/gl/Neuromorphic_X2_wb.v) for physical integration. Use the [behavioral model](verilog/beh_model/Neuromorphic_X2_wb_beh.v) for simulation.
+The wrapper includes five files from [BMsemi/Neuromorphic_X2](https://github.com/BMsemi/Neuromorphic_X2). The [input manifest](docs/inputs.json) pins the source commit, upstream paths and SHA-256 checksums. From the wrapper root, use `make check-ip` to verify local copies offline. To download the pinned files again, run the following command. It replaces local edits to those five files.
+
+```bash
+make fetch-ip
+```
+
+The [flow runner](run_double_openframe_flow.sh) checks the X2 files before starting Docker. It fetches missing files and stops on local checksum mismatches. A complete checkout can use the packaged IP offline.
+
+Use the [X2 GDS](gds/Neuromorphic_X2_wb.gds), [LEF](lef/Neuromorphic_X2_wb.lef), [Liberty file](lib/Neuromorphic_X2_wb.lib) and [Verilog stub](verilog/gl/Neuromorphic_X2_wb.v) for physical integration. Use the [behavioral model](verilog/beh_model/Neuromorphic_X2_wb_beh.v) for simulation.
 
 | Source | Role |
 |---|---|
 | [ChipFoundry user project](https://github.com/chipfoundry/dw_openframe_user_project/tree/0e391a4e92e18fe1072d5cf8be33d04341287d36) | Base repository, dimensions, ports, pin template and primary power grid |
-| [Neuromorphic X2](https://github.com/Baavanes/Neuromorphic_X2/tree/d674a4ac561ba488565240e0f75c6c9d33094e07) | GEN1 GDS, LEF, Liberty and Wishbone behavioral model |
+| [Neuromorphic X2](https://github.com/BMsemi/Neuromorphic_X2/tree/ef0584ed14407d0f6971defa0ff5fd92004d1a8a) | GEN1 GDS, LEF, Liberty, Verilog stub and Wishbone behavioral model |
 | [December tapeout](https://github.com/Baavanes/sky130-reram-fpga/tree/a6075b73201a99774b70ba514738c18539344885) | Analog launch widths, via arrays and power connection reference |
 | [Double-Wide frame](https://github.com/chipfoundry/double_wide_openframe/tree/c7d2880c0abd5d2a2f52a8a071e61217ab30f884) | External harness for assembly verification |
 
