@@ -107,38 +107,74 @@ Open [docs/X2_analog_map.html](docs/X2_analog_map.html) locally in a browser to 
 
 ## Build the wrapper
 
-Use the [ChipFoundry Double-Wide template](https://github.com/chipfoundry/dw_openframe_user_project/tree/0e391a4e92e18fe1072d5cf8be33d04341287d36) on Linux with Git, Bash, Python 3 and pip, Docker for setup, simulation and precheck, and Nix for hardening. Install the CLI in an active Python virtual environment. X2 is a pre-hardened macro. Only the wrapper needs hardening.
+Follow the [ChipFoundry Double-Wide quick start](https://github.com/chipfoundry/dw_openframe_user_project/blob/0e391a4e92e18fe1072d5cf8be33d04341287d36/README.md#quick-start) with the X2-specific steps below. Use Linux, Git, Bash, Python 3 with pip, Docker for setup, simulation and precheck, and Nix for hardening. Run each step in the same shell and stop if a command fails.
+
+### 1. Clone the project and install the ChipFoundry CLI
+
+Use an active Python virtual environment. If you already cloned the project for the RTL check, start in its root directory and skip the first two commands.
 
 ```bash
 git clone https://github.com/BMsemi/dw_openframe_user_project_Neuromorphic_X2.git
 cd dw_openframe_user_project_Neuromorphic_X2
 python3 -m pip install chipfoundry-cli
-cf init
-cf setup
 ```
 
-Choose `double_wide` at the `cf init` prompt. Run the following from the project root in Bash. Repeat the `PYTHONPATH` export in each new shell.
+### 2. Initialize the Double-Wide project
+
+Choose `double_wide` when prompted for the project type.
 
 ```bash
-python3 -B scripts/fetch_x2.py --ensure
-export PYTHONPATH="$PWD/openlane${PYTHONPATH:+:$PYTHONPATH}"
-design=double_wide_openframe_project_wrapper
-tag="X2_$(date -u +%Y%m%d_%H%M%S)"
-
-cf harden --list
-cf harden "$design" --list-from-steps
-cf verify --list
-
-# Continue after confirming all five X2 steps are listed.
-cf verify --all &&
-    cf harden "$design" --use-nix --tag "$tag" &&
-    cf verify --all --sim gl &&
-    cf precheck
+cf init
 ```
 
-**Check the step list before hardening.** It must include `X2.CheckInputs`, `X2.Seed`, `X2.Digital`, `X2.LocalTaps` and `X2.Verify`. The [LibreLane plugin](openlane/librelane_plugin_x2.py) adds those steps to Classic in the [wrapper config](openlane/double_wide_openframe_project_wrapper/config.json). Keep the plugin on `PYTHONPATH` so the flow can join the pad pairs, connect supplies and verify the layout. See the [flow guide](docs/flow.md) for prerequisites, expected results and troubleshooting.
+### 3. Set up the frame and verify the X2 files
 
-Each build needs a fresh tag. ChipFoundry exports the new wrapper to `gds/double_wide_openframe_project_wrapper.gds` and writes reports under `signoff/double_wide_openframe_project_wrapper/`. Inspect the tagged run in `openlane/double_wide_openframe_project_wrapper/runs/$tag/`. The [assembly check](docs/flow.md#verification-and-artifacts) is a separate step.
+```bash
+cf setup
+python3 -B scripts/fetch_x2.py --ensure
+```
+
+The second command checks the five files from [BMsemi/Neuromorphic_X2](https://github.com/BMsemi/Neuromorphic_X2) against the [input manifest](docs/inputs.json) and fetches any missing files.
+
+### 4. Run the chip-level RTL simulation
+
+```bash
+cf verify --list
+cf verify --all
+```
+
+### 5. Harden the macro, then the wrapper
+
+ChipFoundry’s counter example runs `cf harden user_proj_counter` first. **Skip that command here.** This project uses the pre-hardened `Neuromorphic_X2_wb` macro verified in Step 3. The wrapper is the only hardening target in this checkout.
+
+If you add a customer macro with its own `openlane/<macro>/config.json`, run `cf harden <macro>` with its actual name before hardening the wrapper.
+
+Load the [X2 routing plugin](openlane/librelane_plugin_x2.py) and check the [wrapper configuration](openlane/double_wide_openframe_project_wrapper/config.json). Repeat the export in each new shell.
+
+```bash
+export PYTHONPATH="$PWD/openlane${PYTHONPATH:+:$PYTHONPATH}"
+cf harden --list
+cf harden double_wide_openframe_project_wrapper --list-from-steps
+```
+
+Confirm the list includes `X2.CheckInputs`, `X2.Seed`, `X2.Digital`, `X2.LocalTaps` and `X2.Verify`. These steps handle the analog pad pairs, supply connections and layout checks. Then harden the wrapper with a fresh run tag.
+
+```bash
+tag="X2_$(date -u +%Y%m%d_%H%M%S)"
+cf harden double_wide_openframe_project_wrapper --use-nix --tag "$tag"
+```
+
+ChipFoundry exports the new GDS to `gds/double_wide_openframe_project_wrapper.gds` and reports to `signoff/double_wide_openframe_project_wrapper/`. The tagged run is in `openlane/double_wide_openframe_project_wrapper/runs/$tag/`.
+
+### 6. Run the gate-level simulation and precheck
+
+After hardening succeeds, test the exported gate netlist and run the complete precheck, including LVS.
+
+```bash
+cf verify --all --sim gl && cf precheck
+```
+
+See the [flow guide](docs/flow.md) for expected results and troubleshooting. The [full-frame assembly check](docs/flow.md#verification-and-artifacts) is a separate step.
 
 ### Inspecting the published layout
 
