@@ -1,6 +1,7 @@
-+define+NEUROMORPHIC_X2_WB_BEH_AS_RTL
-+define+X2_SIM_PAD_SHORTS
 # Double-wide openframe user project RTL includes
+-v $(USER_PROJECT_VERILOG)/dv/x2_sim.vh
+# Default GPIO 0 pass-through in the ChipFoundry frame (simulation only).
+-v $(CARAVEL_VERILOG_PATH)/../lvs/double_wide_chip_io/CF_owire_id_passthrough.v
 -v $(USER_PROJECT_VERILOG)/rtl/CF_gpio_config.v
 -v $(USER_PROJECT_VERILOG)/rtl/x2_macro_wrapper.v
 -v $(USER_PROJECT_VERILOG)/beh_model/Neuromorphic_X2_wb_beh.v

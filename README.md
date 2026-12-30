@@ -14,7 +14,7 @@
 
 The **wrapper** contains zero filler cells and zero decaps. It keeps 12 signal and clock buffers, 71 tie cells for the idle slave, four antenna diodes, 66 local well taps and the two fixed power bridges. Static pad controls use their own GPIO loopback signals directly. The packaged wrapper and assembled frame are alternative views of the same design. Instantiate X2 only once.
 
-The wrapper passed Magic and KLayout DRC, Netgen LVS, layout XOR, antenna, gate simulation and connectivity checks. These results apply to the reference build. There are no constrained setup or hold paths in this configuration. Recheck timing and physical rules after adding customer logic.
+The published X2NF3 build passed Magic and KLayout DRC, Netgen LVS, layout XOR, antenna, gate simulation and connectivity checks. These results apply to the reference build. There are no constrained setup or hold paths in this configuration. Recheck timing and physical rules after adding customer logic.
 
 ## Run the RTL check
 
@@ -107,45 +107,46 @@ Open [docs/X2_analog_map.html](docs/X2_analog_map.html) locally in a browser to 
 
 ## Build the wrapper
 
-Use Linux, Bash, Make, Python 3, Git, Docker and an installed SKY130A PDK. The [flow guide](docs/flow.md) lists the pinned PDK revision and resource requirements. Use the Make targets below to run LibreLane 2.4.6. Running `config.json` alone skips the custom analog and power routing steps.
-
-From the repository root, set `PDK_ROOT` to your Ciel cache or the directory containing `sky130A/`. Even `make verify` checks for the PDK. Running `make` without a target starts hardening.
+Use the [ChipFoundry Double-Wide template](https://github.com/chipfoundry/dw_openframe_user_project/tree/0e391a4e92e18fe1072d5cf8be33d04341287d36) on Linux with Git, Bash, Python 3 and pip, Docker for setup, simulation and precheck, and Nix for hardening. Install the CLI in an active Python virtual environment. X2 is a pre-hardened macro. Only the wrapper needs hardening.
 
 ```bash
-export PDK_ROOT="$HOME/.ciel"
+git clone https://github.com/BMsemi/dw_openframe_user_project_Neuromorphic_X2.git
+cd dw_openframe_user_project_Neuromorphic_X2
+python3 -m pip install chipfoundry-cli
+cf init
+cf setup
+```
+
+Choose `double_wide` at the `cf init` prompt. Run the following from the project root in Bash. Repeat the `PYTHONPATH` export in each new shell.
+
+```bash
+python3 -B scripts/fetch_x2.py --ensure
+export PYTHONPATH="$PWD/openlane${PYTHONPATH:+:$PYTHONPATH}"
+design=double_wide_openframe_project_wrapper
 tag="X2_$(date -u +%Y%m%d_%H%M%S)"
-export X2_JOBS=1 X2_COMPACT_DRC=0 X2_TILE_MCON=0
-make verify && make harden TAG="$tag"
+
+cf harden --list
+cf harden "$design" --list-from-steps
+cf verify --list
+
+# Continue after confirming all five X2 steps are listed.
+cf verify --all &&
+    cf harden "$design" --use-nix --tag "$tag" &&
+    cf verify --all --sim gl &&
+    cf precheck
 ```
 
-Use a fresh tag for each build. The hardening flow includes a gate-level check. The default run directory is `openlane/double_wide_openframe_project_wrapper/runs/`. Set `X2_RUNS_DIR` before running Make to use a different location.
+**Check the step list before hardening.** It must include `X2.CheckInputs`, `X2.Seed`, `X2.Digital`, `X2.LocalTaps` and `X2.Verify`. The [LibreLane plugin](openlane/librelane_plugin_x2.py) adds those steps to Classic in the [wrapper config](openlane/double_wide_openframe_project_wrapper/config.json). Keep the plugin on `PYTHONPATH` so the flow can join the pad pairs, connect supplies and verify the layout. See the [flow guide](docs/flow.md) for prerequisites, expected results and troubleshooting.
 
-| Location under the run directory | What to review |
-|---|---|
-| `<tag>_FIXED/` | Check that `exit_code` contains `0`. Review `analog.json`, `power.json`, `x2_connections.json`, `gates.log` and `metrics.log`. |
-| `<tag>/` | Review DRC, LVS, XOR, antenna and timing results. The final design files are under `final/`. |
-
-After a successful build, use the same tag to repeat the gate test and export the results to a new `build/<tag>/` directory.
-
-```bash
-make verify-gl TAG="$tag" && bash scripts/sync_views_from_run.sh "$tag"
-```
-
-For full-frame assembly, follow the [assembly instructions](docs/flow.md#verification-and-artifacts) with the new wrapper GDS and its matching route plan.
+Each build needs a fresh tag. ChipFoundry exports the new wrapper to `gds/double_wide_openframe_project_wrapper.gds` and writes reports under `signoff/double_wide_openframe_project_wrapper/`. Inspect the tagged run in `openlane/double_wide_openframe_project_wrapper/runs/$tag/`. The [assembly check](docs/flow.md#verification-and-artifacts) is a separate step.
 
 ### Inspecting the published layout
 
-Run `make check-views` to verify the [checksums](signoff/views.json). Run `make views` in a clean checkout to restore the compressed files. Open `gds/double_wide_openframe_project_wrapper.gds` in KLayout for the routed wrapper. The separate `gds/Neuromorphic_X2_wb.gds` contains only the X2 pin geometry. If an older copy is already unpacked, use a fresh checkout to avoid mixing layouts.
+Use a **separate clean checkout** to inspect the archived X2NF3 layout. `python3 -B scripts/restore_views.py --check` verifies the [published checksums](signoff/views.json). `python3 -B scripts/restore_views.py` unpacks the wrapper GDS, powered netlist and other archived files. Open `gds/double_wide_openframe_project_wrapper.gds` in KLayout. The separate `gds/Neuromorphic_X2_wb.gds` contains only X2 pin geometry. A fresh `cf harden` writes new plain files alongside the archived compressed copies.
 
 ## Design inputs and sources
 
-The wrapper includes five files from [BMsemi/Neuromorphic_X2](https://github.com/BMsemi/Neuromorphic_X2). The [input manifest](docs/inputs.json) pins the source commit, upstream paths and SHA-256 checksums. From the wrapper root, use `make check-ip` to verify local copies offline. To download the pinned files again, run the following command. It replaces local edits to those five files.
-
-```bash
-make fetch-ip
-```
-
-The [flow runner](run_double_openframe_flow.sh) checks the X2 files before starting Docker. It fetches missing files and stops on local checksum mismatches. A complete checkout can use the packaged IP offline.
+The wrapper includes five files from [BMsemi/Neuromorphic_X2](https://github.com/BMsemi/Neuromorphic_X2). The [input manifest](docs/inputs.json) pins the commit, upstream paths and SHA-256 checksums. `python3 -B scripts/fetch_x2.py --check` verifies them offline. `--ensure` restores missing files and stops on local edits. To deliberately replace local copies with the pinned originals, run `python3 -B scripts/fetch_x2.py` without options.
 
 Use the [X2 GDS](gds/Neuromorphic_X2_wb.gds), [LEF](lef/Neuromorphic_X2_wb.lef), [Liberty file](lib/Neuromorphic_X2_wb.lib) and [Verilog stub](verilog/gl/Neuromorphic_X2_wb.v) for physical integration. Use the [behavioral model](verilog/beh_model/Neuromorphic_X2_wb_beh.v) for simulation.
 

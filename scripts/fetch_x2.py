@@ -54,7 +54,7 @@ def main():
         elif args.check or args.ensure:
             verify(dest.read_bytes(), info["sha256"], path)
     if args.check and missing:
-        raise SystemExit(f"Missing X2 files: {', '.join(missing)}. Run make fetch-ip.")
+        raise SystemExit(f"Missing X2 files: {', '.join(missing)}. Run python3 -B scripts/fetch_x2.py --ensure.")
 
     if missing or not (args.check or args.ensure):
         print(f"Fetching {repo}@{revision}", flush=True)

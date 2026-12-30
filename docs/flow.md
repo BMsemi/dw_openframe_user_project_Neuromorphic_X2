@@ -2,21 +2,47 @@
 
 ## Requirements
 
-Use a Linux host with Bash, Make, Python 3, Git, Docker and the SKY130A installation under `PDK_ROOT`. The tested setup uses `ghcr.io/librelane/librelane:2.4.6` and the Ciel revision `0fe599b2afb6708d281543108caf8310912f54af`. The runner accepts a PDK parent containing `sky130A/libs.tech` or a Ciel cache containing `ciel/sky130/versions/<revision>`. Allow several GB for run directories and enough RAM or swap for global routing, extraction and DRC. The standalone build has 87 signal, tie and diode instances plus 66 local well contacts.
+Follow [ChipFoundry’s Double-Wide flow](https://github.com/chipfoundry/dw_openframe_user_project/blob/0e391a4e92e18fe1072d5cf8be33d04341287d36/docs/flow.md). Use Linux, Bash, Git, Python 3 with pip, Docker and Nix with flakes enabled. Keep the [template flake](../flake.nix) and lock file at CI2511 (LibreLane 2.4.6). CLI releases that fetch the flow directly should resolve the same version. Use Nix for wrapper hardening so LibreLane can discover the project plugin. Allow several GB for run directories and sufficient memory for extraction and DRC.
+
+From a new checkout, activate a Python virtual environment and install `chipfoundry-cli`. Run `cf init` and select `double_wide`. Leave the generated `.cf/project.json` local. `cf setup` installs the Double-Wide harness under `caravel/`, SKY130A under `dependencies/pdks/`, the simulation tools and the LibreLane environment. The X2NF3 baseline used SKY130A revision `0fe599b2afb6708d281543108caf8310912f54af`. Check the installed PDK and tool versions before comparing results.
+
+## Run the ChipFoundry flow
+
+The [quick start](../README_CF_FLOW_COMMANDS.md) includes the clone and setup commands. For an initialized checkout, run these commands from its root.
 
 ```bash
-export PDK_ROOT="$HOME/.ciel"
-export X2_JOBS=1 X2_COMPACT_DRC=0 X2_TILE_MCON=0
-make verify
-make harden TAG=X2_run01
-make verify-gl TAG=X2_run01
+python3 -B scripts/fetch_x2.py --ensure
+export PYTHONPATH="$PWD/openlane${PYTHONPATH:+:$PYTHONPATH}"
+design=double_wide_openframe_project_wrapper
+tag="X2_$(date -u +%Y%m%d_%H%M%S)"
+
+cf harden --list
+cf harden "$design" --list-from-steps
+cf verify --list
+
+# Continue after confirming all five X2 steps are listed.
+cf verify --all &&
+    cf harden "$design" --use-nix --tag "$tag" &&
+    cf verify --all --sim gl &&
+    cf precheck
 ```
 
-Choose a new tag for each build. To place the runs outside the checkout, export `X2_RUNS_DIR` to an absolute path writable by your user. Running `bash run_double_openframe_flow.sh harden X2_run01` is equivalent to the hardening target.
-
-The [configuration](../openlane/double_wide_openframe_project_wrapper/config.json) uses ChipFoundry's LibreLane Classic flow. Calling the configuration on its own omits the custom physical stages needed by this design. The build sources X2 from [BMsemi/Neuromorphic_X2](https://github.com/BMsemi/Neuromorphic_X2) at the commit in [inputs.json](inputs.json). The runner verifies all five SHA-256 checksums and retrieves missing files before starting Docker. Use `make check-ip` for an offline check or `make fetch-ip` to replace the five local copies from GitHub. The fetch reads `hdl/NEUROMORPHIC_X2_stub.v` into `verilog/gl/Neuromorphic_X2_wb.v` and maps `hdl/beh_model/` to `verilog/beh_model/`. The three physical views keep their upstream paths. The behavioral file supplies simulation only. The Verilog stub defines the macro for synthesis.
+- **IP.** X2 ships pre-hardened. `--ensure` checks the five inputs against [inputs.json](inputs.json) and retrieves missing copies from [BMsemi/Neuromorphic_X2](https://github.com/BMsemi/Neuromorphic_X2). The physical views keep their upstream paths. The Verilog stub and simulation model map from `hdl/` to `verilog/gl/` and `verilog/beh_model/` respectively. `cf harden --list` should show only the wrapper.
+- **Simulation.** `cf verify x2` selects the [X2 pad test](../verilog/dv/cocotb/x2/x2.py). The two `--all` lists select that same test in RTL and gate mode. It drives the shared clock, reset and scan inputs through the pad models and checks GPIO 57 and the output enables. The [include lists](../verilog/includes) use the default GPIO 0 pass-through supplied by the [frame](https://github.com/chipfoundry/double_wide_openframe/blob/c7d2880c0abd5d2a2f52a8a071e61217ab30f884/lvs/double_wide_chip_io/CF_owire_id_passthrough.v). The X2 steps also probe the macro pins and paired analog nets in direct wrapper simulations.
+- **Hardening.** Export `PYTHONPATH` in each new shell. Confirm that `--list-from-steps` includes the five X2 steps below. If a step is missing, check that `$PWD/openlane` is on the path in the same shell, the CLI sees `double_wide` and the pinned LibreLane environment is available. Keep the [plugin](../openlane/librelane_plugin_x2.py) and [config](../openlane/double_wide_openframe_project_wrapper/config.json) together. Removing the substitutions bypasses essential routing. Use a fresh tag because reusing a tag can overwrite an earlier run.
+- **Precheck.** Review the newly exported plain wrapper GDS and powered Verilog before `cf precheck`. Use `cf precheck --list-checks` to inspect the checks. The complete precheck includes boundary XOR, GPIO settings and LVS against the frame. Resolve every failure and repeat the check after changes. No submission is required to run the local flow.
 
 ## Implementation stages
+
+The wrapper uses the template’s Classic flow, fixed pin DEF, PDN Tcl, two power bridges, die and core dimensions. Unlike the example counter shell, this wrapper has standard cells for reset, clock distribution and other connections. It keeps synthesis, CTS, local well contacts and a wrapper LVS check. The X2 [SDC](../openlane/double_wide_openframe_project_wrapper/double_wide_openframe_project_wrapper.sdc) applies the template pad transitions and loopback constants, a 100 ns clock on GPIO 55, reset on GPIO 54 and the analog exclusions.
+
+| Registered step | Position in Classic | Purpose |
+|---|---|---|
+| `X2.CheckInputs` | Before Yosys reads the design | Check IP hashes, routing plan, resistance estimates, well checks and direct RTL wiring |
+| `X2.Seed` | After applying the pin template | Join the 11 pad pairs, route analog and supply nets, check power, and write the route plan |
+| `X2.Digital` | After CTS | Adjust clock, reset, TM and scan buffering |
+| `X2.LocalTaps` | Immediately before detailed routing | Place local well contacts without adding fillers or decaps |
+| `X2.Verify` | After Classic’s manufacturability report | Check the streamed GDS, DEF, extracted SPICE, gates and metrics, then write the wrapper LEF |
 
 1. Run RTL smoke tests, pad-map checks and the resistance model regression. Start Classic through `Odb.ApplyDEFTemplate` with one placed X2, the original frame pin template and fixed power bridges.
 2. Run [x2_seed.py](../openlane/double_wide_openframe_project_wrapper/x2_seed.py) on the database. Extend pad access inward by 2.5 µm and check the power-bridge clearance without moving the exterior pad interface. Merge both BTerms for every input. Generate power connections and analog special wires. The geometry checks use the X2 LEF obstructions and actual pin rectangles. The power-grid connectivity check includes the metal of the two GDS-only bridges in an analysis copy after writing the implementation database.
@@ -32,9 +58,9 @@ The only clock is GPIO 55 at 10 MHz. See the [interface limitations](your_design
 The default build implements the standalone no-fill layout. After adding logic, review each of these items on your integration branch.
 
 - **Placement and supplies.** Keep the fixed power bridges and check the core floorplan, macro PDN connections and all supply domains. Check new block obstructions against the actual analog and power paths. Use the [digital placement helper](../openlane/double_wide_openframe_project_wrapper/x2_digital.py) only after reviewing its assumed reset, scan, TM and clock topology.
-- **Well contacts, endcaps and density.** The reference disables `RUN_FILL_INSERTION` and `RUN_TAP_ENDCAP_INSERTION`. [x2_local_taps.py](../openlane/double_wide_openframe_project_wrapper/x2_local_taps.py) groups sparse cells, places local body contacts, removes the reference’s unloaded clock inverter and keeps the unused `wbs_ack_o` visible to LVS. Once you connect the bus or populate the rows, replace that step with the appropriate tap/endcap and fill strategy. For the standard flow, enable both insertion flags, remove the local-tap invocation and its `grep` and `grt=("$fixed/wellties/state.json")` override in [the runner](../run_double_openframe_flow.sh). Pass the original post-global-route state to detailed routing. Review decap requirements, well spacing, rail continuity and foundry density separately.
+- **Well contacts, endcaps and density.** The reference disables `RUN_FILL_INSERTION` and `RUN_TAP_ENDCAP_INSERTION`. [x2_local_taps.py](../openlane/double_wide_openframe_project_wrapper/x2_local_taps.py) groups sparse cells, places local body contacts, removes the reference’s unloaded clock inverter and keeps the unused `wbs_ack_o` visible to LVS. Once you connect the bus or populate the rows, replace that step with the appropriate tap/endcap and fill strategy. Update the insertion flags in the wrapper config and remove the `X2.LocalTaps` substitution when using standard tap insertion. Review decap requirements, well spacing, rail continuity and foundry density separately.
 - **GPIO and bus.** `SYNTH_DIRECT_WIRE_BUFFERING=false` keeps the static GPIO control aliases. Verify the intended pad states and signal drive after changes. Update [SPICE port groups](../verification/verify_x2_spice.py), [bus endpoint checks](../verification/verify_x2_connections.py), [gate tests](../verification/test_x2_gl.py) and [simulation stimuli](../verification/x2_dual_pad_tb.sv) together. Test reset, the three startup writes, ACK timing and real read/write traffic.
-- **Timing and final checks.** Update [pnr.sdc](../openlane/double_wide_openframe_project_wrapper/pnr.sdc) and [signoff.sdc](../openlane/double_wide_openframe_project_wrapper/signoff.sdc) for actual clocks, delays and external loads. Inspect min/max paths and exceptions for each corner. Rerun the [wrapper checks](../signoff/README.md), assemble the new frame, and complete the [electrical reviews](../README.md#open-electrical-checks) before release.
+- **Timing and final checks.** Update the [shared wrapper SDC](../openlane/double_wide_openframe_project_wrapper/double_wide_openframe_project_wrapper.sdc) for actual clocks, delays and external loads. Inspect min/max paths and exceptions for each corner. Rerun the [wrapper checks](../signoff/README.md), assemble the new frame, and complete the [electrical reviews](../README.md#open-electrical-checks) before release.
 
 ## Analog geometry and current estimates
 
@@ -46,21 +72,29 @@ The [tap comparison](../verification/compare_x2_taps.py) keeps both pad sources 
 
 ## Verification and artifacts
 
-Under `openlane/double_wide_openframe_project_wrapper/runs` the directories end in `_PDN`, `_FIXED`, `_CTS`, `_GRT` and the plain tag. The final run contains the streamed views and individual tool reports. Inspect `_FIXED/x2_routes.json`, `x2_resistance.json`, `analog.json`, `power.json`, `x2_connections.json`, `spice_ports.log`, `gates.log`, `metrics.log` and `exit_code`. The build fails on missing checks, residual antenna, fanout, slew, capacitance or timing violations, critical opens, geometry failures, DRC errors or LVS mismatches.
+ChipFoundry exports the plain GDS, DEF, LEF, gate netlist, Liberty and parasitics to the project directories. Check the new `signoff/double_wide_openframe_project_wrapper/metrics.csv` and `openlane-signoff/`. Files already present in the [X2NF3 archive](../signoff/README.md) describe the earlier reference build.
 
-The no-fill defaults are `X2_COMPACT_DRC=0` and `X2_TILE_MCON=0`. The KLayout check uses the original hierarchy and unmodified PDK deck. Keep compact DRC off for this reference because it expects a populated filler hierarchy. The LibreLane 2.4.6 helper quotes signed coordinates in the Magic feedback parser and preserves the original feedback and netlists.
+| Under `openlane/$design/runs/$tag/` | What to inspect |
+|---|---|
+| `*-x2-seed/` | `x2_routes.json`, `x2_resistance.json`, `X2_tap_comparison.csv` and grid reports |
+| `*-x2-verify/` | `analog.json`, `power.json`, `x2_connections.json`, SPICE, gate and metrics logs |
+| `final/` | `gds/`, `def/`, `lef/`, `nl/`, `pnl/` and `metrics.json` |
+
+Check the CLI exit status, detailed routing errors, DRC, LVS, antenna, XOR and the X2 reports. Inspect actual constrained paths for the integrated design. After a successful hardening run, `bash scripts/sync_views_from_run.sh "$tag"` optionally exports the final views and X2 reports to a new `build/$tag/` directory. This copy is independent of precheck.
+
+To view X2NF3 without rebuilding, use `python3 -B scripts/restore_views.py` in a separate clean clone. This checks published hashes and unpacks the reference files, including the powered Verilog required for `cf verify --all --sim gl`. Keep archived compressed copies separate from any new customer release.
 
 To check assembly separately, install Python with `klayout.db` and obtain [the pinned frame GDS](https://github.com/chipfoundry/double_wide_openframe/blob/c7d2880c0abd5d2a2f52a8a071e61217ab30f884/gds/double_wide_chip_io.gds.gz). Decompress it as `double_wide_chip_io.gds`. Run from the checkout with new output paths.
 
 ```bash
 design=double_wide_openframe_project_wrapper
 cfg=openlane/$design
-runs=${X2_RUNS_DIR:-$cfg/runs}
-tag=X2_run01
+runs=$cfg/runs
+: "${tag:?Set tag to the completed run}"
 python3 verification/assemble_x2_dw.py double_wide_chip_io.gds \
     "$runs/$tag"/*-klayout-streamout/"$design.klayout.gds" \
     "$cfg/pin_template.def" lef/Neuromorphic_X2_wb.lef \
-    "$runs/${tag}_FIXED/x2_routes.json" X2_assembled.gds --report assembled.json
+    "$runs/$tag"/*-x2-seed/x2_routes.json X2_assembled.gds --report assembled.json
 ```
 
 The metal audit checks explicit VPB and VNB body assignments against the paired power terminals and GDS well labels on 64/5 and 64/59. These sit outside the LI-to-met5 metal probe. Use the extracted Magic SPICE and Netgen comparison to assess substrate and well connectivity.

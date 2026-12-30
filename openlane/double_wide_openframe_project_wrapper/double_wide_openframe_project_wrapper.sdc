@@ -1,3 +1,7 @@
+# Based on the ChipFoundry Double-Wide wrapper constraints.
+# SPDX-FileCopyrightText: 2026 ChipFoundry
+# SPDX-License-Identifier: Apache-2.0
+# The X2 interface uses a 10 MHz external clock and active-high reset.
 create_clock -name wb_clk -period 100.000 [get_ports {gpio_in[55]}]
 
 # Each pad pair forms a single analog net after X2 pad merging.
@@ -51,3 +55,23 @@ foreach port [get_ports *] {
 set_max_transition 1.000 $digital_design_rule_ports
 set_max_capacitance 0.200 $digital_design_rule_ports
 set_max_fanout 16 [current_design]
+
+# ChipFoundry pad transitions and constant GPIO configuration sources.
+set_input_transition -max 0.38 [all_inputs]
+set_input_transition -min 0.05 [all_inputs]
+set_case_analysis 0 [get_ports {gpio_loopback_zero[*]}]
+set_case_analysis 1 [get_ports {gpio_loopback_one[*]}]
+set_false_path -from [get_ports {gpio_in[54] porb_l porb_h por_l resetb_l resetb_h}]
+
+set_output_delay [expr 100 * 0.2] -clock [get_clocks wb_clk] [get_ports {gpio_out[*]}]
+set_load 0.033442 [all_outputs]
+set_clock_uncertainty 0.25 [get_clocks wb_clk]
+set_clock_transition 0.15 [get_clocks wb_clk]
+set_timing_derate -early 0.95
+set_timing_derate -late 1.05
+
+if { [info exists ::env(OPENLANE_SDC_IDEAL_CLOCKS)] && $::env(OPENLANE_SDC_IDEAL_CLOCKS) } {
+    unset_propagated_clock [all_clocks]
+} else {
+    set_propagated_clock [all_clocks]
+}

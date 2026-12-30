@@ -1,21 +1,24 @@
 #!/usr/bin/env bash
-# Export a successful staged X2 build to a fresh directory for comparison.
+# Optionally copy a completed CF build to a new directory for inspection.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 d=double_wide_openframe_project_wrapper
-runs=${X2_RUNS_DIR:-"$root/openlane/$d/runs"}
 tag=${1:?Usage: scripts/sync_views_from_run.sh TAG [new output directory]}
-[[ "$tag" =~ ^[[:alnum:]][[:alnum:]_-]*$ ]] || exit 2
+[[ "$tag" =~ ^[[:alnum:]][[:alnum:]_-]*$ ]] || { echo "Invalid tag" >&2; exit 2; }
+run="$root/openlane/$d/runs/$tag"
 out=${2:-"$root/build/$tag"}
-fixed="$runs/${tag}_FIXED"
-[[ -f "$fixed/exit_code" && $(cat "$fixed/exit_code") == 0 && -d "$runs/$tag/final" ]] || {
-    echo "A completed X2 run with passing checks is required" >&2
+seed=("$run"/*-x2-seed)
+verify=("$run"/*-x2-verify)
+if [[ ${#seed[@]} != 1 || ${#verify[@]} != 1 || ! -s "${seed[0]}/x2_routes.json" ||
+      ! -s "${verify[0]}/state_out.json" || ! -s "$run/final/lef/$d.lef" ||
+      ! -s "$run/final/gds/$d.gds" ]]; then
+    echo "Expected a completed CF run with X2.Seed and X2.Verify" >&2
     exit 1
-}
+fi
 mkdir -p "$(dirname "$out")"
 mkdir "$out"
-cp -R "$runs/$tag/final/." "$out/"
-mkdir -p "$out/lef" "$out/verification"
-cp "$fixed/$d.lef" "$out/lef/"
-cp "$fixed"/*.json "$fixed"/*.csv "$fixed"/*.log "$out/verification/"
+cp -R "$run/final/." "$out/"
+mkdir "$out/verification"
+cp "${seed[0]}"/{x2_routes.json,x2_resistance.json,X2_tap_comparison.csv} "$out/verification/"
+cp "${verify[0]}"/{analog.json,power.json,x2_connections.json,*.log} "$out/verification/"
 echo "Exported $tag to $out"

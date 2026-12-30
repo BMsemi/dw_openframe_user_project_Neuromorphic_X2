@@ -1,6 +1,7 @@
 """Check the direct X2 wrapper, idle Wishbone pins and dual-pad connections."""
 
 import argparse
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -19,11 +20,13 @@ def main():
     args = parser.parse_args()
     pairs = load_map()
     validate_map(pairs)
-    for sdc in ("pnr.sdc", "signoff.sdc"):
-        pads = [number for pair in pairs.values() for number in pair]
-        s = (cfg / sdc).read_text()
-        if sorted(int(n) for n in re.findall(r"analog_io\[(\d+)\]", s)) != sorted(pads * 2):
-            raise ValueError(f"Analog map does not match {sdc}")
+    config = json.loads((cfg / "config.json").read_text())
+    sdc = cfg / (config["DESIGN_NAME"] + ".sdc")
+    if not all(config[key] == "dir::" + sdc.name for key in ("PNR_SDC_FILE", "SIGNOFF_SDC_FILE")):
+        raise ValueError(f"Expected shared wrapper constraints in {sdc}")
+    pads = [number for pair in pairs.values() for number in pair]
+    if sorted(int(n) for n in re.findall(r"analog_io\[(\d+)\]", sdc.read_text())) != sorted(pads * 2):
+        raise ValueError(f"Analog map does not match {sdc}")
     top = root / "verilog/rtl/double_wide_openframe_project_wrapper.v"
     wrapper = root / "verilog/rtl/x2_macro_wrapper.v"
     bb = root / "verilog/gl/Neuromorphic_X2_wb.v"

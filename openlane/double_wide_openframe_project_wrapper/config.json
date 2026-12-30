@@ -58,8 +58,8 @@
             }
         }
     },
-    "PNR_SDC_FILE": "dir::pnr.sdc",
-    "SIGNOFF_SDC_FILE": "dir::signoff.sdc",
+    "PNR_SDC_FILE": "dir::double_wide_openframe_project_wrapper.sdc",
+    "SIGNOFF_SDC_FILE": "dir::double_wide_openframe_project_wrapper.sdc",
     "IGNORE_DISCONNECTED_MODULES": [
         "dw_vccd1_connection",
         "dw_vssd1_connection"
@@ -123,7 +123,12 @@
         "version": 3,
         "flow": "Classic",
         "substituting_steps": {
-            "Odb.CheckDesignAntennaProperties": null
+            "-Yosys.JsonHeader": "X2.CheckInputs",
+            "+Odb.ApplyDEFTemplate": "X2.Seed",
+            "+OpenROAD.CTS": "X2.Digital",
+            "-OpenROAD.DetailedRouting": "X2.LocalTaps",
+            "Odb.CheckDesignAntennaProperties": null,
+            "+Misc.ReportManufacturability": "X2.Verify"
         }
     },
     "CLOCK_PORT": "gpio_in[55]",

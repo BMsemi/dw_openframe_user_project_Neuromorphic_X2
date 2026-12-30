@@ -4,7 +4,7 @@
 
 ## Layouts and extracted files
 
-Run `make check-views` in a clean checkout to verify the [published hashes](views.json). Use `make views` to restore compressed views. If a previously unpacked file has a different checksum, start from a clean checkout. See the [customer guide](../README.md#connect-your-design) before changing the design.
+Run `python3 -B scripts/restore_views.py --check` in a clean checkout to verify the [published hashes](views.json). Use `python3 -B scripts/restore_views.py` to restore compressed views. If a previously unpacked file has a different checksum, start from a clean checkout. See the [customer guide](../README.md#connect-your-design) before changing the design.
 
 | View | Contents |
 |---|---|
@@ -17,7 +17,7 @@ Run `make check-views` in a clean checkout to verify the [published hashes](view
 
 The X2 GDS, LEF, Liberty file and behavioral model in the [current input manifest](../docs/inputs.json) are byte-identical to the X2NF3 inputs. The wrapper now uses the BMsemi stub with the same 129 pins in a different declaration order. For the original X2NF3 stub, see [the archived version](https://github.com/BMsemi/dw_openframe_user_project_Neuromorphic_X2/blob/6120605a5abadefff77661eb45ca82d64fb08aad/verilog/gl/Neuromorphic_X2_wb.v). The layout and reports below are from the original run.
 
-X2NF3 used LibreLane 2.4.6 and SKY130A revision `0fe599b2afb6708d281543108caf8310912f54af`. It uses one worker, no compact DRC and no mcon deck tiling. The implementation started from `d7332fa` with the no-fill changes in this revision. The original `X2NF1` placement and global-route checkpoint supplied the input to `X2NF3`. The [runner](../run_double_openframe_flow.sh) now performs the same steps under one tag. See the [flow guide](../docs/flow.md) for a fresh run.
+X2NF3 used LibreLane 2.4.6 and SKY130A revision `0fe599b2afb6708d281543108caf8310912f54af`. It uses one worker, no compact DRC and no mcon deck tiling. The implementation started from `d7332fa` with the no-fill changes in this revision. The original `X2NF1` placement and global-route checkpoint supplied the input to `X2NF3`. The [previous runner](https://github.com/BMsemi/dw_openframe_user_project_Neuromorphic_X2/blob/5f137651ae3e4ddd051441944e14c20f7dcd8452/run_double_openframe_flow.sh) used separate stages. The current [ChipFoundry flow](../docs/flow.md) integrates X2 through a LibreLane plugin and uses a shared wrapper SDC. These archived reports do not certify a new build or replace `cf precheck`.
 
 The [GDS inventory](double_wide_openframe_project_wrapper/reports/X2NF3/gds_inventory.json) contains one X2 and two power bridges, 71 idle bus tie cells, 12 buffers, four antenna diodes and 66 well taps. There are **zero decaps and zero fillers** in the wrapper. One contact cell per isolated well keeps the 66 wells tied. The [well placement log](double_wide_openframe_project_wrapper/reports/logs/wellties.log) records placement checks. The unused `wbs_ack_o` has a named, single-terminal net so Netgen sees the scalar port. It drives no load or external pin.
 

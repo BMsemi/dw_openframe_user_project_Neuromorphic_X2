@@ -1,0 +1,2 @@
+Tests:
+    - {name: x2, sim: GL}

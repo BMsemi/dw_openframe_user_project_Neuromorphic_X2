@@ -60,6 +60,6 @@ RTL simulation uses `X2_SIM_PAD_SHORTS` to check each pair in both directions. T
 
 ## Timing limits and open checks
 
-The [placement and routing constraints](../openlane/double_wide_openframe_project_wrapper/pnr.sdc) and [signoff constraints](../openlane/double_wide_openframe_project_wrapper/signoff.sdc) declare a 100 ns clock on GPIO 55. Both protect the analog terminals as ideal networks, exclude paths from those inputs, set digital port limits of 1 ns transition and 0.2 pF capacitance, and limit design fanout to 16.
+The [shared wrapper SDC](../openlane/double_wide_openframe_project_wrapper/double_wide_openframe_project_wrapper.sdc) sets a 100 ns clock on GPIO 55, protects the paired analog inputs and marks GPIO 54 as an asynchronous reset. It keeps the ChipFoundry pad transitions and loopback constants. Digital ports have a 1 ns transition limit and 0.2 pF capacitance limit. The fanout limit is 16.
 
-The SDC files omit external input and output delay budgets. The behavioral model ignores the separate macro inputs `user_clk` and `user_rst`. Confirm their operation against the hard macro.
+Replace the example 20 ns output delay and load with your external timing budget and add input delays for synchronous inputs. The behavioral model ignores the separate macro inputs `user_clk` and `user_rst`. Confirm their operation against the hard macro.
