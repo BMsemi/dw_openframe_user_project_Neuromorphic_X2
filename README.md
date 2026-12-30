@@ -117,6 +117,6 @@ Find the new GDS under `openlane/double_wide_openframe_project_wrapper/runs/$tag
 
 ## Open electrical checks
 
-- **Confirm [supply compatibility](docs/power.md#supply-map).** The frame specifies 3.3 V for `vdda` and `vdda1`. These feed X2 `VDDA1` (3.00 V) and `VDDA2` (1.80 V), respectively. Agree on safe operating voltages with the frame and IP owners. Check the 2.00 V `VCC_SNEAK` input against the proposed 1.80 V pad supply.
+- **Check the [supply map](docs/power.md#supply-map) before power-up.** ChipFoundry specifies 3.30 V for `vdda`, `vdda1` and `vdda2`. The wrapper connects `vdda` directly to X2 `VDDA1` (3.00 V) and `vdda1` to `VDDA2` (1.80 V). **Do not apply 3.30 V to either X2 supply pin.** Verify the 2.00 V `VCC_SNEAK` input against the final `vdda1` pad voltage.
 - **Check analog current sharing, voltage drop and electromigration** against [pad and bond limits](docs/power.md#current-capacity) using your actual loads.
 - **Verify timing, DRC, LVS and full-frame connectivity** on the integrated layout. The reference has no constrained setup or hold paths.

@@ -1,20 +1,24 @@
 # X2 power and external biases
 
-**Resolve two supply conflicts before power-up.** In this wrapper, the frame nets `vdda` and `vdda1` power X2 pins that require 3.00 V and 1.80 V respectively. The [ChipFoundry template](https://github.com/chipfoundry/dw_openframe_user_project/blob/0e391a4e92e18fe1072d5cf8be33d04341287d36/docs/double_wide.md#power) describes both as 3.3 V analog domains. Applying 3.3 V to either would exceed the listed X2 tolerance. Get confirmation from the frame and IP owners that the pad domains can run at the X2 voltages, or revise the supply mapping and repeat the layout checks.
+The [ChipFoundry Double-Wide template](https://github.com/chipfoundry/dw_openframe_user_project/blob/0e391a4e92e18fe1072d5cf8be33d04341287d36/docs/double_wide.md#power) specifies **3.30 V nominal** for all three analog rails. Each rail has its own external supply pads.
+
+> [!WARNING]
+> **Do not apply 3.30 V to `vdda` or `vdda1` in this wrapper.** Both rails connect directly to X2 with no voltage conversion. Confirm with ChipFoundry and the IP owner that the pads can operate at the X2 voltages, or revise the supply connections and repeat verification before power-up.
 
 ## Supply map
 
-The [wrapper RTL](../verilog/rtl/double_wide_openframe_project_wrapper.v) and [macro power hooks](../openlane/double_wide_openframe_project_wrapper/config.json) connect the five X2 supply terminals as follows.
+The [wrapper RTL](../verilog/rtl/double_wide_openframe_project_wrapper.v) and [power hooks](../openlane/double_wide_openframe_project_wrapper/config.json) define connectivity. The board supplies the rail voltages.
 
-| X2 terminal | Wrapper rail | X2 nominal | Review item |
-|---|---|---:|---|
-| `VSS` | `vssd1` | 0.00 V | Common reference for X2 voltages. Check return impedance and ground offsets across domains. |
-| `VDDA1` | `vdda` | 3.00 V | Shared with the south GPIO analog domain, including the digital interface pads. |
-| `VDDA2` | `vdda1` | 1.80 V | Shared with the east and part of the north pad ring. Check the 2.00 V `VCC_SNEAK` path in this domain. |
-| `VDDC1` | `vccd1` | 1.80 V | Also powers the wrapper logic. |
-| `VDDC2` | `vccd2` | 1.80 V | Separate digital rail. The IP also calls this terminal `VCCD2`. |
+| Frame rail | CF nominal | X2 terminal | X2 nominal | Connection |
+|---|---:|---|---:|---|
+| `vdda` | 3.30 V | `VDDA1` | 3.00 V | **Voltage conflict.** Shared with the south GPIOs. |
+| `vdda1` | 3.30 V | `VDDA2` | 1.80 V | **Voltage conflict.** Shared with the east and part of the north GPIOs. |
+| `vdda2` | 3.30 V | — | — | Supplies west GPIOs and GPIOs 30–34. No direct X2 supply connection. |
+| `vccd1` | 1.80 V | `VDDC1` | 1.80 V | Also powers wrapper logic. |
+| `vccd2` | 1.80 V | `VDDC2` | 1.80 V | Separate digital rail. The IP also calls this terminal `VCCD2`. |
+| `vssd1` | 0.00 V | `VSS` | 0.00 V | Common reference for X2 voltages. Check ground offsets and return impedance. |
 
-The [GEN1 specification](https://github.com/BMsemi/Neuromorphic_X2/blob/ef0584ed14407d0f6971defa0ff5fd92004d1a8a/README.md#clock-reset-and-bias-connections) gives a ±50 mV tolerance relative to nominal, referenced to `VSS`. Budget source error, pad and wire drops, and return-path voltage together. Absolute maximum ratings and powered-off limits need separate confirmation.
+The [GEN1 specification](https://github.com/BMsemi/Neuromorphic_X2/blob/ef0584ed14407d0f6971defa0ff5fd92004d1a8a/README.md#clock-reset-and-bias-connections) specifies ±50 mV around each nominal voltage, measured relative to `VSS`. That allows 2.95–3.05 V at `VDDA1` and 1.75–1.85 V at `VDDA2`. Budget source error, pad and wire drops, and return-path voltage together. Absolute maximum ratings and powered-off limits need separate confirmation.
 
 ## Bias sequence and bond plan
 
@@ -36,7 +40,7 @@ Follow the IP's sequence after resolving supply compatibility. Connect `VSS` fir
 | 10 | `Vcomp` | 0.90 V | 42 and 43 | `vdda2` |
 | 11 | `Bias_comp2` | 0.60 V | 44 and 45 | `vdda2` |
 
-Keep `VCC_SNEAK` externally biased during operation. Its 2.00 V nominal exceeds the 1.80 V required on `vdda1` by 0.20 V. Confirm the permitted pad voltage, clamp current and behavior during ramps and power loss. The IP leaves ramp times, settling times, split-supply operation and shutdown order open. Obtain these limits before defining a board sequence.
+Keep `VCC_SNEAK` externally biased during operation. If ChipFoundry approves operating `vdda1` at the 1.80 V that X2 `VDDA2` requires, the 2.00 V input on GPIOs 18 and 29 would exceed that pad supply by 0.20 V. Confirm the permitted pad voltage, clamp current and behavior during ramps and power loss. The IP leaves ramp times, settling times, split-supply operation and shutdown order open. Obtain these limits before defining a board sequence.
 
 Use [the pair map](../openlane/double_wide_openframe_project_wrapper/x2_pad_map.json) with the [frame bond locations](https://github.com/chipfoundry/double_wide_openframe/blob/c7d2880c0abd5d2a2f52a8a071e61217ab30f884/docs/pinout.md). GPIO indices and package pin numbers are separate identifiers. Check all 22 analog bonds, the digital signals and the frame's 24 power and ground bond pads against the selected package.
 

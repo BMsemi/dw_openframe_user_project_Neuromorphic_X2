@@ -34,13 +34,13 @@ module double_wide_openframe_project_wrapper (
     inout vssio,    // Common ESD ground
     inout vccd,     // Common 1.8V supply
     inout vssd,     // Common digital ground
-    inout vdda,     // Frame analog rail connected to X2 VDDA1
+    inout vdda,     // CF nominal 3.30 V exceeds X2 VDDA1 (3.00 V). See docs/power.md.
     inout vssa,     // User area 0 analog ground
-    inout vdda1,    // Frame analog rail connected to X2 VDDA2
+    inout vdda1,    // CF nominal 3.30 V exceeds X2 VDDA2 (1.80 V). See docs/power.md.
     inout vssa1,    // User area 1 analog ground
     inout vccd1,    // User area 1 1.8V supply
     inout vssd1,    // User area 1 digital ground
-    inout vdda2,    // User area 2 3.3V supply
+    inout vdda2,    // CF nominal 3.30 V for user area 2. No direct X2 supply connection.
     inout vssa2,    // User area 2 analog ground
     inout vccd2,    // User area 2 1.8V supply
     inout vssd2,    // User area 2 digital ground

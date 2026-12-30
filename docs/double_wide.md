@@ -12,7 +12,7 @@ The frame receives the hardened wrapper by cell name and position. Preserve the 
 
 ## GPIO numbering
 
-The [frame pinout](https://github.com/chipfoundry/double_wide_openframe/blob/c7d2880c0abd5d2a2f52a8a071e61217ab30f884/docs/pinout.md) gives bond coordinates in die coordinates. The north domain boundary falls between GPIOs 29 and 30.
+The [frame pinout](https://github.com/chipfoundry/double_wide_openframe/blob/c7d2880c0abd5d2a2f52a8a071e61217ab30f884/docs/pinout.md) gives bond coordinates in die coordinates. The north domain boundary falls between GPIOs 29 and 30. ChipFoundry specifies 3.30 V for each pad analog supply below. Check the [X2 supply map](power.md#supply-map) before assigning board voltages.
 
 | Edge | GPIOs | Increasing index | Pad analog supply | X2 use |
 |---|---|---|---|---|
