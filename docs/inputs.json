@@ -1,6 +1,6 @@
 {
   "template": "chipfoundry/dw_openframe_user_project@0e391a4e92e18fe1072d5cf8be33d04341287d36",
-  "ip": "BMsemi/Neuromorphic_X2@b006924abb85a7833617277f11f58d9ffe74ff8b",
+  "ip": "BMsemi/Neuromorphic_X2@372a71a4365636c805d836826ecfed29e237662f",
   "views": {
     "gds/Neuromorphic_X2_wb.gds": {
       "upstream": "gds/Neuromorphic_X2_wb.gds",

@@ -3,7 +3,7 @@
 The [ChipFoundry Double-Wide template](https://github.com/chipfoundry/dw_openframe_user_project/blob/0e391a4e92e18fe1072d5cf8be33d04341287d36/docs/double_wide.md#power) specifies **3.30 V nominal** for all three analog rails. Each rail has its own external supply pads.
 
 > [!WARNING]
-> **Confirm both X2 supplies before power-up.** The wrapper connects `vdda` directly to `VDDA1` and targets 3.30 V at that pin. The GEN1 reference lists 3.00 V. Obtain electrical confirmation from the IP owner before using 3.30 V.
+> **Confirm both X2 supplies before power-up.** The wrapper connects `vdda` directly to `VDDA1` and targets 3.30 V at that pin. Obtain electrical confirmation from the IP owner before using 3.30 V.
 >
 > `VDDA2` is a separate 1.80 V supply. Do not drive its connected rail `vdda1` at 3.30 V. Confirm the pad domain can operate at 1.80 V with ChipFoundry or revise the mapping.
 
@@ -20,7 +20,7 @@ The [wrapper RTL](../verilog/rtl/double_wide_openframe_project_wrapper.v) and [p
 | `vccd2` | 1.80 V | `VDDC2` | 1.80 V | Separate digital rail. The IP also calls this terminal `VCCD2`. |
 | `vssd1` | 0.00 V | `VSS` | 0.00 V | Common reference for X2 voltages. Check ground offsets and return impedance. |
 
-The [X2 pin reference](https://github.com/BMsemi/Neuromorphic_X2/blob/b006924abb85a7833617277f11f58d9ffe74ff8b/README.md#clock-reset-and-bias-connections) distinguishes the Double-Wide target from the GEN1 nominal. The ±50 mV test tolerance is relative to the nominal voltage at each pin with `VSS` as the reference. It does not establish operating or absolute maximum ratings. Budget for source error, pad and wire drops, and the return path.
+The [X2 pin reference](https://github.com/BMsemi/Neuromorphic_X2/blob/372a71a4365636c805d836826ecfed29e237662f/README.md#clock-reset-and-bias-connections) lists 3.30 V as the Double-Wide target for `VDDA1`. The ±50 mV test tolerance is relative to the nominal voltage at each pin with `VSS` as the reference. It does not establish operating or absolute maximum ratings. Budget for source error, pad and wire drops, and the return path.
 
 ## Bias sequence and bond plan
 
