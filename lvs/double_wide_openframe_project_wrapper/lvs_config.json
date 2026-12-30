@@ -10,7 +10,7 @@
 		""
 	],
 	"EXTRACT_ABSTRACT": [
-		""
+		"Neuromorphic_X2_wb"
 	],
 	"EXTRACT_CREATE_SUBCUT": [
 		""
@@ -31,7 +31,7 @@
 	"LVS_VERILOG_FILES": [
 		"$UPRJ_ROOT/verilog/gl/dw_vccd1_connection.v",
 		"$UPRJ_ROOT/verilog/gl/dw_vssd1_connection.v",
-		"$UPRJ_ROOT/verilog/gl/Neuromorphic_X2_wb.v",
+		"$UPRJ_ROOT/lvs/$TOP_SOURCE/Neuromorphic_X2_wb.powered.v",
 		"$UPRJ_ROOT/verilog/gl/$TOP_SOURCE.v"
 	],
 	"LAYOUT_FILE": "$UPRJ_ROOT/gds/$TOP_LAYOUT.gds"
