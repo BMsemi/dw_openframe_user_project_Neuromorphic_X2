@@ -24,7 +24,7 @@ The [pad configuration](../verilog/rtl/CF_gpio_config.v) uses frame loopback con
 
 ## Power and analog wiring
 
-The RTL connects `VDDC1` to `vccd1`, `VDDC2` to `vccd2`, `VDDA1` to `vdda`, `VDDA2` to `vdda1` and `VSS` to `vssd1`. ChipFoundry specifies 3.30 V for `vdda`, `vdda1` and `vdda2`. Resolve the [two X2 supply conflicts](power.md#supply-map) before applying power. The testbench represents supplies with logic levels.
+The RTL connects `VDDC1` to `vccd1`, `VDDC2` to `vccd2`, `VDDA1` to `vdda`, `VDDA2` to `vdda1` and `VSS` to `vssd1`. The Double-Wide target for `VDDA1` is 3.30 V via `vdda`. Confirm X2 supports this target and resolve the separate [`VDDA2` supply mismatch](power.md#supply-map) before power-up. The testbench represents supplies with logic levels.
 
 **Connect both pads of each pair to the same external source.** The [physical flow](../openlane/double_wide_openframe_project_wrapper/x2_merge_pads.py) joins the two protected `analog_io` terminals on one net. Independent drivers could contend. The wrapper leaves `analog_noesd_io` unused and disables digital input and output on all 22 analog pads (`DM=000`, `gpio_inp_dis=1`, `gpio_oeb=1`).
 

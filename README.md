@@ -5,7 +5,7 @@ This reference wrapper connects one [512 × 512 X2 macro](https://github.com/BMs
 [Routed wrapper GDS](gds/double_wide_openframe_project_wrapper.gds.gz) · [Routed DEF](def/double_wide_openframe_project_wrapper.def.gz) · [Assembled frame GDS](signoff/double_wide_openframe_project_wrapper/assembly/X2_only_assembled.gds.gz) · [Verification reports](signoff/README.md)
 
 > [!WARNING]
-> The X2 GDS contains pin geometry only. Resolve the [supply voltage conflicts](#open-electrical-checks) before power-up. Use production macro views for tapeout.
+> The X2 GDS contains pin geometry only. Resolve the [supply questions](#open-electrical-checks) before power-up. Use production macro views for tapeout.
 
 ## Run the RTL check
 
@@ -21,7 +21,7 @@ python3 -B verification/test_x2_wrapper.py verilog/beh_model/Neuromorphic_X2_wb_
 1. **Add your RTL** to the [top-level wrapper](verilog/rtl/double_wide_openframe_project_wrapper.v). Register the sources in [config.json](openlane/double_wide_openframe_project_wrapper/config.json), the [RTL file list](verilog/includes/includes.rtl.openframe_user_project) and the [test runner](verification/test_x2_wrapper.py).
 2. **Preserve the frame interface.** Keep the top-level name and ports, [pin template](openlane/double_wide_openframe_project_wrapper/pin_template.def), fixed power bridges, power grid and instance names `mprj.u_wb_slave` and `mprj.u_macro_rst_buf`. Check the routed DEF and [X2 LEF](lef/Neuromorphic_X2_wb.lef) for existing routes and obstructions before placing your logic.
 3. **Assign [spare GPIOs](#gpio-assignments)** in the top-level wrapper. For each output, set the [pad mode](verilog/rtl/CF_gpio_config.v), `io_out` and `io_oeb` together.
-4. **Connect a Wishbone master** for array access. In [x2_macro_wrapper.v](verilog/rtl/x2_macro_wrapper.v), replace the tied-low requests and connect `wbs_ack_o` and `wbs_dat_o` to your master. Use address `0x30000004` with `wbs_sel_i = 4'hF`. Hold each request stable until `wbs_ack_o`. The first three writes after reset configure X2. See the [Wishbone protocol and command format](https://github.com/BMsemi/Neuromorphic_X2/blob/ef0584ed14407d0f6971defa0ff5fd92004d1a8a/hdl/beh_model/README.md#wishbone-transfers).
+4. **Connect a Wishbone master** for array access. In [x2_macro_wrapper.v](verilog/rtl/x2_macro_wrapper.v), replace the tied-low requests and connect `wbs_ack_o` and `wbs_dat_o` to your master. Use address `0x30000004` with `wbs_sel_i = 4'hF`. Hold each request stable until `wbs_ack_o`. The first three writes after reset configure X2. See the [Wishbone protocol and command format](https://github.com/BMsemi/Neuromorphic_X2/blob/b006924abb85a7833617277f11f58d9ffe74ff8b/hdl/beh_model/README.md#wishbone-transfers).
 5. **Update tests and timing constraints** for your design, then [rebuild the wrapper](#build-the-wrapper). Follow the [implementation checklist](docs/flow.md#customer-implementation-checklist) for additional macros, power connections, taps and fill.
 
 ## GPIO assignments
@@ -117,6 +117,6 @@ Find the new GDS under `openlane/double_wide_openframe_project_wrapper/runs/$tag
 
 ## Open electrical checks
 
-- **Check the [supply map](docs/power.md#supply-map) before power-up.** ChipFoundry specifies 3.30 V for `vdda`, `vdda1` and `vdda2`. The wrapper connects `vdda` directly to X2 `VDDA1` (3.00 V) and `vdda1` to `VDDA2` (1.80 V). **Do not apply 3.30 V to either X2 supply pin.** Verify the 2.00 V `VCC_SNEAK` input against the final `vdda1` pad voltage.
+- **Check the [supply map](docs/power.md#supply-map) before power-up.** The Double-Wide design targets **3.30 V at `VDDA1`** via `vdda`. Confirm X2 supports this voltage before applying it. The separate `VDDA2` pin is still specified at 1.80 V and connects to `vdda1`, a 3.30 V frame domain. Resolve that mismatch and check the 2.00 V `VCC_SNEAK` input.
 - **Check analog current sharing, voltage drop and electromigration** against [pad and bond limits](docs/power.md#current-capacity) using your actual loads.
 - **Verify timing, DRC, LVS and full-frame connectivity** on the integrated layout. The reference has no constrained setup or hold paths.

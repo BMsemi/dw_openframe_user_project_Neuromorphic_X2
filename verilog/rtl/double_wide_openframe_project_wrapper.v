@@ -34,7 +34,7 @@ module double_wide_openframe_project_wrapper (
     inout vssio,    // Common ESD ground
     inout vccd,     // Common 1.8V supply
     inout vssd,     // Common digital ground
-    inout vdda,     // CF nominal 3.30 V exceeds X2 VDDA1 (3.00 V). See docs/power.md.
+    inout vdda,     // Direct to X2 VDDA1. DW target 3.30 V pending IP confirmation. See docs/power.md.
     inout vssa,     // User area 0 analog ground
     inout vdda1,    // CF nominal 3.30 V exceeds X2 VDDA2 (1.80 V). See docs/power.md.
     inout vssa1,    // User area 1 analog ground

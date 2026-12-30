@@ -24,7 +24,7 @@ The [frame pinout](https://github.com/chipfoundry/double_wide_openframe/blob/c7d
 
 ## Analog connections
 
-**Both members of each pair share one net.** Use the [bias and package table](power.md#bias-sequence-and-bond-plan) for all eleven assignments and their power-up order. Resolve the [supply conflicts](power.md) before powering hardware.
+**Both members of each pair share one net.** Use the [bias and package table](power.md#bias-sequence-and-bond-plan) for all eleven assignments and their power-up order. Confirm the [3.30 V `VDDA1` target and separate `VDDA2` requirements](power.md#supply-map) before power-up.
 
 The wrapper uses 22 ESD-protected `analog_io` terminals. The [GPIO control logic](../verilog/rtl/CF_gpio_config.v) sets mode 0 on these pads, disables their digital receivers and output drivers and leaves the analog multiplexer controls low. All `analog_noesd_io` terminals are unused.
 
